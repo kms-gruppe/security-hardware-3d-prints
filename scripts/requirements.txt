@@ -4,7 +4,7 @@ attrs==26.1.0
 jsonschema==4.26.0
 jsonschema-specifications==2025.9.1
 manifold3d==3.5.5
-networkx==3.2.1
+networkx==3.7
 numpy==2.0.2
 pillow==13.0.0
 referencing==0.36.2
