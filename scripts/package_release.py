@@ -88,7 +88,7 @@ The AEGIS Protect name and logo are trademarks. CERN-OHL-S-2.0 does not grant tr
 {excerpt}
 ## Package
 
-The ZIP contains the CAD source and its dependencies, the STL exactly as committed to the repository (byte for byte, checksum above), the preview rendered for this release, the design README, changelog, validation record, licence and notices. SHA-256 checksums are included. For this release the CAD source was rebuilt with the pinned OpenSCAD and compared with the committed STL within the documented tolerances; the rebuilt file is a verification artefact and is not shipped.
+The ZIP contains the CAD source and its dependencies, the STL exactly as committed to the repository (byte for byte, checksum above), the preview rendered for this release, the design README, changelog, validation record, licence and notices, and a SHA256SUMS.txt of those packaged files. The same printable STL is also attached to the GitHub Release as a separate file. For this release the CAD source was rebuilt with the pinned OpenSCAD and compared with the committed STL within the documented tolerances; the rebuilt file is a verification artefact and is not shipped.
 
 Theoretical solid mass in the validation record is not sliced filament use.
 """
@@ -203,8 +203,21 @@ def main() -> int:
     notes = release_notes(design, changelog_excerpt(design), stl_hashes)
     notes_path = output / "RELEASE_NOTES.md"
     notes_path.write_text(notes, encoding="utf-8")
-    zip_sums = output / "SHA256SUMS.txt"
-    zip_sums.write_text(f"{file_sha256(zip_path)}  {zip_path.name}\n", encoding="utf-8")
+    asset_names = [zip_path.name]
+    for relative, digest in stl_hashes.items():
+        name = Path(relative).name
+        dest = output / name
+        if dest.exists():
+            print(f"{dest.name} already exists and will not be overwritten.", file=sys.stderr)
+            return 1
+        if name in asset_names:
+            print(f"Release asset name {name} is not unique.", file=sys.stderr)
+            return 1
+        shutil.copyfile(design_path(design, relative), dest)
+        if file_sha256(dest) != digest:
+            print(f"Release STL asset {name} differs from the committed file.", file=sys.stderr)
+            return 1
+        asset_names.append(name)
     meta = {
         "tag": args.tag,
         "id": design.id,
@@ -213,6 +226,7 @@ def main() -> int:
         "prerelease": is_prerelease(design.data["version"]),
         "zip": zip_path.name,
         "notes": notes_path.name,
+        "assets": asset_names,
     }
     (output / "release-meta.json").write_text(json.dumps(meta, indent=2) + "\n", encoding="utf-8")
     print(f"Wrote {zip_path}")
