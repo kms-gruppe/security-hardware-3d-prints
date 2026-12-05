@@ -2,6 +2,8 @@
 
 This repository publishes editable CAD, printable meshes and the documents needed to understand them. Dimensions are millimetres unless a file says otherwise.
 
+These rules apply to every contributor and every automated agent. They do not depend on a particular development tool or workstation.
+
 ## Source of truth
 
 The OpenSCAD file is the source of truth. Change geometry there, then rebuild the STL and the preview. Do not edit an STL on its own.

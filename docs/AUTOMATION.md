@@ -4,13 +4,15 @@ Workflows discover every `model.json` under the repository. Adding a manufacture
 
 Nothing in these workflows commits, pushes, force-pushes or merges. A release is created only for a tag push, and an existing release is left untouched.
 
+The commands and pins in this document apply to every contributor and every automated agent. They do not depend on a particular development tool or workstation.
+
 ## Tools
 
-| Tool | Use | Local check on 2026-12-05 |
-| --- | --- | --- |
-| Python 3.12 and [`scripts/requirements.txt`](../scripts/requirements.txt) | Mesh checks, metadata and packaging | Same pins as GitHub Actions |
-| OpenSCAD | STL export and PNG preview | Not on `PATH`. The 2026.11-RC0 macOS build was used from its disk image for the JA-112R checks |
-| GitHub Actions | Runs the same commands | Not executed from this workstation |
+| Tool | Use |
+| --- | --- |
+| Python 3.12 and [`scripts/requirements.txt`](../scripts/requirements.txt) | Mesh checks, metadata and packaging |
+| OpenSCAD | STL export and PNG preview |
+| GitHub Actions | Runs the same commands on `ubuntu-24.04` with the pins in this document |
 
 CI installs a **pre-release** of OpenSCAD, not a floating latest build.
 
