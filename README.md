@@ -5,7 +5,7 @@
 [![Hardware licence: CERN-OHL-S-2.0](https://img.shields.io/badge/Hardware%20licence-CERN--OHL--S--2.0-blue)](LICENSE)
 [![Status: experimental](https://img.shields.io/badge/Status-experimental-orange)](#project-status)
 
-**Open-source mounting adapters, brackets and practical 3D-printable accessories for security and alarm systems.**
+**Open-source mounting adapters, brackets and practical 3D-printable accessories for security and alarm systems like JABLOTRON, AJAX Systems, ReconEyez by Vosker and more.**
 
 An AEGIS Protect initiative to share useful, repairable and adaptable hardware designs with installers, makers and the security community.
 
@@ -41,6 +41,6 @@ Private and commercial use are permitted under the licence's conditions. Redistr
 
 ## Independence and trademarks
 
-AEGIS Protect is the intended project maintainer. Manufacturer names and model numbers identify intended compatibility only. This is not an official Jablotron product or an endorsement by any manufacturer. Third-party trademarks remain with their respective owners; no rights in third-party products or documentation are granted.
+AEGIS Protect is the intended project maintainer. Manufacturer names and model numbers identify intended compatibility only. This is not an official product or an endorsement by any manufacturer. Third-party trademarks remain with their respective owners; no rights in third-party products or documentation are granted.
 
 [AEGIS Protect](https://www.aegis-protect.de)
