@@ -1,0 +1,114 @@
+# Automation
+
+Workflows discover every `model.json` under the repository. Adding a manufacturer does not require a new workflow.
+
+Nothing in these workflows commits, pushes, force-pushes or merges. A release is created only for a tag push, and an existing release is left untouched.
+
+## Tools
+
+| Tool | Use | Local check on 2026-12-05 |
+| --- | --- | --- |
+| Python 3.12 and [`scripts/requirements.txt`](../scripts/requirements.txt) | Mesh checks, metadata and packaging | Same pins as GitHub Actions |
+| OpenSCAD | STL export and PNG preview | Not on `PATH`. The 2026.11-RC0 macOS build was used from its disk image for the JA-112R checks |
+| GitHub Actions | Runs the same commands | Not executed from this workstation |
+
+CI installs a **pre-release** of OpenSCAD, not a floating latest build.
+
+| | |
+| --- | --- |
+| Version | 2026.11-RC0 |
+| Status | Pre-release. The newest tag GitHub marks stable is still `openscad-2021.01`. |
+| File | `OpenSCAD-2026.11-RC0-x86_64.AppImage` |
+| Source | `https://github.com/openscad/openscad/releases/download/openscad-2026.11-RC0/OpenSCAD-2026.11-RC0-x86_64.AppImage` |
+| SHA-256 | `78c2050aedcf52cca0186151cdcda1118a771491e3bec934b3172d0b03a9de96` |
+
+`scripts/install_openscad.sh` downloads that exact file and checks the checksum. The URL does not point at `latest`.
+
+When upstream publishes a stable release that should replace this pin: download its official Linux x86_64 AppImage from the OpenSCAD GitHub release, read the SHA-256 from the `.sha256` file published next to it, and change `VERSION`, `URL` and `SHA256` in `scripts/install_openscad.sh` together. Rebuild every committed STL with that build and compare geometry before merging the pin change. Do not switch CI to a channel that moves without a commit.
+
+Preview settings, all fixed:
+
+- OpenSCAD perspective camera `0,0,0,55,0,35,0`, with `--autocenter` and `--viewall`
+- The source is included from a temporary wrapper and rotated `[90, 0, 0]` so wall-up (model +Y) is screen-up
+- Image size 1600 × 1200
+- Colour scheme [`scripts/color-schemes/sh3d-neutral.json`](../scripts/color-schemes/sh3d-neutral.json)
+- `--backend=Manifold` and, for STL, `--export-format=binstl`
+
+On Linux without `DISPLAY`, PNG export is prefixed with `xvfb-run -a`. A failed render deletes its output and does not replace a committed PNG.
+
+Set `OPENSCAD_BIN` when the executable is not on `PATH`.
+
+## Commands
+
+From the repository root, after `python3 -m pip install -r scripts/requirements.txt`:
+
+```sh
+python3 scripts/check_documentation.py
+python3 scripts/check_documentation.py --update
+python3 scripts/validate_models.py
+python3 scripts/build_models.py --check
+python3 scripts/generate_previews.py --write
+python3 scripts/package_release.py --tag <id>-v<version> --output dist
+```
+
+`--update` rewrites only the model index in the root README. `--check` on the build rebuilds into `reports/` and leaves committed STL files unchanged. `generate_previews.py --check` writes into `reports/previews/` and also requires the committed PNG to be a non-blank 1600 × 1200 image. Packaging refuses to overwrite an existing ZIP and does not call the GitHub API.
+
+`reports/`, `dist/` and `.venv/` are local output.
+
+`generate_previews.py --check` does not compare PNG bytes with the committed preview. It checks that the fresh render and the committed file are both non-blank 1600 × 1200 images.
+
+## Workflows
+
+| Workflow | What it runs |
+| --- | --- |
+| `build-openscad.yml` | Pinned OpenSCAD, geometry comparison, preview render, artifacts |
+| `validate-stl.yml` | Mesh checks on the committed STL files |
+| `documentation-check.yml` | Documentation check on every pull request and on `main` |
+| `dependency-review.yml` | Dependency review on every pull request |
+| `release.yml` | Only for a tag that exactly matches `{id}-v{version}` in a `model.json`, and only when that commit is on `main`: build, validate, preview, ZIP, checksums, draft GitHub Release |
+
+Permissions are read-only except the release job, which has `contents: write`. Pull request code is not built with `pull_request_target`. Fork builds do not receive secrets. Action SHAs are pinned. Concurrency cancels superseded build, validation and documentation runs; it does not cancel a release.
+
+Comparison tolerances and the mass calculation are specified in [`VALIDATION_STANDARD.md`](VALIDATION_STANDARD.md).
+
+## Add a design
+
+1. Create `manufacturer/device/design/` with `model.json`, `README.md`, `CHANGELOG.md`, `VALIDATION.md`, `cad/`, `stl/` and `images/`.
+2. Put the revision token, such as `V8`, in the CAD, STL and preview file names.
+3. Keep the OpenSCAD file as the only place geometry is edited. Add the SPDX line and the source URL.
+4. If the model carries the AEGIS Protect logo, include it in the published CAD and STL. Do not add a switch that builds an official logo-free variant. See [DESIGN_STANDARD.md](DESIGN_STANDARD.md).
+5. Set `status` to `experimental` until physical evidence exists.
+6. Run the check, validation, build and preview commands.
+7. Run `python3 scripts/check_documentation.py --update` so the root index gains one row and one preview.
+8. Do not add a second revision of the same design beside the first.
+
+## Publish a revision
+
+1. Change the OpenSCAD source. Do not bump the revision only because scripts or documents changed.
+2. When the geometry changes, increase `revision` and `version`, rename the CAD, STL and preview, and delete the previous revision's files.
+3. Write the changelog and replace validation numbers with measurements from the new mesh.
+4. Rebuild, validate and render. Commit the new STL and preview yourself. The workflows will not commit them.
+5. Tag exactly `{id}-v{version}`, for example `jablotron-ja112r-up-mount-adapter-v0.8.0-alpha`. The tag must point at a commit that is already on the protected `main` branch.
+6. Push that tag. The release workflow fetches the full history, rejects a commit that is not on `main`, builds the model again and opens a **draft** release. It does not publish the release. Versions containing `alpha`, `beta` or `rc` are also marked as pre-releases. The release job uses the protected `release` environment and does not restore a shared dependency cache.
+7. The project owner reviews the draft and publishes it. That publication is manual.
+8. The release notes repeat the status stored in `model.json`. They do not call a design physically tested or stable because the digital checks passed.
+9. If the tag already has a release, including a draft, the workflow stops and leaves that release as it is.
+10. The release is per design. Do not move an existing tag onto another commit, and do not force-push tags or `main`.
+
+Creating a `*-v*` tag is limited to the repository admin role. GitHub identifies that role, not a separate human approval, at the moment the tag is pushed. An automated agent that authenticates as the same GitHub user cannot be distinguished from that person. The rulesets do not grant a bypass to GitHub Actions or to any GitHub App. The environment approval and the draft are the human gates after the tag exists.
+
+## Repository settings
+
+- The default workflow token is read-only. Only the release job requests `contents: write`, and only after the `release` environment is approved.
+- Dependabot uses [`.github/dependabot.yml`](../.github/dependabot.yml). Report security and safety concerns as described in [SECURITY.md](../SECURITY.md).
+
+## Pull request status checks
+
+These workflows have no path filters, so every pull request receives a result. In the main branch ruleset, require these check names. GitHub uses the job `name`:
+
+- `Build OpenSCAD`
+- `Validate STL`
+- `Documentation`
+- `Dependency review`
+
+Do not require `Release model`. That job runs only when a tag is pushed, and a pull request would otherwise wait for a check that never starts.

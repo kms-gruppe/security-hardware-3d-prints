@@ -1,0 +1,65 @@
+name: Bug report
+description: Report a defect in a design, mesh or document.
+title: "[Bug]: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Do not include confidential installation data, serial numbers, credentials, site addresses, customer information or other security-sensitive details.
+  - type: input
+    id: model
+    attributes:
+      label: Model
+      description: Design id or path.
+    validations:
+      required: true
+  - type: input
+    id: revision
+    attributes:
+      label: Revision
+    validations:
+      required: true
+  - type: input
+    id: file
+    attributes:
+      label: Affected file
+      description: CAD, STL, preview or documentation file.
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem description
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behaviour
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behaviour
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Reproduction steps
+    validations:
+      required: true
+  - type: textarea
+    id: fix
+    attributes:
+      label: Suggested fix
+    validations:
+      required: false
+  - type: checkboxes
+    id: confidentiality
+    attributes:
+      label: Confidentiality
+      options:
+        - label: This report contains no credentials, serial numbers, site addresses, customer data or other sensitive security information.
+          required: true

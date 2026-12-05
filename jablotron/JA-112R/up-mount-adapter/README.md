@@ -12,6 +12,7 @@ A one-piece 3D-printable mounting adapter designed for the Jablotron JA-112R BUS
 | --- | --- |
 | [JA112R_UP-Montageadapter_V8.stl](stl/JA112R_UP-Montageadapter_V8.stl) | Printable V8 mesh, in millimetres |
 | [JA112R_UP-Montageadapter_V8.scad](cad/JA112R_UP-Montageadapter_V8.scad) | Editable parametric OpenSCAD source |
+| [model.json](model.json) | Design metadata used by the build and validation scripts |
 | [CHANGELOG.md](CHANGELOG.md) | Revision history |
 | [VALIDATION.md](VALIDATION.md) | Digital checks and pending physical tests |
 
@@ -73,10 +74,12 @@ Do not deploy the alpha revision as part of an operational or certified security
 Open `cad/JA112R_UP-Montageadapter_V8.scad` in [OpenSCAD](https://openscad.org/). Change the parameters at the top of the file, render (F6), and export STL. Or run from this directory:
 
 ```sh
-openscad -o stl/JA112R_UP-Montageadapter_V8.stl cad/JA112R_UP-Montageadapter_V8.scad
+openscad --export-format=binstl -o stl/JA112R_UP-Montageadapter_V8.stl cad/JA112R_UP-Montageadapter_V8.scad
 ```
 
-The origin is at the centre of the bottom edge of the cover. X is horizontal, Y points upward, and Z points away from the wall. The device footprint spans Y = 20–180 mm. Check the effect of every parameter change on hole clearances and mounting strength.
+The published CAD and STL include the AEGIS Protect logo. There is no official logo-free build. The name and logo are trademarks, and CERN-OHL-S-2.0 does not grant any right to use them. The licence's rights to modify the hardware design are unchanged. The logo must not affect fit, strength or printability.
+
+The origin is at the centre of the bottom edge of the cover. X is horizontal, Y points upward, and Z points away from the wall. The device footprint spans Y = 20–180 mm. Check the effect of every parameter change on hole clearances and mounting strength. Repository build commands are in the root [automation guide](../../../docs/AUTOMATION.md).
 
 ## Status and licence
 

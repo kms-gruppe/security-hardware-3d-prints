@@ -1,0 +1,85 @@
+name: Release model
+
+on:
+  push:
+    tags:
+      # Coarse prefilter. The model-tag step below accepts only {id}-v{version}
+      # from a model.json. Other tags fail before a release is created.
+      - "*-v*"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  release:
+    name: Release model
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    environment: release
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Require the tagged commit on main
+        run: |
+          set -euo pipefail
+          git fetch --no-tags origin main
+          if ! git merge-base --is-ancestor "$GITHUB_SHA" FETCH_HEAD; then
+            echo "Tagged commit ${GITHUB_SHA} is not on the protected main branch."
+            exit 1
+          fi
+
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+
+      - name: Install Python dependencies
+        run: python -m pip install -r scripts/requirements.txt
+
+      - name: Accept only a model tag
+        run: python scripts/package_release.py --tag "${GITHUB_REF_NAME}" --output dist --dry-run
+
+      - name: Refuse an existing release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          if gh release view "${GITHUB_REF_NAME}" --repo "${GITHUB_REPOSITORY}" >/dev/null 2>&1; then
+            echo "Release ${GITHUB_REF_NAME} already exists and will not be overwritten."
+            exit 1
+          fi
+
+      - name: Install pinned OpenSCAD
+        run: bash scripts/install_openscad.sh
+
+      - name: Build, validate and package
+        run: python scripts/package_release.py --tag "${GITHUB_REF_NAME}" --output dist
+
+      - name: Create draft GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          prerelease="$(python -c 'import json; print("true" if json.load(open("dist/release-meta.json"))["prerelease"] else "false")')"
+          args=(
+            release create "${GITHUB_REF_NAME}"
+            --repo "${GITHUB_REPOSITORY}"
+            --title "${GITHUB_REF_NAME}"
+            --notes-file dist/RELEASE_NOTES.md
+            --verify-tag
+            --draft
+          )
+          if [[ "$prerelease" == "true" ]]; then
+            args+=(--prerelease)
+          fi
+          gh "${args[@]}" dist/*.zip dist/SHA256SUMS.txt

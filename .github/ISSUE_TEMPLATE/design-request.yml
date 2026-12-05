@@ -1,0 +1,63 @@
+name: Design request
+description: Request a new mounting accessory or a change to an existing design.
+title: "[Design]: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Do not include confidential installation data, serial numbers, credentials, site addresses, customer information or other security-sensitive details. Redact photographs and remove metadata before uploading.
+  - type: input
+    id: manufacturer
+    attributes:
+      label: Manufacturer
+      description: Manufacturer of the device this design should fit.
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: Device model
+      description: Model name and, where relevant, the housing or accessory variant.
+    validations:
+      required: true
+  - type: textarea
+    id: application
+    attributes:
+      label: Intended application
+      description: What the accessory should do in an installation.
+    validations:
+      required: true
+  - type: textarea
+    id: mounting
+    attributes:
+      label: Requested mounting solution
+      description: How the device should be held, and what it should mount to.
+    validations:
+      required: true
+  - type: textarea
+    id: dimensions
+    attributes:
+      label: Dimensions
+      description: Measured dimensions in millimetres. Say which values were measured and which are assumed.
+    validations:
+      required: true
+  - type: textarea
+    id: references
+    attributes:
+      label: Reference documentation
+      description: Public manuals, drawings or other references. Do not upload proprietary manufacturer files.
+    validations:
+      required: false
+  - type: textarea
+    id: additional
+    attributes:
+      label: Additional information
+    validations:
+      required: false
+  - type: checkboxes
+    id: confidentiality
+    attributes:
+      label: Confidentiality
+      options:
+        - label: This report contains no credentials, serial numbers, site addresses, customer data or other sensitive security information.
+          required: true
