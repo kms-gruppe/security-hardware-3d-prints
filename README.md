@@ -13,11 +13,13 @@ An AEGIS Protect initiative to share useful, repairable and adaptable hardware d
 ## Available designs
 
 <!-- BEGIN GENERATED MODEL INDEX -->
-| Manufacturer | Device | Design | Revision | Status |
-| --- | --- | --- | --- | --- |
-| Generic | TH35/7.5 | [Universal TH35 DIN Rail Mount](generic/TH35/din-rail-mount/README.md) | V1 / `v0.1.0-alpha` | Experimental |
-| Jablotron | JA-112R | [Flush-Mount Box Adapter](jablotron/JA-112R/up-mount-adapter/README.md) | V10 / `v0.10.0-alpha` | Experimental |
-| Seeed Studio | XIAO ESP32-C3 | [Compact Enclosure](seeed-studio/XIAO-ESP32-C3/compact-enclosure/README.md) | V1 / `v0.1.0-alpha` | Experimental |
+| Manufacturer | Device | Design | Revision | Status | Material | Filament (est.) | Print time (est.) | Material cost (est.) |
+| --- | --- | --- | --- | --- | --- | ---: | ---: | ---: |
+| Generic | TH35/7.5 | [Universal TH35 DIN Rail Mount](generic/TH35/din-rail-mount/README.md) | V1 / `v0.1.0-alpha` | Experimental | PETG | 16.99 g / 5.56 m | 1h 31m 56s | EUR 0.34 |
+| Jablotron | JA-112R | [Flush-Mount Box Adapter](jablotron/JA-112R/up-mount-adapter/README.md) | V10 / `v0.10.0-alpha` | Experimental | PETG | 44.65 g / 14.62 m | 3h 25m 4s | EUR 0.89 |
+| Seeed Studio | XIAO ESP32-C3 | [Compact Enclosure](seeed-studio/XIAO-ESP32-C3/compact-enclosure/README.md) | V1 / `v0.1.0-alpha` | Experimental | PETG | 24.52 g / 8.03 m | 2h 18m 40s | EUR 0.49 |
+
+Filament, print time and cost are PrusaSlicer estimates with the repository reference profile (totals over all parts, cost at EUR 20/kg). They are not measured values. See each design's README.
 
 [![Universal TH35 DIN Rail Mount](generic/TH35/din-rail-mount/images/TH35_DIN_Rail_Mount_V1_base_preview.png)](generic/TH35/din-rail-mount/README.md)
 [![Flush-Mount Box Adapter](jablotron/JA-112R/up-mount-adapter/images/JA112R_UP-Montageadapter_V10_preview.png)](jablotron/JA-112R/up-mount-adapter/README.md)

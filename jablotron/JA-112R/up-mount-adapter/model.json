@@ -24,5 +24,65 @@
     "require_watertight": true,
     "physical_fitment_verified": false,
     "tamper_protection_verified": false
+  },
+  "print": {
+    "recommended_material": "PETG",
+    "material_note": "Non-carbon-filled PETG, white suggested (design README).",
+    "filament_diameter_mm": 1.75,
+    "nozzle_diameter_mm": 0.4,
+    "layer_height_mm": 0.2,
+    "wall_count": 5,
+    "infill_percent": 40,
+    "settings_note": "Layer height, walls, infill and material from the design README (unvalidated starting settings). Filament and nozzle diameter are the repository reference values; the README does not state them.",
+    "cost_reference_eur_per_kg": 20,
+    "parts": [
+      {
+        "id": "jablotron-ja112r-up-mount-adapter",
+        "orientation": "Flat rear face down, as exported (the STL's Z=0 plane is the rear face).",
+        "supports": "none",
+        "supports_note": "README: supports are not expected to be necessary for this geometry; verify in the slicer.",
+        "theoretical_solid_mass": {
+          "material": "PETG",
+          "density_g_per_cm3": 1.27,
+          "grams": 60.59
+        },
+        "slicer_estimate": {
+          "slicer": "PrusaSlicer",
+          "slicer_version": "2.8.1",
+          "profile_name": "AEGIS reference FFF 0.4 mm nozzle / 1.75 mm filament",
+          "profile_version": "1.0.0",
+          "material_profile": "PETG",
+          "profile_sha256": "12611c4d6d0505514e147ca64a177d9b8351c1366da6932428e61f1d7900fc22",
+          "stl_sha256": "9cf55d3887b5d19c9ea9846616e4427bc0fe4b21a324e40103afd4c2bb496983",
+          "inputs_sha256": "7c5e1f4246c125c01f053805a6405f44a51db657a64717eaed24321629fa7441",
+          "filament_g": 44.65,
+          "filament_m": 14.62,
+          "filament_cm3": 35.16,
+          "print_time_s": 12304,
+          "print_time": "3h 25m 4s",
+          "material_cost_eur": 0.89
+        },
+        "measured": {
+          "filament_g": null,
+          "print_time_s": null,
+          "printer": null,
+          "notes": null
+        }
+      }
+    ],
+    "totals": {
+      "theoretical_solid_mass_g": 60.59,
+      "slicer_estimate": {
+        "filament_g": 44.65,
+        "filament_m": 14.62,
+        "print_time_s": 12304,
+        "print_time": "3h 25m 4s",
+        "material_cost_eur": 0.89
+      },
+      "measured": {
+        "filament_g": null,
+        "print_time_s": null
+      }
+    }
   }
 }

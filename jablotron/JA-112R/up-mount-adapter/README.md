@@ -42,6 +42,36 @@ For a vertically oriented 60 mm box, the lower original housing fixing (tamper s
 
 Non-carbon-filled PETG (white suggested), 0.20 mm layers, 5 perimeters, 40% infill. Print flat rear face down. Supports are not expected to be necessary for this geometry; verify in slicer. These are unvalidated starting settings. The guides position the housing; do not force it into place.
 
+<!-- BEGIN GENERATED PRINT INFO -->
+## Print information
+
+Recommended starting settings. They are not validated by a physical print.
+
+| Setting | Value |
+| --- | --- |
+| Recommended material | PETG – Non-carbon-filled PETG, white suggested (design README). |
+| Filament diameter | 1.75 mm |
+| Nozzle diameter | 0.4 mm |
+| Layer height | 0.2 mm |
+| Wall count | 5 |
+| Infill | 40% |
+
+Layer height, walls, infill and material from the design README (unvalidated starting settings). Filament and nozzle diameter are the repository reference values; the README does not state them.
+
+| Part | Print orientation | Supports |
+| --- | --- | --- |
+| jablotron-ja112r-up-mount-adapter | Flat rear face down, as exported (the STL's Z=0 plane is the rear face). | none. README: supports are not expected to be necessary for this geometry; verify in the slicer. |
+
+| Part | Theoretical solid mass (100% infill) | Slicer estimate: filament | Slicer estimate: print time | Estimated material cost | Measured filament | Measured print time |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| jablotron-ja112r-up-mount-adapter | 60.59 g | 44.65 g / 14.62 m | 3h 25m 4s | EUR 0.89 | not measured | not measured |
+
+- **Slicer estimate:** PrusaSlicer 2.8.1, profile "AEGIS reference FFF 0.4 mm nozzle / 1.75 mm filament" v1.0.0 ([`slicer/reference-profile.ini`](../../../slicer/reference-profile.ini) with [`slicer/materials/PETG.ini`](../../../slicer/materials/PETG.ini)) and the settings above. The job includes one skirt loop. Computed by `scripts/slice_models.py` from the committed STL. It is an estimate, not a measured value.
+- **Estimated material cost:** slicer filament mass × EUR 20/kg reference price. Not a quote.
+- **Theoretical solid mass:** mesh volume × PETG density (1.27 g/cm³). It is neither a slicer estimate nor a measured weight.
+- **Measured values:** "not measured" until a printed part has been weighed and timed and the result has been recorded in `model.json`.
+<!-- END GENERATED PRINT INFO -->
+
 ## Safety and licence
 
 Use only a disconnected low-voltage box, not a live mains or telephone installation. Isolate the BUS according to manufacturer instructions before work. Verify secure retention, removal and housing tamper, cable routing, service access, material suitability and radio/BUS operation with a competent installer before operational use. All physical checks remain open. No universal box compatibility, certification or manufacturer endorsement is claimed.

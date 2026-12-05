@@ -8,6 +8,7 @@
 - [ ] STL regenerated
 - [ ] Geometry validated
 - [ ] Preview regenerated
+- [ ] Print information complete and estimates recomputed (`scripts/slice_models.py --write`)
 - [ ] Model metadata updated
 - [ ] Documentation updated
 - [ ] Changelog updated

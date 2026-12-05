@@ -63,5 +63,98 @@
         "manufacturer_requirements_checked": false
       }
     }
-  ]
+  ],
+  "print": {
+    "recommended_material": "PETG",
+    "material_note": "Non-conductive, unfilled PETG (design README).",
+    "filament_diameter_mm": 1.75,
+    "nozzle_diameter_mm": 0.4,
+    "layer_height_mm": 0.2,
+    "wall_count": 5,
+    "infill_percent": 40,
+    "settings_note": "Nozzle, layer height, walls and material from the design README. The README gives 40-60% infill; the estimate uses the lower bound, 40%. Filament diameter is the repository reference value.",
+    "cost_reference_eur_per_kg": 20,
+    "parts": [
+      {
+        "id": "base",
+        "orientation": "On its side, as exported (hook cross-section in the layer plane).",
+        "supports": "none",
+        "supports_note": "README: no large support regions designed; check small horizontal bores in the slicer and support only if required.",
+        "theoretical_solid_mass": {
+          "material": "PETG",
+          "density_g_per_cm3": 1.27,
+          "grams": 14.96
+        },
+        "slicer_estimate": {
+          "slicer": "PrusaSlicer",
+          "slicer_version": "2.8.1",
+          "profile_name": "AEGIS reference FFF 0.4 mm nozzle / 1.75 mm filament",
+          "profile_version": "1.0.0",
+          "material_profile": "PETG",
+          "profile_sha256": "12611c4d6d0505514e147ca64a177d9b8351c1366da6932428e61f1d7900fc22",
+          "stl_sha256": "22ca483d452025048bb340b2bae43d04296164bb7b92b229eaff22ff7be9ea1e",
+          "inputs_sha256": "fdc192b9794135df4b16617bc4cad977fa4b4efcdb0fbc8e68bec849a4b22ba8",
+          "filament_g": 13.22,
+          "filament_m": 4.33,
+          "filament_cm3": 10.41,
+          "print_time_s": 4151,
+          "print_time": "1h 9m 11s",
+          "material_cost_eur": 0.26
+        },
+        "measured": {
+          "filament_g": null,
+          "print_time_s": null,
+          "printer": null,
+          "notes": null
+        }
+      },
+      {
+        "id": "jaw",
+        "orientation": "On its side, as exported (hook cross-section in the layer plane).",
+        "supports": "none",
+        "supports_note": "README: support only if required; use a brim for the narrow jaw. The estimate does not include a brim.",
+        "theoretical_solid_mass": {
+          "material": "PETG",
+          "density_g_per_cm3": 1.27,
+          "grams": 3.7
+        },
+        "slicer_estimate": {
+          "slicer": "PrusaSlicer",
+          "slicer_version": "2.8.1",
+          "profile_name": "AEGIS reference FFF 0.4 mm nozzle / 1.75 mm filament",
+          "profile_version": "1.0.0",
+          "material_profile": "PETG",
+          "profile_sha256": "12611c4d6d0505514e147ca64a177d9b8351c1366da6932428e61f1d7900fc22",
+          "stl_sha256": "0a25029533b4b0cc55aa2ec0ab096c7fd9beea6f1dffaf2837f3005d71eac791",
+          "inputs_sha256": "a0089726c537ff18f0b49383da3e32c98dd16c157f7e514392edb2200688fae4",
+          "filament_g": 3.77,
+          "filament_m": 1.23,
+          "filament_cm3": 2.97,
+          "print_time_s": 1365,
+          "print_time": "22m 45s",
+          "material_cost_eur": 0.08
+        },
+        "measured": {
+          "filament_g": null,
+          "print_time_s": null,
+          "printer": null,
+          "notes": null
+        }
+      }
+    ],
+    "totals": {
+      "theoretical_solid_mass_g": 18.66,
+      "slicer_estimate": {
+        "filament_g": 16.99,
+        "filament_m": 5.56,
+        "print_time_s": 5516,
+        "print_time": "1h 31m 56s",
+        "material_cost_eur": 0.34
+      },
+      "measured": {
+        "filament_g": null,
+        "print_time_s": null
+      }
+    }
+  }
 }

@@ -57,6 +57,39 @@ Assembly axes: X along rail, Y across rail, Z toward rail. Equipment face Z=0; r
 
 Non-conductive, unfilled PETG; 0.4 mm nozzle, 0.20 mm layer height, 5 walls, 40–60% infill. Both STLs are exported on their sides, hook cross-section in layer plane. Use a brim for the narrow jaw. No large support regions designed; verify horizontal small bores and nut recesses in slicer, use support only if required. Test dimensional compensation, layer adhesion, and screw fit. Do not assume filament flame or temperature ratings from PETG designation.
 
+<!-- BEGIN GENERATED PRINT INFO -->
+## Print information
+
+Recommended starting settings. They are not validated by a physical print.
+
+| Setting | Value |
+| --- | --- |
+| Recommended material | PETG – Non-conductive, unfilled PETG (design README). |
+| Filament diameter | 1.75 mm |
+| Nozzle diameter | 0.4 mm |
+| Layer height | 0.2 mm |
+| Wall count | 5 |
+| Infill | 40% |
+
+Nozzle, layer height, walls and material from the design README. The README gives 40-60% infill; the estimate uses the lower bound, 40%. Filament diameter is the repository reference value.
+
+| Part | Print orientation | Supports |
+| --- | --- | --- |
+| base | On its side, as exported (hook cross-section in the layer plane). | none. README: no large support regions designed; check small horizontal bores in the slicer and support only if required. |
+| jaw | On its side, as exported (hook cross-section in the layer plane). | none. README: support only if required; use a brim for the narrow jaw. The estimate does not include a brim. |
+
+| Part | Theoretical solid mass (100% infill) | Slicer estimate: filament | Slicer estimate: print time | Estimated material cost | Measured filament | Measured print time |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| base | 14.96 g | 13.22 g / 4.33 m | 1h 9m 11s | EUR 0.26 | not measured | not measured |
+| jaw | 3.70 g | 3.77 g / 1.23 m | 22m 45s | EUR 0.08 | not measured | not measured |
+| **Total** | 18.66 g | 16.99 g / 5.56 m | 1h 31m 56s | EUR 0.34 | not measured | not measured |
+
+- **Slicer estimate:** PrusaSlicer 2.8.1, profile "AEGIS reference FFF 0.4 mm nozzle / 1.75 mm filament" v1.0.0 ([`slicer/reference-profile.ini`](../../../slicer/reference-profile.ini) with [`slicer/materials/PETG.ini`](../../../slicer/materials/PETG.ini)) and the settings above. Each part is sliced as a separate job, including one skirt loop; the total is the sum of the parts. Computed by `scripts/slice_models.py` from the committed STL. It is an estimate, not a measured value.
+- **Estimated material cost:** slicer filament mass × EUR 20/kg reference price. Not a quote.
+- **Theoretical solid mass:** mesh volume × PETG density (1.27 g/cm³). It is neither a slicer estimate nor a measured weight.
+- **Measured values:** "not measured" until a printed part has been weighed and timed and the result has been recorded in `model.json`.
+<!-- END GENERATED PRINT INFO -->
+
 ## Source and build
 
 OpenSCAD CAD entry points `cad/TH35_DIN_Rail_Mount_V1_base.scad` and `cad/TH35_DIN_Rail_Mount_V1_jaw.scad` share `cad/mount.scad` and the original SVG logo. Export each entry point separately, for example:

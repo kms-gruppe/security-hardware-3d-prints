@@ -60,6 +60,15 @@ STATUS_LABELS = {
     "stable": "Stable",
 }
 
+# Print information. The slicer pin must match scripts/install_prusaslicer.sh.
+PRUSASLICER_VERSION = "2.8.1"
+SLICER_DIR_NAME = "slicer"
+REFERENCE_PROFILE_NAME = "reference-profile.ini"
+COST_REFERENCE_EUR_PER_KG = 20.0
+PRINT_BEGIN = "<!-- BEGIN GENERATED PRINT INFO -->"
+PRINT_END = "<!-- END GENERATED PRINT INFO -->"
+NOT_MEASURED = "not measured"
+
 INDEX_BEGIN = "<!-- BEGIN GENERATED MODEL INDEX -->"
 INDEX_END = "<!-- END GENERATED MODEL INDEX -->"
 
@@ -97,7 +106,7 @@ def load_schema(root: Path = REPO_ROOT) -> dict:
     return json.loads((root / "schema" / "model.schema.json").read_text(encoding="utf-8"))
 
 
-def discover_designs(root: Path | None = None) -> list[Design]:
+def discover_designs(root: Path | None = None, validate: bool = True) -> list[Design]:
     root = root or REPO_ROOT
     schema = load_schema(root)
     designs: list[Design] = []
@@ -106,6 +115,9 @@ def discover_designs(root: Path | None = None) -> list[Design]:
         if any(part in skipped for part in path.parts):
             continue
         data = json.loads(path.read_text(encoding="utf-8"))
+        if not validate:
+            designs.append(Design(path=path, directory=path.parent, data=data))
+            continue
         try:
             jsonschema.validate(data, schema)
         except jsonschema.ValidationError as exc:
@@ -348,11 +360,127 @@ def theoretical_mass(volume_mm3: float) -> dict:
     }
 
 
+def file_sha256(path: Path) -> str:
+    import hashlib
+
+    digest = hashlib.sha256()
+    with path.open("rb") as handle:
+        for chunk in iter(lambda: handle.read(1024 * 1024), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
+
+
+def reference_profile_path(root: Path) -> Path:
+    return root / SLICER_DIR_NAME / REFERENCE_PROFILE_NAME
+
+
+def material_profile_path(root: Path, material: str) -> Path:
+    return root / SLICER_DIR_NAME / "materials" / f"{material}.ini"
+
+
+def profile_header(root: Path) -> dict:
+    """Read profile_name and profile_version from the comment header of the reference profile."""
+    values: dict[str, str] = {}
+    for line in reference_profile_path(root).read_text(encoding="utf-8").splitlines():
+        match = re.match(r"^#\s*(profile_name|profile_version)\s*=\s*(.+?)\s*$", line)
+        if match:
+            values[match.group(1)] = match.group(2)
+    if "profile_name" not in values or "profile_version" not in values:
+        raise SystemExit(f"{reference_profile_path(root)} must declare profile_name and profile_version in its header")
+    return values
+
+
+def profile_sha256(root: Path, material: str) -> str:
+    """One digest over the reference profile and the material overlay, in load order."""
+    import hashlib
+
+    digest = hashlib.sha256()
+    for path in (reference_profile_path(root), material_profile_path(root, material)):
+        digest.update(path.name.encode("utf-8") + b"\0")
+        digest.update(path.read_bytes())
+        digest.update(b"\0")
+    return digest.hexdigest()
+
+
+def slicer_overrides(print_info: dict, part_print: dict) -> dict:
+    """Per-model settings applied on top of the reference profile. Keys are PrusaSlicer options."""
+    return {
+        "nozzle_diameter": print_info["nozzle_diameter_mm"],
+        "filament_diameter": print_info["filament_diameter_mm"],
+        "layer_height": print_info["layer_height_mm"],
+        "perimeters": print_info["wall_count"],
+        "fill_density": f"{number_token(print_info['infill_percent'])}%",
+        "support_material": 1 if part_print["supports"] == "required" else 0,
+    }
+
+
+def number_token(value: float) -> str:
+    return str(int(value)) if float(value).is_integer() else f"{value:g}"
+
+
+def estimate_inputs_sha256(stl_sha256: str, profile_digest: str, slicer_version: str, overrides: dict) -> str:
+    import hashlib
+
+    canonical = json.dumps(
+        {"stl_sha256": stl_sha256, "profile_sha256": profile_digest, "slicer_version": slicer_version, "overrides": overrides},
+        sort_keys=True,
+        separators=(",", ":"),
+    )
+    return hashlib.sha256(canonical.encode("utf-8")).hexdigest()
+
+
+def format_duration(seconds: int) -> str:
+    days, rest = divmod(int(seconds), 86400)
+    hours, rest = divmod(rest, 3600)
+    minutes, secs = divmod(rest, 60)
+    parts = []
+    if days:
+        parts.append(f"{days}d")
+    if days or hours:
+        parts.append(f"{hours}h")
+    if days or hours or minutes:
+        parts.append(f"{minutes}m")
+    parts.append(f"{secs}s")
+    return " ".join(parts)
+
+
+def material_cost_eur(grams: float) -> float:
+    return round(grams * COST_REFERENCE_EUR_PER_KG / 1000.0, 2)
+
+
+def print_part_ids(design: Design) -> list[str]:
+    return [part["id"] for part in parts_of(design)]
+
+
+def print_totals(parts: list[dict]) -> dict:
+    """Sum per-part slicer estimates and theoretical masses. Measured totals are only set when every part was measured."""
+    grams = round(sum(item["slicer_estimate"]["filament_g"] for item in parts), 2)
+    metres = round(sum(item["slicer_estimate"]["filament_m"] for item in parts), 2)
+    seconds = int(sum(item["slicer_estimate"]["print_time_s"] for item in parts))
+    theoretical = round(sum(item["theoretical_solid_mass"]["grams"] for item in parts), 2)
+    measured_g = [item["measured"]["filament_g"] for item in parts]
+    measured_s = [item["measured"]["print_time_s"] for item in parts]
+    return {
+        "theoretical_solid_mass_g": theoretical,
+        "slicer_estimate": {
+            "filament_g": grams,
+            "filament_m": metres,
+            "print_time_s": seconds,
+            "print_time": format_duration(seconds),
+            "material_cost_eur": material_cost_eur(grams),
+        },
+        "measured": {
+            "filament_g": round(sum(measured_g), 2) if all(value is not None for value in measured_g) else None,
+            "print_time_s": int(sum(measured_s)) if all(value is not None for value in measured_s) else None,
+        },
+    }
+
+
 def render_model_index(designs: list[Design], root: Path) -> str:
     ordered = sorted(designs, key=lambda item: (item.data["manufacturer"].lower(), item.data["device"].lower(), item.id))
     rows = [
-        "| Manufacturer | Device | Design | Revision | Status |",
-        "| --- | --- | --- | --- | --- |",
+        "| Manufacturer | Device | Design | Revision | Status | Material | Filament (est.) | Print time (est.) | Material cost (est.) |",
+        "| --- | --- | --- | --- | --- | --- | ---: | ---: | ---: |",
     ]
     images: list[str] = []
     for design in ordered:
@@ -360,9 +488,25 @@ def render_model_index(designs: list[Design], root: Path) -> str:
         readme = (design.directory / "README.md").relative_to(root).as_posix()
         revision = f"V{data['revision']} / `v{data['version']}`"
         status = STATUS_LABELS[data["status"]]
-        rows.append(f"| {data['manufacturer']} | {data['device']} | [{data['name']}]({readme}) | {revision} | {status} |")
+        info = data.get("print") or {}
+        totals = (info.get("totals") or {}).get("slicer_estimate")
+        if totals:
+            material = info.get("recommended_material", "")
+            filament = f"{totals['filament_g']:.2f} g / {totals['filament_m']:.2f} m"
+            duration = totals["print_time"]
+            cost = f"EUR {totals['material_cost_eur']:.2f}"
+        else:
+            material = filament = duration = cost = "missing"
+        rows.append(
+            f"| {data['manufacturer']} | {data['device']} | [{data['name']}]({readme}) | {revision} | {status} "
+            f"| {material} | {filament} | {duration} | {cost} |"
+        )
         preview_rel = data.get("preview") or (parts_of(design)[0]["preview"] if parts_of(design) else None)
         if preview_rel:
             preview = (design.directory / preview_rel).relative_to(root).as_posix()
             images.append(f"[![{data['name']}]({preview})]({readme})")
-    return "\n".join([*rows, "", *images]).rstrip() + "\n"
+    note = (
+        "Filament, print time and cost are PrusaSlicer estimates with the repository reference profile "
+        "(totals over all parts, cost at EUR 20/kg). They are not measured values. See each design's README."
+    )
+    return "\n".join([*rows, "", note, "", *images]).rstrip() + "\n"

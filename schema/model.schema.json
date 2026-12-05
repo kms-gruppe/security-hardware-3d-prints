@@ -4,7 +4,7 @@
   "title": "Security Hardware 3D Print design",
   "type": "object",
   "additionalProperties": false,
-  "required": ["id", "manufacturer", "device", "name", "revision", "version", "status", "units", "license"],
+  "required": ["id", "manufacturer", "device", "name", "revision", "version", "status", "units", "license", "print"],
   "properties": {
     "id": {
       "type": "string",
@@ -40,6 +40,8 @@
       "minItems": 1,
       "items": {"$ref": "#/$defs/part"}
     }
+,
+    "print": {"$ref": "#/$defs/print"}
   },
   "oneOf": [
     {
@@ -101,6 +103,323 @@
         "dimension_tolerance_mm": {"type": "number", "exclusiveMinimum": 0},
         "expected_dimensions_mm": {"$ref": "#/$defs/dimensions"},
         "validation": {"$ref": "#/$defs/validation"}
+      }
+    },
+    "print": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Mandatory print information. Recommended settings, then per-part theoretical solid mass, slicer estimates and measured values, kept separate.",
+      "required": [
+        "recommended_material",
+        "filament_diameter_mm",
+        "nozzle_diameter_mm",
+        "layer_height_mm",
+        "wall_count",
+        "infill_percent",
+        "cost_reference_eur_per_kg",
+        "parts",
+        "totals"
+      ],
+      "properties": {
+        "recommended_material": {
+          "type": "string",
+          "enum": [
+            "PLA",
+            "PETG"
+          ],
+          "description": "Material the estimates use. Needs a matching slicer/materials/<material>.ini and a density in the validation standard."
+        },
+        "material_note": {
+          "type": "string"
+        },
+        "filament_diameter_mm": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "nozzle_diameter_mm": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "layer_height_mm": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "wall_count": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "infill_percent": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "settings_note": {
+          "type": "string",
+          "description": "Where the settings come from, for example a documented range and the value used for the estimate."
+        },
+        "cost_reference_eur_per_kg": {
+          "type": "number",
+          "const": 20
+        },
+        "parts": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/printPart"
+          }
+        },
+        "totals": {
+          "$ref": "#/$defs/printTotals"
+        }
+      }
+    },
+    "printPart": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "orientation",
+        "supports",
+        "theoretical_solid_mass",
+        "slicer_estimate",
+        "measured"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+          "description": "Part id, or the design id for a single-part design."
+        },
+        "orientation": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Print orientation from the design documentation, or 'unknown'."
+        },
+        "supports": {
+          "type": "string",
+          "enum": [
+            "none",
+            "required",
+            "unknown"
+          ]
+        },
+        "supports_note": {
+          "type": "string"
+        },
+        "theoretical_solid_mass": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "material",
+            "density_g_per_cm3",
+            "grams"
+          ],
+          "description": "Mesh volume times material density at 100% infill. Not a slicer estimate and not a measured weight.",
+          "properties": {
+            "material": {
+              "type": "string"
+            },
+            "density_g_per_cm3": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "grams": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            }
+          }
+        },
+        "slicer_estimate": {
+          "$ref": "#/$defs/slicerEstimate"
+        },
+        "measured": {
+          "$ref": "#/$defs/measured"
+        }
+      }
+    },
+    "slicerEstimate": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Computed by scripts/slice_models.py. An estimate, not a measured value.",
+      "required": [
+        "slicer",
+        "slicer_version",
+        "profile_name",
+        "profile_version",
+        "material_profile",
+        "profile_sha256",
+        "stl_sha256",
+        "inputs_sha256",
+        "filament_g",
+        "filament_m",
+        "filament_cm3",
+        "print_time_s",
+        "print_time",
+        "material_cost_eur"
+      ],
+      "properties": {
+        "slicer": {
+          "const": "PrusaSlicer"
+        },
+        "slicer_version": {
+          "type": "string"
+        },
+        "profile_name": {
+          "type": "string"
+        },
+        "profile_version": {
+          "type": "string"
+        },
+        "material_profile": {
+          "type": "string"
+        },
+        "profile_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "stl_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "inputs_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "filament_g": {
+          "type": "number",
+          "minimum": 0
+        },
+        "filament_m": {
+          "type": "number",
+          "minimum": 0
+        },
+        "filament_cm3": {
+          "type": "number",
+          "minimum": 0
+        },
+        "print_time_s": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "print_time": {
+          "type": "string"
+        },
+        "material_cost_eur": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Slicer grams times the EUR 20/kg reference price. Estimate."
+        }
+      }
+    },
+    "measured": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Values from an actual print. Null until someone measures them.",
+      "required": [
+        "filament_g",
+        "print_time_s",
+        "printer",
+        "notes"
+      ],
+      "properties": {
+        "filament_g": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "print_time_s": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "printer": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "notes": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "printTotals": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Sums over all parts. For a single-part design they equal that part.",
+      "required": [
+        "theoretical_solid_mass_g",
+        "slicer_estimate",
+        "measured"
+      ],
+      "properties": {
+        "theoretical_solid_mass_g": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "slicer_estimate": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "filament_g",
+            "filament_m",
+            "print_time_s",
+            "print_time",
+            "material_cost_eur"
+          ],
+          "properties": {
+            "filament_g": {
+              "type": "number",
+              "minimum": 0
+            },
+            "filament_m": {
+              "type": "number",
+              "minimum": 0
+            },
+            "print_time_s": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "print_time": {
+              "type": "string"
+            },
+            "material_cost_eur": {
+              "type": "number",
+              "minimum": 0
+            }
+          }
+        },
+        "measured": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "filament_g",
+            "print_time_s"
+          ],
+          "properties": {
+            "filament_g": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "minimum": 0
+            },
+            "print_time_s": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 0
+            }
+          }
+        }
       }
     }
   }
