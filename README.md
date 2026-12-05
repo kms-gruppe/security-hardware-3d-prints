@@ -3,6 +3,7 @@
 ![Security Hardware 3D Prints](github/preview-image/preview-light.png)
 
 [![Hardware licence: CERN-OHL-S-2.0](https://img.shields.io/badge/Hardware%20licence-CERN--OHL--S--2.0-blue)](LICENSE)
+[![Tooling licence: MIT](https://img.shields.io/badge/Tooling%20licence-MIT-yellow)](LICENSES/MIT.txt)
 [![Status: experimental](https://img.shields.io/badge/Status-experimental-orange)](#project-status)
 
 **Open-source mounting adapters, brackets and practical 3D-printable accessories for security and alarm systems like JABLOTRON, AJAX Systems, ReconEyez by Vosker and more.**
@@ -37,12 +38,13 @@ Contributions, fitment reports and improvements are welcome. Read [CONTRIBUTING.
 
 ## Licence
 
-The original hardware design files and their associated design documentation are made available under the **CERN Open Hardware Licence Version 2 – Strongly Reciprocal (CERN-OHL-S-2.0)**, to the extent the project has rights to license them. See [LICENSE](LICENSE) and [NOTICE.md](NOTICE.md).
+This repository uses two licences. Trademark rights are separate from both; see [NOTICE.md](NOTICE.md).
 
-Private and commercial use are permitted under the licence's conditions. Redistribution of covered designs or products is subject to its source-sharing and notice obligations. The licence text governs; this summary is not a substitute for it.
+- **Hardware designs:** The original hardware design files (CAD and STL) and their associated design documentation are made available under the **CERN Open Hardware Licence Version 2 – Strongly Reciprocal (CERN-OHL-S-2.0)**, to the extent the project has rights to license them. See [LICENSE](LICENSE) and [LICENSES/CERN-OHL-S-2.0.txt](LICENSES/CERN-OHL-S-2.0.txt). Private and commercial use are permitted under the licence's conditions. Redistribution of covered designs or products is subject to its source-sharing and notice obligations. The licence text governs; this summary is not a substitute for it.
+- **Tooling:** Python scripts, shell scripts, GitHub workflows and JSON schemas are made available under the **MIT Licence**. See [LICENSES/MIT.txt](LICENSES/MIT.txt).
 
 ## Independence and trademarks
 
-AEGIS Protect is the intended project maintainer. Manufacturer names and model numbers identify intended compatibility only. This is not an official product or an endorsement by any manufacturer. Third-party trademarks remain with their respective owners; no rights in third-party products or documentation are granted.
+AEGIS Protect is the intended project maintainer. Manufacturer names and model numbers identify intended compatibility only. This is not an official product or an endorsement by any manufacturer. The AEGIS Protect name, logo and brand identity are not licensed under CERN-OHL-S-2.0 or MIT. Third-party trademarks remain with their respective owners; no rights in third-party products or documentation are granted.
 
 [AEGIS Protect](https://www.aegis-protect.de)

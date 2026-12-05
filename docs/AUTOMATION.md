@@ -112,3 +112,7 @@ These workflows have no path filters, so every pull request receives a result. I
 - `Dependency review`
 
 Do not require `Release model`. That job runs only when a tag is pushed, and a pull request would otherwise wait for a check that never starts.
+
+## Licence
+
+The workflows and the Python and shell scripts in `scripts/` are licensed under the MIT Licence. The hardware designs they build remain under CERN-OHL-S-2.0. See [NOTICE.md](../NOTICE.md).

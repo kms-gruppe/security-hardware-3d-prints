@@ -1,4 +1,9 @@
 #!/usr/bin/env bash
+
+# SPDX-FileCopyrightText: 2026 AEGIS Protect GmbH
+#
+# SPDX-License-Identifier: MIT
+
 # Install one pinned OpenSCAD build for GitHub Actions.
 # 2026.11-RC0 is a pre-release. The newest stable upstream tag is still
 # openscad-2021.01. Do not replace this URL with a floating latest release.

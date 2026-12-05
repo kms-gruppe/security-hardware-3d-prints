@@ -1,4 +1,9 @@
 #!/usr/bin/env python3
+
+# SPDX-FileCopyrightText: 2026 AEGIS Protect GmbH
+#
+# SPDX-License-Identifier: MIT
+
 """Check design documentation, or refresh only the generated model index."""
 
 from __future__ import annotations
@@ -14,6 +19,7 @@ from common import (
     INDEX_BEGIN,
     INDEX_END,
     SOURCE_URL,
+    MIT_SPDX_LINE,
     SPDX_LINE,
     STATUS_LABELS,
     append_summary,
@@ -74,6 +80,49 @@ def check_links(path: Path, root: Path, problems: list[str]) -> None:
             continue
         if not resolved.is_file():
             add(problems, f"{path.relative_to(root)} has a broken link: {target}")
+
+
+def check_tooling_licences(root: Path, problems: list[str]) -> None:
+    mit_path = root / "LICENSES" / "MIT.txt"
+    if not mit_path.is_file():
+        add(problems, "LICENSES/MIT.txt is missing")
+    else:
+        mit_text = mit_path.read_text(encoding="utf-8")
+        if "Permission is hereby granted, free of charge" not in mit_text:
+            add(problems, "LICENSES/MIT.txt does not contain the MIT permission grant")
+    cern_copy = root / "LICENSES" / "CERN-OHL-S-2.0.txt"
+    license_path = root / "LICENSE"
+    if not cern_copy.is_file():
+        add(problems, "LICENSES/CERN-OHL-S-2.0.txt is missing")
+    elif license_path.is_file() and cern_copy.read_text(encoding="utf-8") != license_path.read_text(encoding="utf-8"):
+        add(problems, "LICENSES/CERN-OHL-S-2.0.txt does not match LICENSE")
+
+    tooling_files = sorted(
+        list(root.glob("scripts/*.py"))
+        + list(root.glob("scripts/*.sh"))
+        + list((root / ".github" / "workflows").glob("*.yml"))
+    )
+    for path in tooling_files:
+        file_text = path.read_text(encoding="utf-8")
+        relative = path.relative_to(root)
+        if MIT_SPDX_LINE not in file_text:
+            add(problems, f"{relative} is missing {MIT_SPDX_LINE}")
+        if "SPDX-FileCopyrightText:" not in file_text:
+            add(problems, f"{relative} is missing SPDX-FileCopyrightText")
+
+    reuse_path = root / "REUSE.toml"
+    schema_files = sorted((root / "schema").glob("*.json"))
+    if schema_files:
+        if not reuse_path.is_file():
+            add(problems, "REUSE.toml is missing; JSON schemas cannot carry comment headers")
+        else:
+            reuse_text = reuse_path.read_text(encoding="utf-8")
+            if "SPDX-License-Identifier" not in reuse_text or "MIT" not in reuse_text:
+                add(problems, "REUSE.toml does not declare the MIT licence")
+            for schema in schema_files:
+                relative = schema.relative_to(root).as_posix()
+                if relative not in reuse_text:
+                    add(problems, f"REUSE.toml does not annotate {relative}")
 
 
 def check_cad_text(path: Path, root: Path, problems: list[str]) -> None:
@@ -146,12 +195,13 @@ def check_repository(root: Path, problems: list[str]) -> None:
             add(problems, "LICENSE does not start with the CERN-OHL-S-2.0 title")
         if len(license_text) < 12000:
             add(problems, "LICENSE is shorter than the full CERN-OHL-S-2.0 text")
+    check_tooling_licences(root, problems)
     notice_path = root / "NOTICE.md"
     if not notice_path.is_file():
         add(problems, "NOTICE.md is missing")
     else:
         notice = notice_path.read_text(encoding="utf-8")
-        for required in (SPDX_LINE, "CERN-OHL-S-2.0", SOURCE_URL, "not licensed under"):
+        for required in (SPDX_LINE, MIT_SPDX_LINE, "CERN-OHL-S-2.0", SOURCE_URL, "not licensed under"):
             if required not in notice:
                 add(problems, f"NOTICE.md is missing {required}")
         check_links(notice_path, root, problems)

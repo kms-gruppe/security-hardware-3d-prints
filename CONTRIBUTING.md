@@ -7,9 +7,9 @@ We welcome improvements to existing designs, fitment reports and new mounting ac
 3. Keep the editable CAD file as the source of truth. Include the updated STL export and change log.
 4. Document actual measurements, intended hardware, tolerances, material and print orientation. Separate assumptions from verified values.
 5. Report geometry checks and physical test results separately. Never describe untested designs as certified or production-ready.
-6. Submit a pull request. By submitting original contributions, you agree to make them available under the repository's CERN-OHL-S-2.0 licence, to the extent you hold the necessary rights.
+6. Submit a pull request. By submitting original contributions, you agree, to the extent you hold the necessary rights, to make hardware design files (CAD, STL and associated hardware documentation) available under CERN-OHL-S-2.0, and to make Python scripts, shell scripts, GitHub workflows and JSON schemas available under the MIT Licence.
 
-Preserve licence and source-location notices. Include dated modification notices for changes to covered source. Do not include manufacturer's proprietary files, customer information, access credentials, alarm layouts or identifiable device serial numbers. Remove photo metadata and redact identifying details before uploading.
+Preserve licence and source-location notices. Tooling files that support comments must keep their MIT SPDX headers; JSON schemas are annotated in `REUSE.toml`. Include dated modification notices for changes to covered source. Do not include manufacturer's proprietary files, customer information, access credentials, alarm layouts or identifiable device serial numbers. Remove photo metadata and redact identifying details before uploading.
 
 ## Automation
 

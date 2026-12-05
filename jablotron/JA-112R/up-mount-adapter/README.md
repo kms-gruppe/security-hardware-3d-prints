@@ -85,4 +85,4 @@ The origin is at the centre of the bottom edge of the cover. X is horizontal, Y 
 
 The V8 STL is a digitally checked, watertight single body. Its physical fit, mechanical strength, cable access and tamper operation are not yet confirmed. See [VALIDATION.md](VALIDATION.md).
 
-Hardware design: CERN-OHL-S-2.0; see the repository [LICENSE](../../../LICENSE) and [notices](../../../NOTICE.md). Independent accessory; no manufacturer approval or certification is claimed.
+Hardware design (CAD, STL and this design's documentation): CERN-OHL-S-2.0; see the repository [LICENSE](../../../LICENSE) and [notices](../../../NOTICE.md). Repository tooling is under the MIT Licence. Independent accessory; no manufacturer approval or certification is claimed.

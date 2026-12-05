@@ -1,3 +1,7 @@
+# SPDX-FileCopyrightText: 2026 AEGIS Protect GmbH
+#
+# SPDX-License-Identifier: MIT
+
 name: Validate STL
 
 on:

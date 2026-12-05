@@ -1,0 +1,11 @@
+version = 1
+
+# JSON has no comment syntax, so SPDX metadata for these tooling files
+# lives here instead of in the files themselves.
+[[annotations]]
+path = [
+    "schema/model.schema.json",
+    "scripts/color-schemes/sh3d-neutral.json",
+]
+SPDX-FileCopyrightText = "2026 AEGIS Protect GmbH"
+SPDX-License-Identifier = "MIT"
