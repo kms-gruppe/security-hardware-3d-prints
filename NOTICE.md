@@ -2,7 +2,7 @@
 
 ## Project: Security Hardware 3D Prints
 
-Maintainer: AEGIS Protect - part of KMS Gruppe
+Maintainer: AEGIS Protect – part of KMS Gruppe
 
 Copyright © 2026 AEGIS Protect GmbH
 
@@ -20,10 +20,12 @@ SPDX-License-Identifier: MIT
 
 Python scripts, shell scripts, GitHub workflows and JSON schemas are licensed under the MIT Licence, to the extent the publisher holds the relevant rights. The full terms are in [LICENSES/MIT.txt](LICENSES/MIT.txt).
 
-## Design development:
-human-directed, AI-assisted CAD drafting and documentation. No third-party manufacturer drawings or private reference photographs are included.
+## Design development
+
+Human-directed, AI-assisted CAD drafting and documentation. No third-party manufacturer drawings or private reference photographs are included.
 
 ## Trademark Notice
+
 The AEGIS Protect name, logo and brand identity are not licensed under the CERN Open Hardware Licence or the MIT Licence. The hardware designs are open source; no trademark rights or rights to represent third-party products as official AEGIS Protect products are granted.
 
 Jablotron, AJAX, ReconEyez by VOSKER and other manufacturer names are used for identification of compatibility only. The project is independent and is not certified or endorsed by those manufacturers.
