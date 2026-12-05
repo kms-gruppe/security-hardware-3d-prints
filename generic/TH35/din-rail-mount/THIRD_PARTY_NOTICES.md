@@ -1,0 +1,3 @@
+# Third-party notices
+
+Independent CAD design; no external CAD source, mesh, or generator incorporated. Nominal TH35/7.5 rail profile referenced from Phoenix Contact product data, article 1207649 (see README). No affiliation or endorsement implied. Existing open-source rail mount approaches were researched but no code or geometry was copied. The original AEGIS Protect logo SVG is supplied as a CAD dependency; trademark rights remain separate from CERN-OHL-S-2.0 hardware licensing. A 0.35° rotation of its imported outline avoids collinear triangulation artifacts in the local STL exporter; the SVG itself is unchanged.
