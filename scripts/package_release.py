@@ -60,8 +60,9 @@ def changelog_excerpt(design) -> str:
     return "\n".join(lines[start:end]).strip() + "\n"
 
 
-def release_notes(design, excerpt: str) -> str:
+def release_notes(design, excerpt: str, stl_hashes: dict[str, str]) -> str:
     data = design.data
+    stl_lines = "".join(f"- `{name}`: `{digest}`\n" for name, digest in sorted(stl_hashes.items()))
     status = STATUS_LABELS[data["status"]]
     return f"""# {data['manufacturer']} {data['device']} — {data['name']} v{data['version']}
 
@@ -77,6 +78,9 @@ The workflow creates a draft. The project owner publishes it manually. Versions 
 - Licence: CERN-OHL-S-2.0
 - Units: millimetres
 
+## Printable STL (SHA-256)
+
+{stl_lines}
 The AEGIS Protect name and logo are trademarks. CERN-OHL-S-2.0 does not grant trademark rights.
 
 ## Changelog
@@ -84,7 +88,7 @@ The AEGIS Protect name and logo are trademarks. CERN-OHL-S-2.0 does not grant tr
 {excerpt}
 ## Package
 
-The ZIP contains the CAD source and its dependencies, the OpenSCAD export built for this release, the preview rendered for this release, the design README, changelog, validation record, licence and notices. SHA-256 checksums are included. The STL bytes can differ from the file committed in git when the geometry still matches the documented comparison tolerances.
+The ZIP contains the CAD source and its dependencies, the STL exactly as committed to the repository (byte for byte, checksum above), the preview rendered for this release, the design README, changelog, validation record, licence and notices. SHA-256 checksums are included. For this release the CAD source was rebuilt with the pinned OpenSCAD and compared with the committed STL within the documented tolerances; the rebuilt file is a verification artefact and is not shipped.
 
 Theoretical solid mass in the validation record is not sliced filament use.
 """
@@ -155,24 +159,36 @@ def main() -> int:
         staging = Path(temporary) / folder_name
         staging.mkdir()
         copy_design_tree(design, root, staging)
+        stl_hashes: dict[str, str] = {}
+        rebuild_dir = Path(temporary) / "rebuild"
+        rebuild_dir.mkdir()
         for part in parts_of(design):
             stl_output = staging / part["stl"]
+            rebuilt_stl = rebuild_dir / f"{part['id']}.stl"
             preview_output = staging / part["preview"]
             log_dir = root / "reports" / "openscad"
-            built = build_part(design, part, binary, stl_output, log_dir / f"{design.id}-{part['id']}-release.log")
+            committed = design_path(design, part["stl"])
+            # Verification only: the rebuilt STL is never shipped.
+            built = build_part(design, part, binary, rebuilt_stl, log_dir / f"{design.id}-{part['id']}-release.log")
             if not built["passed"]:
                 print("CAD build failed: " + "; ".join(built["errors"]), file=sys.stderr)
                 return 1
-            committed = design_path(design, part["stl"])
-            comparison = compare_part(committed, stl_output)
+            comparison = compare_part(committed, rebuilt_stl)
             if not comparison["passed"]:
                 print(f"Rebuilt STL does not match the committed geometry for {part['id']}.", file=sys.stderr)
                 return 1
-            validation = validate_stl(stl_output, part)
+            validation = validate_stl(committed, part)
             if not validation["passed"]:
                 failed = [name for name, item in validation["checks"].items() if item["status"] == "fail"]
-                print(f"Rebuilt STL failed validation for {part['id']}: {', '.join(failed)}", file=sys.stderr)
+                print(f"Committed STL failed validation for {part['id']}: {', '.join(failed)}", file=sys.stderr)
                 return 1
+            stl_output.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(committed, stl_output)
+            committed_hash = file_sha256(committed)
+            if file_sha256(stl_output) != committed_hash:
+                print(f"Packaged STL differs from the committed file for {part['id']}.", file=sys.stderr)
+                return 1
+            stl_hashes[part["stl"]] = committed_hash
             preview_ok, preview_detail = render_part(
                 design, part, binary, preview_output, log_dir / f"{design.id}-{part['id']}-release-preview.log"
             )
@@ -184,7 +200,7 @@ def main() -> int:
         (staging / "SHA256SUMS.txt").write_text(sums, encoding="utf-8")
         write_zip(staging, zip_path)
 
-    notes = release_notes(design, changelog_excerpt(design))
+    notes = release_notes(design, changelog_excerpt(design), stl_hashes)
     notes_path = output / "RELEASE_NOTES.md"
     notes_path.write_text(notes, encoding="utf-8")
     zip_sums = output / "SHA256SUMS.txt"

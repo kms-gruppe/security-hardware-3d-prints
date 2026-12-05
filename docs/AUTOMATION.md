@@ -69,7 +69,7 @@ python3 scripts/package_release.py --tag <id>-v<version> --output dist
 | `validate-stl.yml` | Mesh checks on the committed STL files |
 | `documentation-check.yml` | Documentation check on every pull request and on `main` |
 | `dependency-review.yml` | Dependency review on every pull request |
-| `release.yml` | Only for a tag that exactly matches `{id}-v{version}` in a `model.json`, and only when that commit is on `main`: build, validate, preview, ZIP, checksums, draft GitHub Release |
+| `release.yml` | Only for a tag that exactly matches `{id}-v{version}` in a `model.json`, and only when that commit is on `main`: rebuild and compare, validate, preview, ZIP with the committed STL, checksums, draft GitHub Release |
 
 Permissions are read-only except the release job, which has `contents: write`. Pull request code is not built with `pull_request_target`. Fork builds do not receive secrets. Action SHAs are pinned. Concurrency cancels superseded build, validation and documentation runs; it does not cancel a release.
 
@@ -93,11 +93,12 @@ Comparison tolerances and the mass calculation are specified in [`VALIDATION_STA
 3. Write the changelog and replace validation numbers with measurements from the new mesh.
 4. Rebuild, validate and render. Commit the new STL and preview yourself. The workflows will not commit them.
 5. Tag exactly `{id}-v{version}`, for example `jablotron-ja112r-up-mount-adapter-v0.10.0-alpha`. The tag must point at a commit that is already on the protected `main` branch.
-6. Push that tag. The release workflow fetches the full history, rejects a commit that is not on `main`, builds the model again and opens a **draft** release. It does not publish the release. Versions containing `alpha`, `beta` or `rc` are also marked as pre-releases. The release job uses the protected `release` environment and does not restore a shared dependency cache.
+6. Push that tag. The release workflow fetches the full history, rejects a commit that is not on `main`, rebuilds the model to verify it against the committed STL, packages the committed STL and opens a **draft** release. It does not publish the release. Versions containing `alpha`, `beta` or `rc` are also marked as pre-releases. The release job uses the protected `release` environment and does not restore a shared dependency cache.
 7. The project owner reviews the draft and publishes it. That publication is manual.
 8. The release notes repeat the status stored in `model.json`. They do not call a design physically tested or stable because the digital checks passed.
 9. If the tag already has a release, including a draft, the workflow stops and leaves that release as it is. The check lists every release in the repository (`GET /repos/{owner}/{repo}/releases`). It does not use `GET /releases/tags/{tag}`, which returns only published releases, and it does not rely on `gh release view`.
-10. The release is per design. Do not move an existing tag onto another commit, and do not force-push tags or `main`.
+10. The release ZIP contains the committed STL byte for byte, so its SHA-256 is the one reviewed and approved in the pull request. The release job rebuilds the CAD source with the pinned OpenSCAD only to verify it: the rebuilt STL is compared with the committed one using the tolerances in [`VALIDATION_STANDARD.md`](VALIDATION_STANDARD.md), a mismatch stops the release, and the rebuilt file is not shipped. The committed STL is also validated, and its SHA-256 is written to the ZIP's `SHA256SUMS.txt` and to the release notes. The preview in the ZIP is rendered for the release.
+11. The release is per design. Do not move an existing tag onto another commit, and do not force-push tags or `main`.
 
 Creating a `*-v*` tag is limited to the repository admin role. GitHub identifies that role, not a separate human approval, at the moment the tag is pushed. An automated agent that authenticates as the same GitHub user cannot be distinguished from that person. The rulesets do not grant a bypass to GitHub Actions or to any GitHub App. The environment approval and the draft are the human gates after the tag exists.
 
