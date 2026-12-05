@@ -39,7 +39,7 @@ jobs:
         run: bash scripts/install_openscad.sh
 
       - name: Install Python dependencies
-        run: python -m pip install -r scripts/requirements.txt
+        run: python -m pip install --require-hashes -r scripts/requirements.txt
 
       - name: Rebuild and compare geometry
         run: python scripts/build_models.py --check --summary "$GITHUB_STEP_SUMMARY"

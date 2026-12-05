@@ -42,7 +42,9 @@ Set `OPENSCAD_BIN` when the executable is not on `PATH`.
 
 ## Commands
 
-From the repository root, after `python3 -m pip install -r scripts/requirements.txt`:
+`scripts/requirements.txt` pins versions and the SHA-256 hash of every published artefact for those pins. Install with `--require-hashes`. To change a pin, edit `scripts/requirements.in` and regenerate the lock file; do not add an unhashed line to `requirements.txt`.
+
+From the repository root, after `python3 -m pip install --require-hashes -r scripts/requirements.txt`:
 
 ```sh
 python3 scripts/check_documentation.py
@@ -94,7 +96,7 @@ Comparison tolerances and the mass calculation are specified in [`VALIDATION_STA
 6. Push that tag. The release workflow fetches the full history, rejects a commit that is not on `main`, builds the model again and opens a **draft** release. It does not publish the release. Versions containing `alpha`, `beta` or `rc` are also marked as pre-releases. The release job uses the protected `release` environment and does not restore a shared dependency cache.
 7. The project owner reviews the draft and publishes it. That publication is manual.
 8. The release notes repeat the status stored in `model.json`. They do not call a design physically tested or stable because the digital checks passed.
-9. If the tag already has a release, including a draft, the workflow stops and leaves that release as it is.
+9. If the tag already has a release, including a draft, the workflow stops and leaves that release as it is. The check lists every release in the repository (`GET /repos/{owner}/{repo}/releases`). It does not use `GET /releases/tags/{tag}`, which returns only published releases, and it does not rely on `gh release view`.
 10. The release is per design. Do not move an existing tag onto another commit, and do not force-push tags or `main`.
 
 Creating a `*-v*` tag is limited to the repository admin role. GitHub identifies that role, not a separate human approval, at the moment the tag is pushed. An automated agent that authenticates as the same GitHub user cannot be distinguished from that person. The rulesets do not grant a bypass to GitHub Actions or to any GitHub App. The environment approval and the draft are the human gates after the tag exists.

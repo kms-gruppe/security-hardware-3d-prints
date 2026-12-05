@@ -36,7 +36,7 @@ jobs:
           cache-dependency-path: scripts/requirements.txt
 
       - name: Install Python dependencies
-        run: python -m pip install -r scripts/requirements.txt
+        run: python -m pip install --require-hashes -r scripts/requirements.txt
 
       - name: Validate committed STL files
         run: python scripts/validate_models.py --summary "$GITHUB_STEP_SUMMARY"

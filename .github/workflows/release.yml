@@ -48,7 +48,7 @@ jobs:
           python-version: "3.12"
 
       - name: Install Python dependencies
-        run: python -m pip install -r scripts/requirements.txt
+        run: python -m pip install --require-hashes -r scripts/requirements.txt
 
       - name: Accept only a model tag
         run: python scripts/package_release.py --tag "${GITHUB_REF_NAME}" --output dist --dry-run
@@ -56,12 +56,7 @@ jobs:
       - name: Refuse an existing release
         env:
           GH_TOKEN: ${{ github.token }}
-        run: |
-          set -euo pipefail
-          if gh release view "${GITHUB_REF_NAME}" --repo "${GITHUB_REPOSITORY}" >/dev/null 2>&1; then
-            echo "Release ${GITHUB_REF_NAME} already exists and will not be overwritten."
-            exit 1
-          fi
+        run: python scripts/refuse_existing_release.py --tag "${GITHUB_REF_NAME}" --repo "${GITHUB_REPOSITORY}"
 
       - name: Install pinned OpenSCAD
         run: bash scripts/install_openscad.sh
