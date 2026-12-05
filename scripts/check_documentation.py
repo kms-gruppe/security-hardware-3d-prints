@@ -155,6 +155,15 @@ def check_repository(root: Path, problems: list[str]) -> None:
             if required not in notice:
                 add(problems, f"NOTICE.md is missing {required}")
         check_links(notice_path, root, problems)
+    security_path = root / "SECURITY.md"
+    if not security_path.is_file():
+        add(problems, "SECURITY.md is missing")
+    else:
+        security = security_path.read_text(encoding="utf-8")
+        for required in ("security/advisories/new", "alarm credentials", "not physical validation"):
+            if required not in security:
+                add(problems, f"SECURITY.md is missing {required}")
+        check_links(security_path, root, problems)
     for name in ("CONTRIBUTING.md", "docs/AUTOMATION.md", "docs/DESIGN_STANDARD.md", "docs/VALIDATION_STANDARD.md"):
         path = root / name
         if path.is_file():

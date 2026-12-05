@@ -62,7 +62,7 @@ def release_notes(design, excerpt: str) -> str:
 
 **Recorded status: {status}.** Creating this release does not change that status. A successful CAD build and digital geometry check are not physical validation, manufacturer approval or certification. This workflow never promotes a design to Physically tested or Stable.
 
-Alpha and beta tags are pre-releases. A stable metadata status still does not make the part a certified security product.
+The workflow creates a draft. The project owner publishes it manually. Versions containing alpha, beta or rc are also marked as pre-releases. A stable metadata status still does not make the part a certified security product.
 
 ## Design
 

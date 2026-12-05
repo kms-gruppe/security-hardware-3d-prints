@@ -33,7 +33,7 @@ This repository contains independent designs. Each design has its own status: ex
 
 ## Contributing
 
-Contributions, fitment reports and improvements are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) before submitting changes. Do not publish alarm credentials, serial numbers, site details or customer information.
+Contributions, fitment reports and improvements are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) before submitting changes. Do not publish alarm credentials, serial numbers, site details or customer information. Report a security or safety concern privately, as described in [SECURITY.md](SECURITY.md).
 
 ## Licence
 

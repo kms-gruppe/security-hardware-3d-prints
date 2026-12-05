@@ -1,5 +1,8 @@
 blank_issues_enabled: false
 contact_links:
+  - name: Report a security or safety concern
+    url: https://github.com/kms-gruppe/security-hardware-3d-prints/security/advisories/new
+    about: Use private vulnerability reporting. Do not include alarm credentials, serial numbers, site details or customer information.
   - name: Design and validation standards
     url: https://github.com/kms-gruppe/security-hardware-3d-prints/blob/main/docs/DESIGN_STANDARD.md
     about: Read the design and validation standards before requesting a design or reporting a result.

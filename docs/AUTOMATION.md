@@ -55,6 +55,8 @@ python3 scripts/package_release.py --tag <id>-v<version> --output dist
 
 `reports/`, `dist/` and `.venv/` are local output.
 
+`generate_previews.py --check` does not compare PNG bytes with the committed preview. It checks that the fresh render and the committed file are both non-blank 1600 × 1200 images.
+
 ## Workflows
 
 | Workflow | What it runs |
@@ -63,7 +65,7 @@ python3 scripts/package_release.py --tag <id>-v<version> --output dist
 | `validate-stl.yml` | Mesh checks on the committed STL files |
 | `documentation-check.yml` | Documentation check on every pull request and on `main` |
 | `dependency-review.yml` | Dependency review on every pull request |
-| `release.yml` | Only for a tag that exactly matches `{id}-v{version}` in a `model.json`: build, validate, preview, ZIP, checksums, GitHub Release |
+| `release.yml` | Only for a tag that exactly matches `{id}-v{version}` in a `model.json`, and only when that commit is on `main`: build, validate, preview, ZIP, checksums, draft GitHub Release |
 
 Permissions are read-only except the release job, which has `contents: write`. Pull request code is not built with `pull_request_target`. Fork builds do not receive secrets. Action SHAs are pinned. Concurrency cancels superseded build, validation and documentation runs; it does not cancel a release.
 
@@ -86,17 +88,19 @@ Comparison tolerances and the mass calculation are specified in [`VALIDATION_STA
 2. When the geometry changes, increase `revision` and `version`, rename the CAD, STL and preview, and delete the previous revision's files.
 3. Write the changelog and replace validation numbers with measurements from the new mesh.
 4. Rebuild, validate and render. Commit the new STL and preview yourself. The workflows will not commit them.
-5. Tag exactly `{id}-v{version}`, for example `jablotron-ja112r-up-mount-adapter-v0.8.0-alpha`.
-6. Push that tag. The release workflow builds it again, checks it, writes SHA-256 checksums and publishes a GitHub Release. Versions containing `alpha`, `beta` or `rc` are pre-releases.
-7. The release notes repeat the status stored in `model.json`. They do not call a design physically tested or stable because the digital checks passed.
-8. If the tag already has a release, the workflow stops and leaves that release as it is.
+5. Tag exactly `{id}-v{version}`, for example `jablotron-ja112r-up-mount-adapter-v0.8.0-alpha`. The tag must point at a commit that is already on the protected `main` branch.
+6. Push that tag. The release workflow fetches the full history, rejects a commit that is not on `main`, builds the model again and opens a **draft** release. It does not publish the release. Versions containing `alpha`, `beta` or `rc` are also marked as pre-releases. The release job uses the protected `release` environment and does not restore a shared dependency cache.
+7. The project owner reviews the draft and publishes it. That publication is manual.
+8. The release notes repeat the status stored in `model.json`. They do not call a design physically tested or stable because the digital checks passed.
+9. If the tag already has a release, including a draft, the workflow stops and leaves that release as it is.
+10. The release is per design. Do not move an existing tag onto another commit, and do not force-push tags or `main`.
 
-## Repository settings that automation cannot switch on
+Creating a `*-v*` tag is limited to the repository admin role. GitHub identifies that role, not a separate human approval, at the moment the tag is pushed. An automated agent that authenticates as the same GitHub user cannot be distinguished from that person. The rulesets do not grant a bypass to GitHub Actions or to any GitHub App. The environment approval and the draft are the human gates after the tag exists.
 
-- Settings → Actions → General → Workflow permissions must allow the token used by this repository to receive the `contents: write` grant requested by the release job. A forced read-only token cannot create the release.
-- Settings → Code security → Dependency graph should be enabled so the dependency review job can run on pull requests. Dependabot uses [`.github/dependabot.yml`](../.github/dependabot.yml).
-- Create the tag locally and push it. Do not force-push tags or `main`.
-- The release is per design. Do not move an existing tag onto another commit.
+## Repository settings
+
+- The default workflow token is read-only. Only the release job requests `contents: write`, and only after the `release` environment is approved.
+- Dependabot uses [`.github/dependabot.yml`](../.github/dependabot.yml). Report security and safety concerns as described in [SECURITY.md](../SECURITY.md).
 
 ## Pull request status checks
 
