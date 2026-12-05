@@ -1,0 +1,16 @@
+---
+description: Nur die aktuelle Designversion behalten, ältere Versionen entfernen
+alwaysApply: true
+---
+
+# Nur die aktuelle Version
+
+Im Repository liegt pro Design nur die aktuelle Revision. CAD, STL und Vorschaubild älterer Revisionen werden gelöscht, sobald eine neue Version dazukommt.
+
+## Beim Versionswechsel
+
+- Neue Dateien tragen die neue Version im Namen, zum Beispiel `JA112R_UP-Montageadapter_V8.scad`.
+- Die Dateien der vorherigen Version löschen. Keine parallelen V7- und V8-Modelle.
+- Root-README, Design-README, Validierung und Changelog verlinken nur die aktuellen Dateien.
+- Versionsstring, Maße und Prüfwerte müssen zur aktuellen Quelle und STL passen. Alte Prüfwerte nicht übernehmen, wenn das Netz sich geändert hat.
+- Im Changelog bleibt höchstens ein Satz, dass frühere Revisionen nicht mehr enthalten sind. Keine Links auf entfernte Dateien.
