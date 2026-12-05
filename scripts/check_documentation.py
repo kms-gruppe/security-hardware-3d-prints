@@ -99,7 +99,7 @@ def render_print_info(design, root: Path) -> str:
     lines = [
         "## Print information",
         "",
-        "Recommended starting settings. They are not validated by a physical print.",
+        "Print information is mandatory for every design. The settings below are the reference values for the estimate; they are not validated by a physical print.",
         "",
         "| Setting | Value |",
         "| --- | --- |",
@@ -113,10 +113,16 @@ def render_print_info(design, root: Path) -> str:
     ]
     if info.get("settings_note"):
         lines += [info["settings_note"], ""]
-    lines += ["| Part | Print orientation | Supports |", "| --- | --- | --- |"]
+    lines += ["| Part | Print orientation | Slicer rotation | Supports | Brim |", "| --- | --- | --- | --- | --- |"]
     for part in parts:
         supports = part["supports"] + (f". {part['supports_note']}" if part.get("supports_note") else "")
-        lines.append(f"| {part['id']} | {part['orientation']} | {supports} |")
+        rotation = part["slicer_rotation_deg"]
+        rotation_text = "none (STL as committed)" if not any(rotation.values()) else ", ".join(f"{axis.upper()} {number_text(value)}°" for axis, value in rotation.items() if value)
+        brim = part["brim"]
+        brim_text = f"{number_text(brim['width_mm'])} mm" if brim["enabled"] else "none"
+        if part.get("brim_note"):
+            brim_text += f". {part['brim_note']}"
+        lines.append(f"| {part['id']} | {part['orientation']} | {rotation_text} | {supports} | {brim_text} |")
     lines += [
         "",
         "| Part | Theoretical solid mass (100% infill) | Slicer estimate: filament | Slicer estimate: print time | Estimated material cost | Measured filament | Measured print time |",
@@ -137,9 +143,12 @@ def render_print_info(design, root: Path) -> str:
             f"| {est['print_time']} | EUR {est['material_cost_eur']:.2f} | {measured_text(total['measured']['filament_g'], 'g')} "
             f"| {measured_text(total['measured']['print_time_s'], 's')} |"
         )
+        lines += ["", f"The **Total** row is the sum of {len(parts)} separately sliced parts (one slicer job per part), not a combined print plate. Total print time and material are not the result of slicing all parts together."]
     first = parts[0]["slicer_estimate"]
+    heights = "; ".join("{}: {:g} mm".format(part["id"], part["slicer_estimate"]["sliced_height_mm"]) for part in parts)
     lines += [
         "",
+        f"- **Slicer orientation check:** the sliced object height matches the STL height in the documented orientation ({heights}). The STL files are never rotated or modified.",
         f"- **Slicer estimate:** PrusaSlicer {first['slicer_version']}, profile \"{first['profile_name']}\" v{first['profile_version']} "
         f"([`slicer/reference-profile.ini`]({up}/slicer/reference-profile.ini) with [`slicer/materials/{material}.ini`]({up}/slicer/materials/{material}.ini)) "
         "and the settings above. "
@@ -175,6 +184,15 @@ def check_print_info(design, root: Path, problems: list[str]) -> None:
     for model_part, part in zip(parts_of(design), info["parts"]):
         label = f"{design.id} / {part['id']}"
         est = part["slicer_estimate"]
+        brim = part["brim"]
+        if brim["enabled"] and brim["width_mm"] <= 0:
+            add(problems, f"{label}: brim is enabled but its width is not above 0")
+        if not brim["enabled"] and brim["width_mm"] != 0:
+            add(problems, f"{label}: brim is disabled but its width is not 0")
+        if sum(1 for value in part["slicer_rotation_deg"].values() if value) > 1:
+            add(problems, f"{label}: slicer_rotation_deg may rotate about one axis only")
+        if abs(est["sliced_height_mm"] - est["stl_height_mm"]) > info["layer_height_mm"]:
+            add(problems, f"{label}: sliced height {est['sliced_height_mm']} mm does not match the STL height {est['stl_height_mm']} mm in the documented orientation")
         stl = design_path(design, model_part["stl"])
         if not stl.is_file():
             continue

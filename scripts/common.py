@@ -403,14 +403,24 @@ def profile_sha256(root: Path, material: str) -> str:
 
 
 def slicer_overrides(print_info: dict, part_print: dict) -> dict:
-    """Per-model settings applied on top of the reference profile. Keys are PrusaSlicer options."""
+    """Per-part slicer input on top of the reference profile.
+
+    "config" holds PrusaSlicer options for the override file. "rotate_deg" is a
+    slicer-side rotation (never applied to the STL). Both go into the input hash.
+    """
+    brim = part_print["brim"]
+    rotation = part_print["slicer_rotation_deg"]
     return {
-        "nozzle_diameter": print_info["nozzle_diameter_mm"],
-        "filament_diameter": print_info["filament_diameter_mm"],
-        "layer_height": print_info["layer_height_mm"],
-        "perimeters": print_info["wall_count"],
-        "fill_density": f"{number_token(print_info['infill_percent'])}%",
-        "support_material": 1 if part_print["supports"] == "required" else 0,
+        "config": {
+            "nozzle_diameter": print_info["nozzle_diameter_mm"],
+            "filament_diameter": print_info["filament_diameter_mm"],
+            "layer_height": print_info["layer_height_mm"],
+            "perimeters": print_info["wall_count"],
+            "fill_density": f"{number_token(print_info['infill_percent'])}%",
+            "support_material": 1 if part_print["supports"] == "required" else 0,
+            "brim_width": number_token(brim["width_mm"]) if brim["enabled"] else 0,
+        },
+        "rotate_deg": [rotation["x"], rotation["y"], rotation["z"]],
     }
 
 
@@ -461,6 +471,8 @@ def print_totals(parts: list[dict]) -> dict:
     measured_g = [item["measured"]["filament_g"] for item in parts]
     measured_s = [item["measured"]["print_time_s"] for item in parts]
     return {
+        "basis": "single_part" if len(parts) == 1 else "sum_of_separately_sliced_parts",
+        "parts_count": len(parts),
         "theoretical_solid_mass_g": theoretical,
         "slicer_estimate": {
             "filament_g": grams,
@@ -492,9 +504,11 @@ def render_model_index(designs: list[Design], root: Path) -> str:
         totals = (info.get("totals") or {}).get("slicer_estimate")
         if totals:
             material = info.get("recommended_material", "")
-            filament = f"{totals['filament_g']:.2f} g / {totals['filament_m']:.2f} m"
-            duration = totals["print_time"]
-            cost = f"EUR {totals['material_cost_eur']:.2f}"
+            summed = info["totals"]["basis"] == "sum_of_separately_sliced_parts"
+            suffix = f" (sum of {info['totals']['parts_count']} separately sliced parts)" if summed else ""
+            filament = f"{totals['filament_g']:.2f} g / {totals['filament_m']:.2f} m{suffix}"
+            duration = f"{totals['print_time']}{suffix}"
+            cost = f"EUR {totals['material_cost_eur']:.2f}{suffix}"
         else:
             material = filament = duration = cost = "missing"
         rows.append(
@@ -506,7 +520,8 @@ def render_model_index(designs: list[Design], root: Path) -> str:
             preview = (design.directory / preview_rel).relative_to(root).as_posix()
             images.append(f"[![{data['name']}]({preview})]({readme})")
     note = (
-        "Filament, print time and cost are PrusaSlicer estimates with the repository reference profile "
-        "(totals over all parts, cost at EUR 20/kg). They are not measured values. See each design's README."
+        "Print information is mandatory for every design. Filament, print time and cost are PrusaSlicer estimates with the repository "
+        "reference profile (cost at EUR 20/kg). They are not measured values. For multi-part designs the figures are the sum of the "
+        "separately sliced parts, not a combined print plate. See each design's README."
     )
     return "\n".join([*rows, "", note, "", *images]).rstrip() + "\n"

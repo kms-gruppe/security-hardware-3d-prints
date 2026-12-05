@@ -45,7 +45,7 @@ Non-carbon-filled PETG (white suggested), 0.20 mm layers, 5 perimeters, 40% infi
 <!-- BEGIN GENERATED PRINT INFO -->
 ## Print information
 
-Recommended starting settings. They are not validated by a physical print.
+Print information is mandatory for every design. The settings below are the reference values for the estimate; they are not validated by a physical print.
 
 | Setting | Value |
 | --- | --- |
@@ -56,16 +56,17 @@ Recommended starting settings. They are not validated by a physical print.
 | Wall count | 5 |
 | Infill | 40% |
 
-Layer height, walls, infill and material from the design README (unvalidated starting settings). Filament and nozzle diameter are the repository reference values; the README does not state them.
+Reference values for the slicer estimate: PETG, 0.2 mm layers, 5 walls, 40% infill, as in the design README (unvalidated starting settings). Filament diameter (1.75 mm) and nozzle diameter (0.4 mm) are the repository reference values; the README does not state them. No brim.
 
-| Part | Print orientation | Supports |
-| --- | --- | --- |
-| jablotron-ja112r-up-mount-adapter | Flat rear face down, as exported (the STL's Z=0 plane is the rear face). | none. README: supports are not expected to be necessary for this geometry; verify in the slicer. |
+| Part | Print orientation | Slicer rotation | Supports | Brim |
+| --- | --- | --- | --- | --- |
+| jablotron-ja112r-up-mount-adapter | Flat rear face down, as exported (the STL's Z=0 plane is the rear face). | none (STL as committed) | none. README: supports are not expected to be necessary for this geometry; verify in the slicer. | none |
 
 | Part | Theoretical solid mass (100% infill) | Slicer estimate: filament | Slicer estimate: print time | Estimated material cost | Measured filament | Measured print time |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | jablotron-ja112r-up-mount-adapter | 60.59 g | 44.65 g / 14.62 m | 3h 25m 4s | EUR 0.89 | not measured | not measured |
 
+- **Slicer orientation check:** the sliced object height matches the STL height in the documented orientation (jablotron-ja112r-up-mount-adapter: 7 mm). The STL files are never rotated or modified.
 - **Slicer estimate:** PrusaSlicer 2.8.1, profile "AEGIS reference FFF 0.4 mm nozzle / 1.75 mm filament" v1.0.0 ([`slicer/reference-profile.ini`](../../../slicer/reference-profile.ini) with [`slicer/materials/PETG.ini`](../../../slicer/materials/PETG.ini)) and the settings above. The job includes one skirt loop. Computed by `scripts/slice_models.py` from the committed STL. It is an estimate, not a measured value.
 - **Estimated material cost:** slicer filament mass × EUR 20/kg reference price. Not a quote.
 - **Theoretical solid mass:** mesh volume × PETG density (1.27 g/cm³). It is neither a slicer estimate nor a measured weight.

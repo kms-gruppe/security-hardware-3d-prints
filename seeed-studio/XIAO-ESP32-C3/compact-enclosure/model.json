@@ -74,14 +74,23 @@
     "layer_height_mm": 0.2,
     "wall_count": 4,
     "infill_percent": 30,
-    "settings_note": "Layer height, walls and material from the design README. The README gives 30-40% infill; the estimate uses the lower bound, 30%. Filament and nozzle diameter are the repository reference values; the README does not state them.",
+    "settings_note": "Reference values for the slicer estimate: PETG, 0.2 mm layers, 4 walls, 30% infill. Material, layer height and walls follow the design README. 30% infill is the project reference value. Filament diameter (1.75 mm) and nozzle diameter (0.4 mm) are the repository reference values; the README does not state them. No brim.",
     "cost_reference_eur_per_kg": 20,
     "parts": [
       {
         "id": "base",
         "orientation": "Floor down, as exported.",
+        "slicer_rotation_deg": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
         "supports": "none",
         "supports_note": "README: try the 15 mm USB opening bridge without supports; add local supports only if bridging fails.",
+        "brim": {
+          "enabled": false,
+          "width_mm": 0
+        },
         "theoretical_solid_mass": {
           "material": "PETG",
           "density_g_per_cm3": 1.27,
@@ -95,11 +104,13 @@
           "material_profile": "PETG",
           "profile_sha256": "12611c4d6d0505514e147ca64a177d9b8351c1366da6932428e61f1d7900fc22",
           "stl_sha256": "d3f0296344f1edb79c4a458e9cedabd5946bb9a8c405d462cc86a5900d12c001",
-          "inputs_sha256": "5585cd83d6052c9e6de41fb5a18cdb402907e404df472898c3ddd9b7f8bb171a",
+          "inputs_sha256": "94528016512351ef619936ed7ccff655cc1b5982f15982a6e7187187f04b9b25",
+          "sliced_height_mm": 19.8,
           "filament_g": 17.62,
           "filament_m": 5.77,
           "filament_cm3": 13.88,
           "print_time_s": 5913,
+          "stl_height_mm": 19.8,
           "print_time": "1h 38m 33s",
           "material_cost_eur": 0.35
         },
@@ -113,8 +124,17 @@
       {
         "id": "lid",
         "orientation": "Exterior face down, as exported.",
+        "slicer_rotation_deg": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
         "supports": "none",
         "supports_note": "README: the lid engraving has small bridges; no supports specified.",
+        "brim": {
+          "enabled": false,
+          "width_mm": 0
+        },
         "theoretical_solid_mass": {
           "material": "PETG",
           "density_g_per_cm3": 1.27,
@@ -128,11 +148,13 @@
           "material_profile": "PETG",
           "profile_sha256": "12611c4d6d0505514e147ca64a177d9b8351c1366da6932428e61f1d7900fc22",
           "stl_sha256": "01209bad0650c629ceefa557bb0f8dec343155473944d96288b5987b34328197",
-          "inputs_sha256": "68e34641d6f920fd2dfe22dd50a4915f3aeee9a1e2890085c3e5d08b356769bd",
+          "inputs_sha256": "9b4bcb537a81d744347337a4431a0cd9d70237af76620523b46b8d6f666fcd63",
+          "sliced_height_mm": 14.8,
           "filament_g": 6.9,
           "filament_m": 2.26,
           "filament_cm3": 5.43,
           "print_time_s": 2407,
+          "stl_height_mm": 14.9,
           "print_time": "40m 7s",
           "material_cost_eur": 0.14
         },
@@ -145,6 +167,8 @@
       }
     ],
     "totals": {
+      "basis": "sum_of_separately_sliced_parts",
+      "parts_count": 2,
       "theoretical_solid_mass_g": 24.98,
       "slicer_estimate": {
         "filament_g": 24.52,

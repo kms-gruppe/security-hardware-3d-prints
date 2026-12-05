@@ -41,7 +41,7 @@ CI also installs one fixed PrusaSlicer build:
 
 Upstream publishes no checksum for that asset. The SHA-256 was computed from the official GitHub release asset when the pin was added. `scripts/install_prusaslicer.sh` downloads that exact file, checks the checksum and extracts it; the AppImage needs the system GTK 3 and WebKitGTK 4.1 libraries even for command-line use. `PRUSASLICER_VERSION` in `scripts/common.py` must match the pin. Set `PRUSASLICER_BIN` when the executable is not on `PATH` as `prusa-slicer`.
 
-The reference profile is [`slicer/reference-profile.ini`](../slicer/reference-profile.ini), a complete PrusaSlicer configuration with `profile_name` and `profile_version` in its header. Material files are in `slicer/materials/`, for example [`PETG.ini`](../slicer/materials/PETG.ini). Changing any of them, or the slicer pin, requires a new `profile_version` and recomputed estimates for every design.
+The reference profile is [`slicer/reference-profile.ini`](../slicer/reference-profile.ini), a complete PrusaSlicer configuration with `profile_name` and `profile_version` in its header. Print information is mandatory for every existing and future design; the documentation check and the build workflow fail without fresh print estimates. Material files are in `slicer/materials/`, for example [`PETG.ini`](../slicer/materials/PETG.ini). Changing any of them, or the slicer pin, requires a new `profile_version` and recomputed estimates for every design.
 
 Preview settings, all fixed:
 

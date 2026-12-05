@@ -15,11 +15,11 @@ An AEGIS Protect initiative to share useful, repairable and adaptable hardware d
 <!-- BEGIN GENERATED MODEL INDEX -->
 | Manufacturer | Device | Design | Revision | Status | Material | Filament (est.) | Print time (est.) | Material cost (est.) |
 | --- | --- | --- | --- | --- | --- | ---: | ---: | ---: |
-| Generic | TH35/7.5 | [Universal TH35 DIN Rail Mount](generic/TH35/din-rail-mount/README.md) | V1 / `v0.1.0-alpha` | Experimental | PETG | 16.99 g / 5.56 m | 1h 31m 56s | EUR 0.34 |
+| Generic | TH35/7.5 | [Universal TH35 DIN Rail Mount](generic/TH35/din-rail-mount/README.md) | V1 / `v0.1.0-alpha` | Experimental | PETG | 17.04 g / 5.58 m (sum of 2 separately sliced parts) | 1h 32m 25s (sum of 2 separately sliced parts) | EUR 0.34 (sum of 2 separately sliced parts) |
 | Jablotron | JA-112R | [Flush-Mount Box Adapter](jablotron/JA-112R/up-mount-adapter/README.md) | V10 / `v0.10.0-alpha` | Experimental | PETG | 44.65 g / 14.62 m | 3h 25m 4s | EUR 0.89 |
-| Seeed Studio | XIAO ESP32-C3 | [Compact Enclosure](seeed-studio/XIAO-ESP32-C3/compact-enclosure/README.md) | V1 / `v0.1.0-alpha` | Experimental | PETG | 24.52 g / 8.03 m | 2h 18m 40s | EUR 0.49 |
+| Seeed Studio | XIAO ESP32-C3 | [Compact Enclosure](seeed-studio/XIAO-ESP32-C3/compact-enclosure/README.md) | V1 / `v0.1.0-alpha` | Experimental | PETG | 24.52 g / 8.03 m (sum of 2 separately sliced parts) | 2h 18m 40s (sum of 2 separately sliced parts) | EUR 0.49 (sum of 2 separately sliced parts) |
 
-Filament, print time and cost are PrusaSlicer estimates with the repository reference profile (totals over all parts, cost at EUR 20/kg). They are not measured values. See each design's README.
+Print information is mandatory for every design. Filament, print time and cost are PrusaSlicer estimates with the repository reference profile (cost at EUR 20/kg). They are not measured values. For multi-part designs the figures are the sum of the separately sliced parts, not a combined print plate. See each design's README.
 
 [![Universal TH35 DIN Rail Mount](generic/TH35/din-rail-mount/images/TH35_DIN_Rail_Mount_V1_base_preview.png)](generic/TH35/din-rail-mount/README.md)
 [![Flush-Mount Box Adapter](jablotron/JA-112R/up-mount-adapter/images/JA112R_UP-Montageadapter_V10_preview.png)](jablotron/JA-112R/up-mount-adapter/README.md)

@@ -49,7 +49,7 @@ Use non-conductive, unfilled PETG. The PCB is dropped into a cradle and retained
 <!-- BEGIN GENERATED PRINT INFO -->
 ## Print information
 
-Recommended starting settings. They are not validated by a physical print.
+Print information is mandatory for every design. The settings below are the reference values for the estimate; they are not validated by a physical print.
 
 | Setting | Value |
 | --- | --- |
@@ -60,12 +60,12 @@ Recommended starting settings. They are not validated by a physical print.
 | Wall count | 4 |
 | Infill | 30% |
 
-Layer height, walls and material from the design README. The README gives 30-40% infill; the estimate uses the lower bound, 30%. Filament and nozzle diameter are the repository reference values; the README does not state them.
+Reference values for the slicer estimate: PETG, 0.2 mm layers, 4 walls, 30% infill. Material, layer height and walls follow the design README. 30% infill is the project reference value. Filament diameter (1.75 mm) and nozzle diameter (0.4 mm) are the repository reference values; the README does not state them. No brim.
 
-| Part | Print orientation | Supports |
-| --- | --- | --- |
-| base | Floor down, as exported. | none. README: try the 15 mm USB opening bridge without supports; add local supports only if bridging fails. |
-| lid | Exterior face down, as exported. | none. README: the lid engraving has small bridges; no supports specified. |
+| Part | Print orientation | Slicer rotation | Supports | Brim |
+| --- | --- | --- | --- | --- |
+| base | Floor down, as exported. | none (STL as committed) | none. README: try the 15 mm USB opening bridge without supports; add local supports only if bridging fails. | none |
+| lid | Exterior face down, as exported. | none (STL as committed) | none. README: the lid engraving has small bridges; no supports specified. | none |
 
 | Part | Theoretical solid mass (100% infill) | Slicer estimate: filament | Slicer estimate: print time | Estimated material cost | Measured filament | Measured print time |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -73,6 +73,9 @@ Layer height, walls and material from the design README. The README gives 30-40%
 | lid | 7.15 g | 6.90 g / 2.26 m | 40m 7s | EUR 0.14 | not measured | not measured |
 | **Total** | 24.98 g | 24.52 g / 8.03 m | 2h 18m 40s | EUR 0.49 | not measured | not measured |
 
+The **Total** row is the sum of 2 separately sliced parts (one slicer job per part), not a combined print plate. Total print time and material are not the result of slicing all parts together.
+
+- **Slicer orientation check:** the sliced object height matches the STL height in the documented orientation (base: 19.8 mm; lid: 14.8 mm). The STL files are never rotated or modified.
 - **Slicer estimate:** PrusaSlicer 2.8.1, profile "AEGIS reference FFF 0.4 mm nozzle / 1.75 mm filament" v1.0.0 ([`slicer/reference-profile.ini`](../../../slicer/reference-profile.ini) with [`slicer/materials/PETG.ini`](../../../slicer/materials/PETG.ini)) and the settings above. Each part is sliced as a separate job, including one skirt loop; the total is the sum of the parts. Computed by `scripts/slice_models.py` from the committed STL. It is an estimate, not a measured value.
 - **Estimated material cost:** slicer filament mass × EUR 20/kg reference price. Not a quote.
 - **Theoretical solid mass:** mesh volume × PETG density (1.27 g/cm³). It is neither a slicer estimate nor a measured weight.

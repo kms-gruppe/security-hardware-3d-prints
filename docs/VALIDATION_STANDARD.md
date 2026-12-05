@@ -58,11 +58,11 @@ The result is the theoretical mass of a completely solid part. It is not the fil
 
 ## Print estimates
 
-`scripts/slice_models.py` slices each committed STL as it is (no repair, no re-orientation, one part per job) with PrusaSlicer 2.8.1, the reference profile `slicer/reference-profile.ini` and the material file for the recommended material, plus the design's layer height, wall count, infill, supports, nozzle and filament diameter. It reads filament length, volume, mass and the normal-mode print time from the G-code summary. The job includes one skirt loop and no brim. Material cost is the slicer mass × EUR 20/kg.
+`scripts/slice_models.py` slices each committed STL as it is (no repair, no re-orientation, one part per job) with PrusaSlicer 2.8.1, the reference profile `slicer/reference-profile.ini` and the material file for the recommended material, plus the design's layer height, wall count, infill, supports, nozzle and filament diameter. It reads filament length, volume, mass and the normal-mode print time from the G-code summary. The job includes one skirt loop. A brim is included only where `model.json` enables it for that part (width in `brim.width_mm`). An optional slicer-side rotation (`slicer_rotation_deg`) brings the STL into the documented orientation; the STL itself is never changed, and the script fails when the sliced height does not match the STL height in that orientation (within one layer). Each part is a separate slicer job, so the totals of a multi-part design are the sum of separately sliced parts, not a combined plate. Material cost is the slicer mass × EUR 20/kg.
 
 These figures are estimates for a generic printer described by the profile. Real printers, firmware, filament and slicer settings give different results. They are not measured values and do not count as physical evidence.
 
-`--check` recomputes the estimates and requires an exact match with `model.json`, and with the pinned build the slicer output is deterministic. The documentation check also compares the stored STL SHA-256, profile name, profile version, profile file digest, slicer version and input hash with the current files, without running the slicer.
+`--check` recomputes the estimates and requires an exact match with `model.json`, and with the pinned build the slicer output is deterministic. The documentation check also compares the stored STL SHA-256, profile name, profile version, profile file digest, slicer version and input hash (which covers the STL, profile, slicer pin, print settings, brim and rotation) with the current files, without running the slicer.
 
 Measured print values (`measured` in `model.json`) are recorded by a person after a real print, with the printer named. They are never computed.
 

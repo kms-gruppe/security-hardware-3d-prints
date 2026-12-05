@@ -47,7 +47,7 @@ from common import (
     slicer_overrides,
 )
 
-COMPARED_FIELDS = ("filament_g", "filament_m", "filament_cm3", "print_time_s", "inputs_sha256")
+COMPARED_FIELDS = ("filament_g", "filament_m", "filament_cm3", "print_time_s", "sliced_height_mm", "stl_height_mm", "inputs_sha256")
 TIME_RE = re.compile(r"(?:(\d+)d\s*)?(?:(\d+)h\s*)?(?:(\d+)m\s*)?(?:(\d+)s)?")
 
 
@@ -77,6 +77,8 @@ def parse_duration(text: str) -> int:
 
 def parse_gcode(path: Path) -> dict:
     values: dict[str, str] = {}
+    heights: list[float] = []
+    z_re = re.compile(r"^;Z:([0-9.]+)$")
     patterns = {
         "mm": re.compile(r"^; filament used \[mm\] = ([0-9.]+)$"),
         "cm3": re.compile(r"^; filament used \[cm3\] = ([0-9.]+)$"),
@@ -86,14 +88,20 @@ def parse_gcode(path: Path) -> dict:
     with path.open(encoding="utf-8", errors="replace") as handle:
         for line in handle:
             line = line.rstrip("\n")
+            z_match = z_re.match(line)
+            if z_match:
+                heights.append(float(z_match.group(1)))
             for key, pattern in patterns.items():
                 match = pattern.match(line)
                 if match:
                     values[key] = match.group(1)
     missing = [key for key in patterns if key not in values]
+    if not heights:
+        missing.append("layer heights (;Z:)")
     if missing:
         raise RuntimeError(f"G-code summary is missing {', '.join(missing)}")
     return {
+        "sliced_height_mm": round(max(heights), 2),
         "filament_g": round(float(values["g"]), 2),
         "filament_m": round(float(values["mm"]) / 1000.0, 2),
         "filament_cm3": round(float(values["cm3"]), 2),
@@ -101,9 +109,31 @@ def parse_gcode(path: Path) -> dict:
     }
 
 
+def rotation_args(rotate_deg: list[float]) -> list[str]:
+    """Slicer-side rotation options. The STL file is never modified."""
+    active = [(axis, value) for axis, value in zip("xyz", rotate_deg) if value]
+    if len(active) > 1:
+        raise SystemExit("slicer_rotation_deg may rotate about one axis only")
+    option = {"x": "--rotate-x", "y": "--rotate-y", "z": "--rotate"}
+    return [arg for axis, value in active for arg in (option[axis], f"{value:g}")]
+
+
+def rotated_height(stl: Path, rotate_deg: list[float]) -> float:
+    """Height (Z extent) of the STL after the slicer-side rotation, computed from the mesh."""
+    import numpy as np
+    import trimesh
+
+    mesh, _ = load_mesh(stl)
+    for axis, value in zip("xyz", rotate_deg):
+        if value:
+            direction = {"x": [1, 0, 0], "y": [0, 1, 0], "z": [0, 0, 1]}[axis]
+            mesh.apply_transform(trimesh.transformations.rotation_matrix(np.radians(value), direction))
+    return float(mesh.extents[2])
+
+
 def slice_part(binary: str, root: Path, stl: Path, material: str, overrides: dict, workdir: Path) -> dict:
     override_file = workdir / "overrides.ini"
-    override_file.write_text("".join(f"{key} = {value}\n" for key, value in overrides.items()), encoding="utf-8")
+    override_file.write_text("".join(f"{key} = {value}\n" for key, value in overrides["config"].items()), encoding="utf-8")
     gcode = workdir / "part.gcode"
     if gcode.exists():
         gcode.unlink()
@@ -113,6 +143,7 @@ def slice_part(binary: str, root: Path, stl: Path, material: str, overrides: dic
         "--load", str(reference_profile_path(root)),
         "--load", str(material_profile_path(root, material)),
         "--load", str(override_file),
+        *rotation_args(overrides["rotate_deg"]),
         "--export-gcode",
         "--output", str(gcode),
         str(stl),
@@ -143,6 +174,15 @@ def estimate_design(design, root: Path, binary: str, version: str) -> list[dict]
             stl_digest = file_sha256(stl)
             overrides = slicer_overrides(info, part_print)
             measured = slice_part(binary, root, stl, material, overrides, workdir)
+            # Orientation check: the sliced object must be as tall as the STL is in the documented orientation.
+            expected_height = round(rotated_height(stl, overrides["rotate_deg"]), 2)
+            layer = info["layer_height_mm"]
+            if abs(measured["sliced_height_mm"] - expected_height) > layer:
+                raise SystemExit(
+                    f"{design.id} / {part['id']}: sliced height {measured['sliced_height_mm']} mm does not match the STL height "
+                    f"{expected_height} mm in the documented orientation (tolerance one layer, {layer} mm)"
+                )
+            measured["stl_height_mm"] = expected_height
             _, stats = load_mesh(stl)
             volume = stats["volume_mm3"]
             density = MATERIAL_DENSITY_G_PER_CM3[material]
