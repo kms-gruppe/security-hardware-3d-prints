@@ -1,0 +1,19 @@
+{
+    "name": "sh3d-neutral",
+    "index": 3500,
+    "show-in-gui": false,
+    "description": "Neutral preview for Security Hardware 3D Prints",
+    "colors": {
+        "background": "#f2f2f0",
+        "axes-color": "#f2f2f0",
+        "opencsg-face-front": "#c8c8c4",
+        "opencsg-face-back": "#b4b4b0",
+        "cgal-face-front": "#c8c8c4",
+        "cgal-face-back": "#b4b4b0",
+        "cgal-face-2d": "#c8c8c4",
+        "cgal-edge-front": "#6e6e6a",
+        "cgal-edge-back": "#6e6e6a",
+        "cgal-edge-2d": "#6e6e6a",
+        "crosshair": "#f2f2f0"
+    }
+}

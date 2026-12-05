@@ -1,0 +1,120 @@
+name: Fitment report
+description: Report how a printed design fitted on real hardware.
+title: "[Fitment]: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Do not include confidential installation data, serial numbers, credentials, site addresses, customer information or other security-sensitive details. Redact photographs and remove metadata before uploading.
+  - type: input
+    id: design-id
+    attributes:
+      label: Design ID
+      description: Value of `id` in the design's model.json.
+      placeholder: jablotron-ja112r-up-mount-adapter
+    validations:
+      required: true
+  - type: input
+    id: revision
+    attributes:
+      label: Model revision
+      description: Revision and version that were printed, for example V8 / v0.8.0-alpha.
+    validations:
+      required: true
+  - type: input
+    id: printer
+    attributes:
+      label: Printer
+    validations:
+      required: true
+  - type: input
+    id: material
+    attributes:
+      label: Material
+      description: Polymer, colour and whether it is fibre-filled.
+    validations:
+      required: true
+  - type: input
+    id: slicer
+    attributes:
+      label: Slicer
+    validations:
+      required: true
+  - type: input
+    id: layer-height
+    attributes:
+      label: Layer height
+      description: Layer height in millimetres.
+    validations:
+      required: true
+  - type: dropdown
+    id: fitment
+    attributes:
+      label: Physical fitment result
+      options:
+        - Pass
+        - Partial
+        - Fail
+        - Not tested
+    validations:
+      required: true
+  - type: dropdown
+    id: screws
+    attributes:
+      label: Screw compatibility
+      options:
+        - Compatible
+        - Not compatible
+        - Not tested
+    validations:
+      required: true
+  - type: dropdown
+    id: cables
+    attributes:
+      label: Cable clearance
+      options:
+        - Sufficient
+        - Insufficient
+        - Not tested
+    validations:
+      required: true
+  - type: dropdown
+    id: retention
+    attributes:
+      label: Mechanical retention
+      options:
+        - Retained by the original fasteners
+        - Not retained
+        - Not tested
+    validations:
+      required: true
+  - type: dropdown
+    id: tamper
+    attributes:
+      label: Tamper protection result
+      options:
+        - Original tamper operation confirmed
+        - Tamper operation impaired
+        - Not tested
+    validations:
+      required: true
+  - type: textarea
+    id: photos
+    attributes:
+      label: Photos
+      description: Drag photographs into the issue after removing location metadata, faces, serial numbers and site details. Describe what each photograph shows.
+    validations:
+      required: false
+  - type: textarea
+    id: improvements
+    attributes:
+      label: Suggested improvements
+    validations:
+      required: false
+  - type: checkboxes
+    id: confidentiality
+    attributes:
+      label: Confidentiality
+      options:
+        - label: This report contains no credentials, serial numbers, site addresses, customer data or other sensitive security information.
+          required: true

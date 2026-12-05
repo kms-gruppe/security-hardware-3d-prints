@@ -9,5 +9,6 @@ Initial proposed public alpha release.
 - Retained the vertical 60 mm box fixing pitch, side guides and split bottom stops.
 - Includes editable OpenSCAD source, STL and validation notes.
 - Physical fitment and tamper validation pending.
+- The published model includes the AEGIS Protect logo.
 
 Earlier revisions, including the V6 internal prototype, are not included. Only V8 is in this repository.

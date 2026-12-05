@@ -1,0 +1,61 @@
+# Validation standard
+
+Digital checks and physical checks are different. A workflow may record the first. It must not award the second.
+
+## Status
+
+| Status | Meaning |
+| --- | --- |
+| Experimental | A design exists. Practical testing is still open. |
+| Digitally validated | The CAD source builds and the mesh passes the checks in this document. Physical use is still unproven. |
+| Physically tested | A printed prototype was checked for fit and mounting, and that result is written down. |
+| Stable | Every validation criterion required for the stated use has been met and recorded. |
+
+Continuous integration must not change `status` to `physically-tested` or `stable`. A person does that in `model.json` only after the evidence is in `VALIDATION.md`. A stable design is not a certified product and is not approved by the device manufacturer.
+
+`physical_fitment_verified` and `tamper_protection_verified` stay false until a person has recorded those results. They are not inferred from a mesh.
+
+## Digital checks
+
+`scripts/validate_models.py` loads the STL without repairing it, then:
+
+1. Welds vertices that match to 8 decimal digits (1e-8 mm). Binary and ASCII STL files do not share vertices, so a connectivity check on the raw vertex list is not meaningful.
+2. Excludes faces whose area is at or below 1e-8 mm² and reports how many were excluded. Faces below 1e-4 mm² that remain are counted as slivers and do not, by themselves, fail the model.
+3. Checks finite coordinates, watertightness, winding, connected bodies, bounding extents against `expected_dimensions_mm`, surface area, volume, and vertex and face counts.
+4. Asks manifold3d to construct the welded mesh. `NoError` means that library accepted it as a manifold, which rejects self-intersections it can recognise. This is not a second, exact triangle-by-triangle intersection proof.
+5. Reports the Euler characteristic when the mesh is watertight. Through-holes lower it. The value is informational.
+
+Local wall thickness is **not checked**. The bounding box is not a wall thickness. The report says so explicitly.
+
+The default dimension tolerance is 0.05 mm when `model.json` does not set `dimension_tolerance_mm`.
+
+## Geometry comparison
+
+`scripts/build_models.py --check` rebuilds each STL and compares it with the committed file. Equal file hashes are not required. The same solid can be stored as different triangles and different bytes.
+
+| Property | Tolerance |
+| --- | --- |
+| Bounding box, each corner | 0.05 mm |
+| Volume | 50 mm³ or 0.2% of the larger volume, whichever is greater |
+| Surface area | 0.5% relative |
+| Centre of mass | 0.20 mm |
+| Sampled surface deviation | 0.15 mm maximum, 4000 samples each way, seed 0 |
+
+The surface figure is the larger of the two sampled point-to-surface maxima. It is not an exact Hausdorff distance. If that measurement cannot be computed, the comparison fails rather than passing as unchecked.
+
+## Theoretical mass
+
+When the mesh is watertight, the report multiplies its volume by these solid densities:
+
+| Material | Density |
+| --- | --- |
+| PLA | 1.24 g/cm³ |
+| PETG | 1.27 g/cm³ |
+
+The result is the theoretical mass of a completely solid part. It is not the filament length or mass a slicer will use at partial infill, and it is not a measured weight.
+
+## What a passing check does not show
+
+A passing digital check does not show strength, screw fit, tamper behaviour, radio performance, fire performance or compliance with an installation standard. For intrusion-alarm accessories, the open questions include mechanical retention, removal tamper, housing tamper, service access, cable routing, material suitability, radio or bus impact, and the manufacturer's own requirements.
+
+Record physical results in the design's `VALIDATION.md`. Leave the status at Experimental until those results exist.

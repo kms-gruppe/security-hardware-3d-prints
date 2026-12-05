@@ -11,15 +11,17 @@ An AEGIS Protect initiative to share useful, repairable and adaptable hardware d
 
 ## Available designs
 
+<!-- BEGIN GENERATED MODEL INDEX -->
 | Manufacturer | Device | Design | Revision | Status |
 | --- | --- | --- | --- | --- |
-| Jablotron | JA-112R / PLV-JA111R | [Flush-mount box adapter](jablotron/JA-112R/up-mount-adapter/README.md) | V8 / `v0.8.0-alpha` | Experimental |
+| Jablotron | JA-112R | [Flush-Mount Box Adapter](jablotron/JA-112R/up-mount-adapter/README.md) | V8 / `v0.8.0-alpha` | Experimental |
 
-[![JA-112R V8 adapter CAD preview](jablotron/JA-112R/up-mount-adapter/images/JA112R_UP-Montageadapter_V8_preview.png)](jablotron/JA-112R/up-mount-adapter/README.md)
+[![Flush-Mount Box Adapter](jablotron/JA-112R/up-mount-adapter/images/JA112R_UP-Montageadapter_V8_preview.png)](jablotron/JA-112R/up-mount-adapter/README.md)
+<!-- END GENERATED MODEL INDEX -->
 
 ## Getting started
 
-Open a design's README to find the printable STL, editable CAD source, dimensions, printing recommendations, installation considerations and validation status. All dimensions are in millimetres unless stated otherwise.
+Open a design's README to find the printable STL, editable CAD source, dimensions, printing recommendations, installation considerations and validation status. All dimensions are in millimetres unless stated otherwise. Build and validation commands are in [docs/AUTOMATION.md](docs/AUTOMATION.md).
 
 - **Print:** download the STL and open it in your preferred slicer. Check the dimensions before printing.
 - **Modify:** open the `.scad` file in [OpenSCAD](https://openscad.org/) and adjust the documented parameters.
@@ -27,7 +29,7 @@ Open a design's README to find the printable STL, editable CAD source, dimension
 
 ## Project status
 
-This repository contains independent, experimental designs. Digital geometry validation is not equivalent to physical validation, manufacturer approval or security-system certification. Each design documents its own limits. Do not rely on unvalidated accessories for operational security installations or use them where certification is required.
+This repository contains independent designs. Each design has its own status: experimental, digitally validated, physically tested or stable. Digital geometry validation is not physical validation, manufacturer approval or security-system certification, and the automated checks do not raise a design to physically tested or stable. The criteria are in [docs/VALIDATION_STANDARD.md](docs/VALIDATION_STANDARD.md). Do not rely on unvalidated accessories for operational security installations or use them where certification is required.
 
 ## Contributing
 

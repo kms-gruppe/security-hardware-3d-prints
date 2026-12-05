@@ -10,3 +10,16 @@ We welcome improvements to existing designs, fitment reports and new mounting ac
 6. Submit a pull request. By submitting original contributions, you agree to make them available under the repository's CERN-OHL-S-2.0 licence, to the extent you hold the necessary rights.
 
 Preserve licence and source-location notices. Include dated modification notices for changes to covered source. Do not include manufacturer's proprietary files, customer information, access credentials, alarm layouts or identifiable device serial numbers. Remove photo metadata and redact identifying details before uploading.
+
+## Automation
+
+Keep `model.json` valid and treat the OpenSCAD file as the source of truth. From the repository root:
+
+```sh
+python3 scripts/check_documentation.py
+python3 scripts/validate_models.py
+python3 scripts/build_models.py --check
+python3 scripts/generate_previews.py --write
+```
+
+OpenSCAD is required to rebuild an STL or a preview. The commands, tolerances and release steps are in [docs/AUTOMATION.md](docs/AUTOMATION.md). A passing digital check does not make a design physically tested or stable.

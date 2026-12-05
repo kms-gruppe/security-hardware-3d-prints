@@ -1,0 +1,107 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/kms-gruppe/security-hardware-3d-prints/schema/model.schema.json",
+  "title": "Security Hardware 3D Print design",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "manufacturer", "device", "name", "revision", "version", "status", "units", "license"],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+      "description": "Stable design id used in release tags."
+    },
+    "manufacturer": {"type": "string", "minLength": 1},
+    "device": {"type": "string", "minLength": 1},
+    "name": {"type": "string", "minLength": 1},
+    "revision": {"type": "integer", "minimum": 1},
+    "version": {
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)(?:-[0-9A-Za-z.-]+)?$"
+    },
+    "status": {
+      "type": "string",
+      "enum": ["experimental", "digitally-validated", "physically-tested", "stable"]
+    },
+    "units": {"type": "string", "const": "mm"},
+    "license": {"type": "string", "const": "CERN-OHL-S-2.0"},
+    "cad": {"type": "string", "minLength": 1},
+    "stl": {"type": "string", "minLength": 1},
+    "preview": {"type": "string", "minLength": 1},
+    "dependencies": {
+      "type": "array",
+      "items": {"type": "string", "minLength": 1}
+    },
+    "dimension_tolerance_mm": {"type": "number", "exclusiveMinimum": 0},
+    "expected_dimensions_mm": {"$ref": "#/$defs/dimensions"},
+    "validation": {"$ref": "#/$defs/validation"},
+    "parts": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"$ref": "#/$defs/part"}
+    }
+  },
+  "oneOf": [
+    {
+      "required": ["cad", "stl", "preview", "expected_dimensions_mm", "validation"],
+      "not": {"required": ["parts"]}
+    },
+    {
+      "required": ["parts"],
+      "properties": {
+        "cad": false,
+        "stl": false,
+        "preview": false,
+        "expected_dimensions_mm": false
+      }
+    }
+  ],
+  "$defs": {
+    "dimensions": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["x", "y", "z"],
+      "properties": {
+        "x": {"type": "number", "exclusiveMinimum": 0},
+        "y": {"type": "number", "exclusiveMinimum": 0},
+        "z": {"type": "number", "exclusiveMinimum": 0}
+      }
+    },
+    "validation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["expected_components", "require_watertight", "physical_fitment_verified", "tamper_protection_verified"],
+      "properties": {
+        "expected_components": {"type": "integer", "minimum": 1},
+        "require_watertight": {"type": "boolean"},
+        "physical_fitment_verified": {"type": "boolean"},
+        "tamper_protection_verified": {"type": "boolean"},
+        "mechanical_retention_verified": {"type": "boolean"},
+        "housing_tamper_verified": {"type": "boolean"},
+        "service_access_verified": {"type": "boolean"},
+        "cable_routing_verified": {"type": "boolean"},
+        "material_suitability_verified": {"type": "boolean"},
+        "radio_impact_verified": {"type": "boolean"},
+        "manufacturer_requirements_checked": {"type": "boolean"}
+      }
+    },
+    "part": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "cad", "stl", "preview", "expected_dimensions_mm", "validation"],
+      "properties": {
+        "id": {"type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"},
+        "cad": {"type": "string", "minLength": 1},
+        "stl": {"type": "string", "minLength": 1},
+        "preview": {"type": "string", "minLength": 1},
+        "dependencies": {
+          "type": "array",
+          "items": {"type": "string", "minLength": 1}
+        },
+        "dimension_tolerance_mm": {"type": "number", "exclusiveMinimum": 0},
+        "expected_dimensions_mm": {"$ref": "#/$defs/dimensions"},
+        "validation": {"$ref": "#/$defs/validation"}
+      }
+    }
+  }
+}

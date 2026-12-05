@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Design and validation standards
+    url: https://github.com/kms-gruppe/security-hardware-3d-prints/blob/main/docs/DESIGN_STANDARD.md
+    about: Read the design and validation standards before requesting a design or reporting a result.

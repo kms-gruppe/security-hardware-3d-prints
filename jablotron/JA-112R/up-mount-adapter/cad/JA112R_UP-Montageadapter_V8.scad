@@ -1,8 +1,14 @@
-// JA-112R / PLV-JA111R adapter V8, millimetres
+// SPDX-License-Identifier: CERN-OHL-S-2.0
+// Source Location: https://github.com/kms-gruppe/security-hardware-3d-prints
+//
+// JA-112R / PLV-JA111R adapter V8, millimetres.
 // Origin: centre of bottom edge of 90 mm wall cover; y upwards, z out of wall.
 // Device footprint x +/-21.5, y=20..180. Print rear down, z=0.
 // Housing dimensions 43 x 160 x 23: Jablotron PLV-JA111R MLR53301.
 // Hole coordinates for device are photo estimates, NOT manufacturer dimensions.
+//
+// The AEGIS Protect word mark and logo are trademarks. CERN-OHL-S-2.0 does
+// not grant any trademark rights. The logo is part of this published model.
 $fn=64;
 cover_w=90; cover_h=90; corner_r=4; thickness=4; edge_bevel=0.6;
 device_w=43; device_h=160; bottom_gap=20;

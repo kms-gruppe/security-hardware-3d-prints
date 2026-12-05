@@ -1,0 +1,28 @@
+{
+  "id": "jablotron-ja112r-up-mount-adapter",
+  "manufacturer": "Jablotron",
+  "device": "JA-112R",
+  "name": "Flush-Mount Box Adapter",
+  "revision": 8,
+  "version": "0.8.0-alpha",
+  "status": "experimental",
+  "units": "mm",
+  "cad": "cad/JA112R_UP-Montageadapter_V8.scad",
+  "stl": "stl/JA112R_UP-Montageadapter_V8.stl",
+  "preview": "images/JA112R_UP-Montageadapter_V8_preview.png",
+  "dependencies": [
+    "cad/aegis-protect-logo-c.svg"
+  ],
+  "license": "CERN-OHL-S-2.0",
+  "expected_dimensions_mm": {
+    "x": 90,
+    "y": 180,
+    "z": 7
+  },
+  "validation": {
+    "expected_components": 1,
+    "require_watertight": true,
+    "physical_fitment_verified": false,
+    "tamper_protection_verified": false
+  }
+}
