@@ -1,0 +1,67 @@
+{
+  "id": "generic-th35-din-rail-mount",
+  "manufacturer": "Generic",
+  "device": "TH35/7.5",
+  "name": "Universal TH35 DIN Rail Mount",
+  "revision": 1,
+  "version": "0.1.0-alpha",
+  "status": "experimental",
+  "units": "mm",
+  "license": "CERN-OHL-S-2.0",
+  "parts": [
+    {
+      "id": "base",
+      "cad": "cad/TH35_DIN_Rail_Mount_V1_base.scad",
+      "stl": "stl/TH35_DIN_Rail_Mount_V1_base.stl",
+      "preview": "images/TH35_DIN_Rail_Mount_V1_base_preview.png",
+      "dependencies": [
+        "cad/mount.scad",
+        "cad/aegis-protect-logo-c.svg"
+      ],
+      "dimension_tolerance_mm": 0.05,
+      "expected_dimensions_mm": {
+        "x": 11.0,
+        "y": 62.0,
+        "z": 30.0
+      },
+      "validation": {
+        "expected_components": 1,
+        "require_watertight": true,
+        "physical_fitment_verified": false,
+        "tamper_protection_verified": false,
+        "mechanical_retention_verified": false,
+        "service_access_verified": false,
+        "material_suitability_verified": false,
+        "radio_impact_verified": false,
+        "manufacturer_requirements_checked": false
+      }
+    },
+    {
+      "id": "jaw",
+      "cad": "cad/TH35_DIN_Rail_Mount_V1_jaw.scad",
+      "stl": "stl/TH35_DIN_Rail_Mount_V1_jaw.stl",
+      "preview": "images/TH35_DIN_Rail_Mount_V1_jaw_preview.png",
+      "dependencies": [
+        "cad/mount.scad",
+        "cad/aegis-protect-logo-c.svg"
+      ],
+      "dimension_tolerance_mm": 0.05,
+      "expected_dimensions_mm": {
+        "x": 5.0,
+        "y": 24.8,
+        "z": 30.0
+      },
+      "validation": {
+        "expected_components": 1,
+        "require_watertight": true,
+        "physical_fitment_verified": false,
+        "tamper_protection_verified": false,
+        "mechanical_retention_verified": false,
+        "service_access_verified": false,
+        "material_suitability_verified": false,
+        "radio_impact_verified": false,
+        "manufacturer_requirements_checked": false
+      }
+    }
+  ]
+}

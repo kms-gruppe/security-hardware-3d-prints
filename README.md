@@ -15,9 +15,11 @@ An AEGIS Protect initiative to share useful, repairable and adaptable hardware d
 <!-- BEGIN GENERATED MODEL INDEX -->
 | Manufacturer | Device | Design | Revision | Status |
 | --- | --- | --- | --- | --- |
+| Generic | TH35/7.5 | [Universal TH35 DIN Rail Mount](generic/TH35/din-rail-mount/README.md) | V1 / `v0.1.0-alpha` | Experimental |
 | Jablotron | JA-112R | [Flush-Mount Box Adapter](jablotron/JA-112R/up-mount-adapter/README.md) | V10 / `v0.10.0-alpha` | Experimental |
 | Seeed Studio | XIAO ESP32-C3 | [Compact Enclosure](seeed-studio/XIAO-ESP32-C3/compact-enclosure/README.md) | V1 / `v0.1.0-alpha` | Experimental |
 
+[![Universal TH35 DIN Rail Mount](generic/TH35/din-rail-mount/images/TH35_DIN_Rail_Mount_V1_base_preview.png)](generic/TH35/din-rail-mount/README.md)
 [![Flush-Mount Box Adapter](jablotron/JA-112R/up-mount-adapter/images/JA112R_UP-Montageadapter_V10_preview.png)](jablotron/JA-112R/up-mount-adapter/README.md)
 [![Compact Enclosure](seeed-studio/XIAO-ESP32-C3/compact-enclosure/images/XIAO_ESP32C3_Compact_Enclosure_V1_base_preview.png)](seeed-studio/XIAO-ESP32-C3/compact-enclosure/README.md)
 <!-- END GENERATED MODEL INDEX -->
