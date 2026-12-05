@@ -1,0 +1,69 @@
+{
+  "id": "seeed-xiao-esp32-c3-compact-enclosure",
+  "manufacturer": "Seeed Studio",
+  "device": "XIAO ESP32-C3",
+  "name": "Compact Enclosure",
+  "revision": 1,
+  "version": "0.1.0-alpha",
+  "status": "experimental",
+  "units": "mm",
+  "license": "CERN-OHL-S-2.0",
+  "parts": [
+    {
+      "id": "base",
+      "cad": "cad/XIAO_ESP32C3_Compact_Enclosure_V1_base.scad",
+      "stl": "stl/XIAO_ESP32C3_Compact_Enclosure_V1_base.stl",
+      "preview": "images/XIAO_ESP32C3_Compact_Enclosure_V1_base_preview.png",
+      "dependencies": [
+        "cad/enclosure.scad",
+        "cad/aegis-protect-logo-c.svg"
+      ],
+      "dimension_tolerance_mm": 0.05,
+      "expected_dimensions_mm": {
+        "x": 72.0,
+        "y": 34.0,
+        "z": 19.8
+      },
+      "validation": {
+        "expected_components": 1,
+        "require_watertight": true,
+        "physical_fitment_verified": false,
+        "tamper_protection_verified": false,
+        "mechanical_retention_verified": false,
+        "service_access_verified": false,
+        "cable_routing_verified": false,
+        "material_suitability_verified": false,
+        "radio_impact_verified": false,
+        "manufacturer_requirements_checked": false
+      }
+    },
+    {
+      "id": "lid",
+      "cad": "cad/XIAO_ESP32C3_Compact_Enclosure_V1_lid.scad",
+      "stl": "stl/XIAO_ESP32C3_Compact_Enclosure_V1_lid.stl",
+      "preview": "images/XIAO_ESP32C3_Compact_Enclosure_V1_lid_preview.png",
+      "dependencies": [
+        "cad/enclosure.scad",
+        "cad/aegis-protect-logo-c.svg"
+      ],
+      "dimension_tolerance_mm": 0.05,
+      "expected_dimensions_mm": {
+        "x": 72.0,
+        "y": 34.0,
+        "z": 14.9
+      },
+      "validation": {
+        "expected_components": 1,
+        "require_watertight": true,
+        "physical_fitment_verified": false,
+        "tamper_protection_verified": false,
+        "mechanical_retention_verified": false,
+        "service_access_verified": false,
+        "cable_routing_verified": false,
+        "material_suitability_verified": false,
+        "radio_impact_verified": false,
+        "manufacturer_requirements_checked": false
+      }
+    }
+  ]
+}
