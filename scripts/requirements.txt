@@ -1,13 +1,15 @@
-# Pinned from a CPython 3.9 resolve. The same versions publish wheels for CPython 3.12.
+# Pinned for CPython 3.12, the interpreter used in GitHub Actions.
+# Pillow 13.0.0 requires Python 3.11 or newer. SciPy 1.18.1 requires Python 3.12.
 attrs==26.1.0
 jsonschema==4.25.1
 jsonschema-specifications==2025.9.1
 manifold3d==3.5.5
 networkx==3.2.1
 numpy==2.0.2
-pillow==11.3.0
+pillow==13.0.0
 referencing==0.36.2
 rpds-py==0.27.1
 rtree==1.4.1
+scipy==1.18.1
 trimesh==4.12.2
 typing-extensions==4.16.0

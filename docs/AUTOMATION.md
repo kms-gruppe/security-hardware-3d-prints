@@ -8,7 +8,7 @@ Nothing in these workflows commits, pushes, force-pushes or merges. A release is
 
 | Tool | Use | Local check on 2026-12-05 |
 | --- | --- | --- |
-| Python 3.9+ and [`scripts/requirements.txt`](../scripts/requirements.txt) | Mesh checks, metadata and packaging | Installed in `.venv` |
+| Python 3.12 and [`scripts/requirements.txt`](../scripts/requirements.txt) | Mesh checks, metadata and packaging | Same pins as GitHub Actions |
 | OpenSCAD | STL export and PNG preview | Not on `PATH`. The 2026.11-RC0 macOS build was used from its disk image for the JA-112R checks |
 | GitHub Actions | Runs the same commands | Not executed from this workstation |
 

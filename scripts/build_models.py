@@ -111,8 +111,12 @@ def main() -> int:
 
     report_dir.mkdir(parents=True, exist_ok=True)
     (report_dir / "geometry-comparison.json").write_text(json.dumps(results, indent=2) + "\n", encoding="utf-8")
-    append_summary(args.summary, markdown_summary(results))
-    return 0 if results and all(item["passed"] for item in results) else 1
+    summary = markdown_summary(results)
+    append_summary(args.summary, summary)
+    if not results or not all(item["passed"] for item in results):
+        print(summary, file=sys.stderr)
+        return 1
+    return 0
 
 
 if __name__ == "__main__":
