@@ -81,4 +81,19 @@ jobs:
           if [[ "$prerelease" == "true" ]]; then
             args+=(--prerelease)
           fi
-          gh "${args[@]}" dist/*.zip dist/SHA256SUMS.txt
+          mapfile -t release_assets < <(python -c 'import json; print("\n".join("dist/" + name for name in json.load(open("dist/release-meta.json"))["assets"]))')
+          if [[ "${#release_assets[@]}" -lt 2 ]]; then
+            echo "Release metadata must list the ZIP and at least one STL asset."
+            exit 1
+          fi
+          for asset in "${release_assets[@]}"; do
+            if [[ ! -f "$asset" ]]; then
+              echo "Missing release asset $asset"
+              exit 1
+            fi
+            if [[ "$asset" == */SHA256SUMS.txt ]]; then
+              echo "A separate SHA256SUMS.txt must not be attached; checksums stay inside the ZIP."
+              exit 1
+            fi
+          done
+          gh "${args[@]}" "${release_assets[@]}"
