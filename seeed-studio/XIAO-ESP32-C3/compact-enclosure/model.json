@@ -65,5 +65,122 @@
         "manufacturer_requirements_checked": false
       }
     }
-  ]
+  ],
+  "print": {
+    "recommended_material": "PETG",
+    "material_note": "Non-conductive, unfilled PETG (design README).",
+    "filament_diameter_mm": 1.75,
+    "nozzle_diameter_mm": 0.4,
+    "layer_height_mm": 0.2,
+    "wall_count": 4,
+    "infill_percent": 30,
+    "settings_note": "Reference values for the slicer estimate: PETG, 0.2 mm layers, 4 walls, 30% infill. Material, layer height and walls follow the design README. 30% infill is the project reference value. Filament diameter (1.75 mm) and nozzle diameter (0.4 mm) are the repository reference values; the README does not state them. No brim.",
+    "cost_reference_eur_per_kg": 20,
+    "parts": [
+      {
+        "id": "base",
+        "orientation": "Floor down, as exported.",
+        "slicer_rotation_deg": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "supports": "none",
+        "supports_note": "README: try the 15 mm USB opening bridge without supports; add local supports only if bridging fails.",
+        "brim": {
+          "enabled": false,
+          "width_mm": 0
+        },
+        "theoretical_solid_mass": {
+          "material": "PETG",
+          "density_g_per_cm3": 1.27,
+          "grams": 17.83
+        },
+        "slicer_estimate": {
+          "slicer": "PrusaSlicer",
+          "slicer_version": "2.8.1",
+          "profile_name": "AEGIS reference FFF 0.4 mm nozzle / 1.75 mm filament",
+          "profile_version": "1.0.0",
+          "material_profile": "PETG",
+          "profile_sha256": "12611c4d6d0505514e147ca64a177d9b8351c1366da6932428e61f1d7900fc22",
+          "stl_sha256": "d3f0296344f1edb79c4a458e9cedabd5946bb9a8c405d462cc86a5900d12c001",
+          "inputs_sha256": "94528016512351ef619936ed7ccff655cc1b5982f15982a6e7187187f04b9b25",
+          "sliced_height_mm": 19.8,
+          "filament_g": 17.62,
+          "filament_m": 5.77,
+          "filament_cm3": 13.88,
+          "print_time_s": 5913,
+          "stl_height_mm": 19.8,
+          "print_time": "1h 38m 33s",
+          "material_cost_eur": 0.35
+        },
+        "measured": {
+          "filament_g": null,
+          "print_time_s": null,
+          "printer": null,
+          "notes": null
+        }
+      },
+      {
+        "id": "lid",
+        "orientation": "Exterior face down, as exported.",
+        "slicer_rotation_deg": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "supports": "none",
+        "supports_note": "README: the lid engraving has small bridges; no supports specified.",
+        "brim": {
+          "enabled": false,
+          "width_mm": 0
+        },
+        "theoretical_solid_mass": {
+          "material": "PETG",
+          "density_g_per_cm3": 1.27,
+          "grams": 7.15
+        },
+        "slicer_estimate": {
+          "slicer": "PrusaSlicer",
+          "slicer_version": "2.8.1",
+          "profile_name": "AEGIS reference FFF 0.4 mm nozzle / 1.75 mm filament",
+          "profile_version": "1.0.0",
+          "material_profile": "PETG",
+          "profile_sha256": "12611c4d6d0505514e147ca64a177d9b8351c1366da6932428e61f1d7900fc22",
+          "stl_sha256": "01209bad0650c629ceefa557bb0f8dec343155473944d96288b5987b34328197",
+          "inputs_sha256": "9b4bcb537a81d744347337a4431a0cd9d70237af76620523b46b8d6f666fcd63",
+          "sliced_height_mm": 14.8,
+          "filament_g": 6.9,
+          "filament_m": 2.26,
+          "filament_cm3": 5.43,
+          "print_time_s": 2407,
+          "stl_height_mm": 14.9,
+          "print_time": "40m 7s",
+          "material_cost_eur": 0.14
+        },
+        "measured": {
+          "filament_g": null,
+          "print_time_s": null,
+          "printer": null,
+          "notes": null
+        }
+      }
+    ],
+    "totals": {
+      "basis": "sum_of_separately_sliced_parts",
+      "parts_count": 2,
+      "theoretical_solid_mass_g": 24.98,
+      "slicer_estimate": {
+        "filament_g": 24.52,
+        "filament_m": 8.03,
+        "print_time_s": 8320,
+        "print_time": "2h 18m 40s",
+        "material_cost_eur": 0.49
+      },
+      "measured": {
+        "filament_g": null,
+        "print_time_s": null
+      }
+    }
+  }
 }

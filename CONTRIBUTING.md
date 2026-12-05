@@ -22,6 +22,8 @@ python3 scripts/check_documentation.py
 python3 scripts/validate_models.py
 python3 scripts/build_models.py --check
 python3 scripts/generate_previews.py --write
+python3 scripts/slice_models.py --write
+python3 scripts/check_documentation.py --update
 ```
 
-OpenSCAD is required to rebuild an STL or a preview. The commands, tolerances and release steps are in [docs/AUTOMATION.md](docs/AUTOMATION.md). A passing digital check does not make a design physically tested or stable.
+Print information is mandatory for every existing and future design: a design without it is incomplete. Every design needs the print information described in [docs/DESIGN_STANDARD.md](docs/DESIGN_STANDARD.md#print-information). Slicer estimates come only from the pinned PrusaSlicer and the reference profile; measured print values stay empty until someone has actually printed, weighed and timed the part. OpenSCAD is required to rebuild an STL or a preview. The commands, tolerances and release steps are in [docs/AUTOMATION.md](docs/AUTOMATION.md). A passing digital check does not make a design physically tested or stable.

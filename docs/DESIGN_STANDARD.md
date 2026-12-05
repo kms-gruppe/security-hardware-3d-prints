@@ -20,15 +20,45 @@ Only the current revision of a design stays in the tree. A new revision uses new
 
 | File | Role |
 | --- | --- |
-| `model.json` | Identity, revision, version, status, paths and expected dimensions |
+| `model.json` | Identity, revision, version, status, paths, expected dimensions and print information |
 | `cad/` | OpenSCAD source and files it imports |
 | `stl/` | Mesh exported from that source |
 | `images/` | Preview rendered from that source |
-| `README.md` | Dimensions, print notes and limits |
+| `README.md` | Dimensions, print notes, the generated print information and limits |
 | `CHANGELOG.md` | What changed in the current revision |
 | `VALIDATION.md` | Measured checks and physical tests still open |
 
 The root [`README.md`](../README.md) model index is generated between `<!-- BEGIN GENERATED MODEL INDEX -->` and `<!-- END GENERATED MODEL INDEX -->`. Update it with `python3 scripts/check_documentation.py --update`. Text outside those markers is left as written.
+
+## Print information
+
+**Print information is mandatory for every design, existing and future.** It lives in the `print` block of `model.json`. The schema requires it, the documentation check fails without it, and a pull request that adds or changes a design is incomplete without it.
+
+| Field | Meaning |
+| --- | --- |
+| `recommended_material` | Material for the estimate, `PLA` or `PETG`. Needs `slicer/materials/<material>.ini` and a density in [`VALIDATION_STANDARD.md`](VALIDATION_STANDARD.md) |
+| `filament_diameter_mm`, `nozzle_diameter_mm` | Default 1.75 mm and 0.4 mm unless the design documentation says otherwise |
+| `layer_height_mm`, `wall_count`, `infill_percent` | Recommended starting settings from the design documentation |
+| `settings_note` | Where the settings come from. When the documentation gives a range, name the range and the value the estimate uses |
+| `cost_reference_eur_per_kg` | Reference filament price, fixed at EUR 20/kg |
+| `parts[].orientation` | Print orientation from the design documentation, or `unknown` |
+| `parts[].slicer_rotation_deg` | Slicer-side rotation (x, y, z in degrees, at most one axis non-zero) that brings the STL into the documented orientation for the estimate. All zero when the STL is already in that orientation. It never modifies the STL |
+| `parts[].supports` | `none`, `required` or `unknown`, with `supports_note` quoting the documentation |
+| `parts[].brim` | `enabled` and `width_mm` used for the estimate. Enabled only where the design documentation requires or recommends a brim; a documented recommendation without a width needs a project reference width |
+| `parts[].theoretical_solid_mass` | Mesh volume × material density at 100% infill |
+| `parts[].slicer_estimate` | Filament (g, m, cm³), print time and estimated material cost, with slicer version, profile name, profile version and the hashes they were computed from |
+| `parts[].measured` | Filament mass and print time of a real print. `null` until someone measures them |
+| `totals` | Sums over all parts, with `basis`. For a multi-part design the totals are the sum of separately sliced parts (one slicer job per part), not a combined print plate, and every document that shows them says so. A single-part design has one entry in `parts`, with the design id as its part id |
+
+Three kinds of values are kept apart, and are never presented as each other:
+
+1. **Theoretical solid mass** is a geometric figure. It is not the filament a slicer uses at partial infill.
+2. **Slicer estimates** are computed by `scripts/slice_models.py` with the pinned PrusaSlicer and the versioned reference profile in [`slicer/reference-profile.ini`](../slicer/reference-profile.ini). They are estimates, not measurements. The material cost is the slicer filament mass × EUR 20/kg, labelled as an estimate.
+3. **Measured values** come from a real print, with the printer named. They stay `null` (shown as "not measured") until someone weighs and times a printed part. Automation never fills them in.
+
+Supports, brim and orientation come from the design documentation. Check that the STL is oriented as documented (the build-plate face is flat at Z=0, or the documented cross-section lies in the layer plane); `slice_models.py` additionally fails when the sliced height does not match the STL height in that orientation. If the documentation does not state them, use `unknown`, or derive them only from an orientation that is already documented. Do not invent print times or filament use: if the pinned slicer cannot run, leave the design without estimates and report it, and the documentation check fails.
+
+Print estimates must be recomputed whenever an STL, the reference profile, a material file, the slicer pin or a print setting in `model.json` changes. Each estimate stores the STL SHA-256, the profile version and an input hash; the documentation check fails when any of them no longer match. The generated "Print information" section of each design README and the columns in the root model index are rendered from `model.json` by `python3 scripts/check_documentation.py --update`.
 
 ## Coordinates
 

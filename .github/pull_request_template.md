@@ -8,6 +8,7 @@
 - [ ] STL regenerated
 - [ ] Geometry validated
 - [ ] Preview regenerated
+- [ ] Print information (mandatory) complete: material, diameters, layer height, walls, infill, orientation, supports, brim, and estimates recomputed with `scripts/slice_models.py --write`; measured values left "not measured" unless really measured
 - [ ] Model metadata updated
 - [ ] Documentation updated
 - [ ] Changelog updated

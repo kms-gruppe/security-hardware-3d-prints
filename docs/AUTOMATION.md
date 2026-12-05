@@ -12,6 +12,7 @@ The commands and pins in this document apply to every contributor and every auto
 | --- | --- |
 | Python 3.12 and [`scripts/requirements.txt`](../scripts/requirements.txt) | Mesh checks, metadata and packaging |
 | OpenSCAD | STL export and PNG preview |
+| PrusaSlicer | Filament, print time and cost estimates from the committed STL |
 | GitHub Actions | Runs the same commands on `ubuntu-24.04` with the pins in this document |
 
 CI installs a **pre-release** of OpenSCAD, not a floating latest build.
@@ -27,6 +28,20 @@ CI installs a **pre-release** of OpenSCAD, not a floating latest build.
 `scripts/install_openscad.sh` downloads that exact file and checks the checksum. The URL does not point at `latest`.
 
 When upstream publishes a stable release that should replace this pin: download its official Linux x86_64 AppImage from the OpenSCAD GitHub release, read the SHA-256 from the `.sha256` file published next to it, and change `VERSION`, `URL` and `SHA256` in `scripts/install_openscad.sh` together. Rebuild every committed STL with that build and compare geometry before merging the pin change. Do not switch CI to a channel that moves without a commit.
+
+CI also installs one fixed PrusaSlicer build:
+
+| | |
+| --- | --- |
+| Version | 2.8.1 |
+| Status | Stable. It is the newest upstream release with an official Linux x86_64 AppImage on GitHub; later releases ship Linux builds through Flathub only. |
+| File | `PrusaSlicer-2.8.1+linux-x64-newer-distros-GTK3-202409181416.AppImage` |
+| Source | `https://github.com/prusa3d/PrusaSlicer/releases/download/version_2.8.1/PrusaSlicer-2.8.1+linux-x64-newer-distros-GTK3-202409181416.AppImage` |
+| SHA-256 | `565f2f4bd4dbb05904a459d54db1916b6932124709c1d17b5aacfe9f5f2f1b03` |
+
+Upstream publishes no checksum for that asset. The SHA-256 was computed from the official GitHub release asset when the pin was added. `scripts/install_prusaslicer.sh` downloads that exact file, checks the checksum and extracts it; the AppImage needs the system GTK 3 and WebKitGTK 4.1 libraries even for command-line use. `PRUSASLICER_VERSION` in `scripts/common.py` must match the pin. Set `PRUSASLICER_BIN` when the executable is not on `PATH` as `prusa-slicer`.
+
+The reference profile is [`slicer/reference-profile.ini`](../slicer/reference-profile.ini), a complete PrusaSlicer configuration with `profile_name` and `profile_version` in its header. Print information is mandatory for every existing and future design; the documentation check and the build workflow fail without fresh print estimates. Material files are in `slicer/materials/`, for example [`PETG.ini`](../slicer/materials/PETG.ini). Changing any of them, or the slicer pin, requires a new `profile_version` and recomputed estimates for every design.
 
 Preview settings, all fixed:
 
@@ -52,10 +67,12 @@ python3 scripts/check_documentation.py --update
 python3 scripts/validate_models.py
 python3 scripts/build_models.py --check
 python3 scripts/generate_previews.py --write
+python3 scripts/slice_models.py --write
+python3 scripts/slice_models.py --check
 python3 scripts/package_release.py --tag <id>-v<version> --output dist
 ```
 
-`--update` rewrites only the model index in the root README. `--check` on the build rebuilds into `reports/` and leaves committed STL files unchanged. `generate_previews.py --check` writes into `reports/previews/` and also requires the committed PNG to be a non-blank 1600 × 1200 image. Packaging refuses to overwrite an existing ZIP and does not call the GitHub API.
+`--update` rewrites only the generated blocks: the model index in the root README and the "Print information" section in each design README. `slice_models.py --write` slices every committed STL and stores the estimates in `model.json`; `--check` recomputes them and fails on any difference. Neither changes an STL. `--check` on the build rebuilds into `reports/` and leaves committed STL files unchanged. `generate_previews.py --check` writes into `reports/previews/` and also requires the committed PNG to be a non-blank 1600 × 1200 image. Packaging refuses to overwrite an existing ZIP and does not call the GitHub API.
 
 `reports/`, `dist/` and `.venv/` are local output.
 
@@ -65,9 +82,9 @@ python3 scripts/package_release.py --tag <id>-v<version> --output dist
 
 | Workflow | What it runs |
 | --- | --- |
-| `build-openscad.yml` | Pinned OpenSCAD, geometry comparison, preview render, artifacts |
+| `build-openscad.yml` | Pinned OpenSCAD, geometry comparison, preview render, pinned PrusaSlicer recomputing the print estimates, artifacts |
 | `validate-stl.yml` | Mesh checks on the committed STL files |
-| `documentation-check.yml` | Documentation check on every pull request and on `main` |
+| `documentation-check.yml` | Documentation check on every pull request and on `main`, including the print-information freshness check (STL SHA-256, profile version and digest, slicer pin, input hash) |
 | `dependency-review.yml` | Dependency review on every pull request |
 | `release.yml` | Only for a tag that exactly matches `{id}-v{version}` in a `model.json`, and only when that commit is on `main`: rebuild and compare, validate, preview, ZIP with the committed STL, attach the ZIP and the committed STL files, draft GitHub Release |
 
@@ -83,15 +100,16 @@ Comparison tolerances and the mass calculation are specified in [`VALIDATION_STA
 4. If the model carries the AEGIS Protect logo, include it in the published CAD and STL. Do not add a switch that builds an official logo-free variant. See [DESIGN_STANDARD.md](DESIGN_STANDARD.md).
 5. Set `status` to `experimental` until physical evidence exists.
 6. Run the check, validation, build and preview commands.
-7. Run `python3 scripts/check_documentation.py --update` so the root index gains one row and one preview.
-8. Do not add a second revision of the same design beside the first.
+7. Add the `print` block to `model.json` (material, diameters, layer height, walls, infill, and per-part orientation and supports from the design documentation, with `measured` values `null`). Run `python3 scripts/slice_models.py --write` with the pinned PrusaSlicer.
+8. Add the `<!-- BEGIN GENERATED PRINT INFO -->` / `<!-- END GENERATED PRINT INFO -->` markers to the design README, then run `python3 scripts/check_documentation.py --update` so the README gains its print section and the root index gains one row and one preview.
+9. Do not add a second revision of the same design beside the first.
 
 ## Publish a revision
 
 1. Change the OpenSCAD source. Do not bump the revision only because scripts or documents changed.
 2. When the geometry changes, increase `revision` and `version`, rename the CAD, STL and preview, and delete the previous revision's files.
 3. Write the changelog and replace validation numbers with measurements from the new mesh.
-4. Rebuild, validate and render. Commit the new STL and preview yourself. The workflows will not commit them.
+4. Rebuild, validate and render. Recompute the print estimates with `python3 scripts/slice_models.py --write` and refresh the generated sections with `python3 scripts/check_documentation.py --update`. Commit the new STL, preview and `model.json` yourself. The workflows will not commit them.
 5. Tag exactly `{id}-v{version}`, for example `jablotron-ja112r-up-mount-adapter-v0.10.0-alpha`. The tag must point at a commit that is already on the protected `main` branch.
 6. Push that tag. The release workflow fetches the full history, rejects a commit that is not on `main`, rebuilds the model to verify it against the committed STL, packages the committed STL in a ZIP, attaches that ZIP and the committed STL files, and opens a **draft** release. It does not publish the release. Versions containing `alpha`, `beta` or `rc` are also marked as pre-releases. The release job uses the protected `release` environment and does not restore a shared dependency cache.
 7. The project owner reviews the draft and publishes it. That publication is manual.

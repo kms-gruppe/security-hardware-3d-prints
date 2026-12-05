@@ -47,6 +47,12 @@ jobs:
       - name: Render previews
         run: python scripts/generate_previews.py --check --summary "$GITHUB_STEP_SUMMARY"
 
+      - name: Install pinned PrusaSlicer
+        run: bash scripts/install_prusaslicer.sh
+
+      - name: Recompute print estimates
+        run: python scripts/slice_models.py --check --summary "$GITHUB_STEP_SUMMARY"
+
       - name: Upload rebuilt STL files
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
@@ -61,6 +67,15 @@ jobs:
           name: previews-${{ github.run_id }}
           path: reports/previews/
           if-no-files-found: error
+          retention-days: 14
+
+      - name: Upload print estimates
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: print-estimates-${{ github.run_id }}
+          path: reports/print-estimates.json
+          if-no-files-found: ignore
           retention-days: 14
 
       - name: Upload OpenSCAD logs
