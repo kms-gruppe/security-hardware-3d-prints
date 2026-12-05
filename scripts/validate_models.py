@@ -1,4 +1,9 @@
 #!/usr/bin/env python3
+
+# SPDX-FileCopyrightText: 2026 AEGIS Protect GmbH
+#
+# SPDX-License-Identifier: MIT
+
 """Validate every design STL described by model.json."""
 
 from __future__ import annotations

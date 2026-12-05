@@ -1,4 +1,9 @@
 #!/usr/bin/env python3
+
+# SPDX-FileCopyrightText: 2026 AEGIS Protect GmbH
+#
+# SPDX-License-Identifier: MIT
+
 """Shared discovery, mesh loading and OpenSCAD execution."""
 
 from __future__ import annotations
@@ -19,7 +24,11 @@ import trimesh
 REPO_ROOT = Path(__file__).resolve().parents[1]
 SCHEMA_PATH = REPO_ROOT / "schema" / "model.schema.json"
 SOURCE_URL = "https://github.com/kms-gruppe/security-hardware-3d-prints"
+# String values below are compared to other files; they are not this file's licence.
+# REUSE-IgnoreStart
 SPDX_LINE = "SPDX-License-Identifier: CERN-OHL-S-2.0"
+MIT_SPDX_LINE = "SPDX-License-Identifier: MIT"
+# REUSE-IgnoreEnd
 
 # Binary STL repeats vertices. Weld positions that match to 1e-8 mm
 # (8 decimal digits), which is the Trimesh default merge tolerance.

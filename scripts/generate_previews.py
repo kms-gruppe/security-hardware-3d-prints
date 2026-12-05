@@ -1,4 +1,9 @@
 #!/usr/bin/env python3
+
+# SPDX-FileCopyrightText: 2026 AEGIS Protect GmbH
+#
+# SPDX-License-Identifier: MIT
+
 """Render previews from the CAD source with OpenSCAD."""
 
 from __future__ import annotations

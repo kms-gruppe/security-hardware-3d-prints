@@ -38,12 +38,25 @@ Document the origin and the axis directions in the CAD file. For the JA-112R ada
 
 Hardware design files use CERN-OHL-S-2.0. Each original OpenSCAD file carries:
 
+<!-- REUSE-IgnoreStart -->
 ```scad
 // SPDX-License-Identifier: CERN-OHL-S-2.0
 // Source Location: https://github.com/kms-gruppe/security-hardware-3d-prints
 ```
+<!-- REUSE-IgnoreEnd -->
 
-The licence text in [`LICENSE`](../LICENSE) stays complete. Notices live in [`NOTICE.md`](../NOTICE.md).
+The hardware licence text in [`LICENSE`](../LICENSE) stays complete and is also kept at [`LICENSES/CERN-OHL-S-2.0.txt`](../LICENSES/CERN-OHL-S-2.0.txt). Notices live in [`NOTICE.md`](../NOTICE.md).
+
+Python scripts, shell scripts and GitHub workflows use the MIT Licence and carry:
+
+<!-- REUSE-IgnoreStart -->
+```
+# SPDX-FileCopyrightText: 2026 AEGIS Protect GmbH
+# SPDX-License-Identifier: MIT
+```
+<!-- REUSE-IgnoreEnd -->
+
+JSON schemas and other comment-less tooling JSON files are annotated in [`REUSE.toml`](../REUSE.toml). The MIT text is in [`LICENSES/MIT.txt`](../LICENSES/MIT.txt).
 
 ## Branding
 
@@ -51,7 +64,7 @@ Published CAD and STL files include the AEGIS Protect logo. This project does no
 
 The logo must not affect fit, strength or printability. It must not be used as a fastener, guide or structural wall.
 
-CERN-OHL-S-2.0 does not grant rights in the AEGIS Protect name, logo or other marks, and it does not grant rights in third-party marks. Manufacturer names identify compatibility only. The licence's right to study, modify and share the hardware design remains unchanged.
+Neither CERN-OHL-S-2.0 nor the MIT Licence grants rights in the AEGIS Protect name, logo or other marks, and they do not grant rights in third-party marks. Manufacturer names identify compatibility only. The hardware licence's right to study, modify and share the hardware design remains unchanged.
 
 ## Status
 
