@@ -9,3 +9,20 @@ path = [
 ]
 SPDX-FileCopyrightText = "2026 AEGIS Protect GmbH"
 SPDX-License-Identifier = "MIT"
+
+# Hardware design files that cannot carry, or do not carry, their own SPDX
+# header. The AEGIS Protect logo (cad/aegis-protect-logo-c.svg) is
+# deliberately not listed: trademark rights are separate from the hardware
+# licence. See NOTICE.md.
+[[annotations]]
+path = [
+    "jablotron/**/README.md",
+    "jablotron/**/CHANGELOG.md",
+    "jablotron/**/VALIDATION.md",
+    "jablotron/**/model.json",
+    "jablotron/**/cad/*.scad",
+    "jablotron/**/stl/*.stl",
+    "jablotron/**/images/*.png",
+]
+SPDX-FileCopyrightText = "2026 AEGIS Protect GmbH"
+SPDX-License-Identifier = "CERN-OHL-S-2.0"

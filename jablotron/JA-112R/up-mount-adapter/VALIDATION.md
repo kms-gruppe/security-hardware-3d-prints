@@ -1,51 +1,57 @@
-# Validation – V8 / v0.8.0-alpha
+# Validation – V10 / v0.10.0-alpha
 
-Status remains **experimental**. The measurements below are from the committed STL and from an OpenSCAD 2026.11-RC0 rebuild on 2026-12-05. They do not show strength, screw fit or tamper behaviour.
-
-## Shipped mesh
-
-Checked with Trimesh 4.12.2 and manifold3d 3.5.5. Vertices were welded to 8 decimal digits (1e-8 mm) because an STL does not share vertices. No face was at or below 1e-8 mm².
+Status: **experimental**. Digital checks performed on 2026-12-05; no physical validation.
 
 | Check | Result |
 | --- | --- |
-| File | `JA112R_UP-Montageadapter_V8.stl` |
-| Bounding box | 90 × 180 × 7 mm, from (−45, 0, 0) to (45, 180, 7) |
+| Build | OpenSCAD 2021.01, CGAL, Simple: yes |
+| STL | `JA112R_UP-Montageadapter_V10.stl` |
+| SHA-256 | `9cf55d3887b5d19c9ea9846616e4427bc0fe4b21a324e40103afd4c2bb496983` |
+| Bounds | (-45, 0, 0) to (45, 193, 7) mm |
+| Dimensions | 90 × 193 × 7 mm |
 | Watertight | Yes |
-| Winding | Consistent |
+| Winding consistent | Yes |
 | Connected components | 1 |
-| Volume | 45200.6548 mm³ |
-| Surface area | 26219.2246 mm² |
-| Triangles | 10748 |
-| Vertices in the file / after welding | 32244 / 5366 |
-| Faces below 1e-4 mm² | 350, kept; none have zero area |
-| manifold3d | NoError |
-| Euler characteristic | −8, consistent with five through-holes; informational |
+| Volume | 47705.1819 mm³ |
+| Surface area | 27490.0350 mm² |
+| Triangles | 10692 |
+| Raw / welded vertices | 32076 / 5336 |
+| Faces ≤ 1e-8 mm² | 0 |
+| Faces < 1e-4 mm² | 108 |
+| Euler characteristic | -10 |
 | Local wall thickness | Not checked |
+| Theoretical solid PLA mass | 59.15 g |
+| Theoretical solid PETG mass | 60.59 g |
 
-Theoretical mass of this solid volume at 100% infill, using 1.24 g/cm³ for PLA and 1.27 g/cm³ for PETG: **PLA 56.05 g, PETG 57.40 g**. This is not the filament mass of a sliced print.
+The table above was produced by the design handover with Trimesh 4.11.1, vertices welded to 8 decimal digits. The STL was exported as binary from the CGAL mesh of OpenSCAD 2021.01. The front and rear views in `images/` were rendered from this STL with VTK at 1600 × 1200 px. Mass values are not slicer consumption.
 
-## Rebuild comparison
+## Repository checks
 
-OpenSCAD 2026.11-RC0, Manifold backend, was compared with the shipped STL. The published source includes the AEGIS Protect logo. File hashes were not used. The rebuilt mesh has a different triangle count (26874 faces before removing zero-area bodies).
+Run on 2026-12-05 against the committed STL, which is byte-identical to the handover file (SHA-256 above), with the pins in [docs/AUTOMATION.md](../../../docs/AUTOMATION.md): Trimesh 5.2.2, manifold3d 3.5.5 and OpenSCAD 2026.11-RC0 with the Manifold backend.
+
+`scripts/validate_models.py`: passed. Watertight, consistent winding, 1 connected body, extents 90.0000 × 193.0000 × 7.0000 mm (tolerance 0.05 mm), manifold3d NoError, no face at or below 1e-8 mm² excluded, 108 faces below 1e-4 mm² kept inside the solid. Local wall thickness was not checked.
+
+`scripts/build_models.py --check`: passed. The rebuilt mesh (26582 facets, genus 6) was compared with the committed STL; file hashes were not used. The committed STL was not replaced.
 
 | Comparison | Measured | Tolerance |
 | --- | ---: | ---: |
 | Bounding box | 0 mm | 0.05 mm |
-| Volume | 0.044 mm³ | 50 mm³ |
+| Volume | 0.016 mm³ | 95.41 mm³ (0.2%) |
+| Surface area | 6.7e-7 relative | 0.5% relative |
 | Centre of mass | below 0.001 mm | 0.20 mm |
-| Sampled surface deviation | below 0.01 mm | 0.15 mm |
+| Sampled surface deviation | 0.0018 mm max | 0.15 mm |
 
-The Manifold export also contains 164 zero-area bodies (328 faces). Those bodies are excluded before the topology check. The remaining solid is watertight, accepted by manifold3d, and is the body compared above. The committed STL file itself was not replaced.
+`scripts/generate_previews.py`: the preview `images/JA112R_UP-Montageadapter_V10_preview.png` is the canonical OpenSCAD render of the CAD source (1600 × 1200, fixed camera and colour scheme). It replaces the VTK preview supplied with the handover; the geometry is unchanged.
 
 ## Pending physical verification
 
-- [ ] Measure the wall-box pitch and cover footprint.
-- [ ] Measure the device mounting positions, screw head and latch clearances.
-- [ ] Print a prototype and check the guide fit without forcing the enclosure.
-- [ ] Verify suitable fasteners and secure retention on the actual wall.
-- [ ] Check one- and two-cable routing, bend radius, clearance and strain relief.
-- [ ] Confirm the original enclosure can be serviced without damage.
-- [ ] Verify original tamper operation and alarm communication with a competent installer.
-- [ ] Assess material durability and applicable security-system requirements.
+- [ ] Verify actual box opening, screw pitch, wall clearance and screw head fit.
+- [ ] Resolve 80/82 mm housing pitch discrepancy; verify both original mounting slots and latch clearance.
+- [ ] Verify printed guide fit and flat bearing surface.
+- [ ] Verify upper wall anchor and shared lower housing/upper box screw, including screw diameter, thread, head and retention.
+- [ ] For horizontal-only boxes, design and verify independent lower housing fixing before use.
+- [ ] Check cable bend radius, routing and strain relief.
+- [ ] Confirm service access, removal tamper and housing tamper with competent installer.
+- [ ] Confirm radio/BUS function and material durability; assess applicable manufacturer requirements.
 
-Do not mark this design physically tested or stable until the relevant physical checks have been completed and documented. A passing digital check does not certify the part or imply manufacturer approval.
+Do not promote to physically tested or stable or claim operational suitability without documented evidence and owner approval.

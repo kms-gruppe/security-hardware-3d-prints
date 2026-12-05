@@ -1,88 +1,51 @@
 # Jablotron JA-112R – Flush-Mount Box Adapter
 
-**V8 · v0.8.0-alpha · Experimental design**
+**V10 · v0.10.0-alpha · Experimental design**
 
-![CAD preview of V8](images/JA112R_UP-Montageadapter_V8_preview.png)
+![CAD preview of V10](images/JA112R_UP-Montageadapter_V10_preview.png)
 
-A one-piece 3D-printable mounting adapter designed for the Jablotron JA-112R BUS radio module in its PLV-JA111R housing. It covers an existing low-voltage flush-mounted wall box (for example, a former TAE telephone outlet) while providing a continuous backing surface, side guides and a generous cable access opening.
+A one-piece 3D-printable adapter for the JA-112R BUS radio module in its PLV-JA111R housing, covering a disconnected low-voltage flush-mounted device box (for example a former TAE outlet). Not manufacturer-approved or certified.
 
 ## Files
 
-| File | Purpose |
-| --- | --- |
-| [JA112R_UP-Montageadapter_V8.stl](stl/JA112R_UP-Montageadapter_V8.stl) | Printable V8 mesh, in millimetres |
-| [JA112R_UP-Montageadapter_V8.scad](cad/JA112R_UP-Montageadapter_V8.scad) | Editable parametric OpenSCAD source |
-| [model.json](model.json) | Design metadata used by the build and validation scripts |
-| [CHANGELOG.md](CHANGELOG.md) | Revision history |
-| [VALIDATION.md](VALIDATION.md) | Digital checks and pending physical tests |
-
-## Design features
-
-- 90 × 90 mm cover with 4 mm corner radius and a nominal 0.6 mm front-edge bevel.
-- Straight full-height backing for the radio module; no rounded top corners.
-- 60 mm nominal vertical wall-box fixing pitch, with two recessed slots.
-- 44 mm internal guide width for the nominal 43 mm wide housing.
-- Low side locating lips and two interrupted bottom stops; original fasteners must secure the module.
-- 20 mm lower clearance for cable routing and access.
-- Centred 38 × 32 mm rounded cable opening, intended to accommodate two BUS cables where their bend radius and the actual housing entry allow it.
+- [STL](stl/JA112R_UP-Montageadapter_V10.stl)
+- [OpenSCAD source](cad/JA112R_UP-Montageadapter_V10.scad) and [logo dependency](cad/aegis-protect-logo-c.svg)
+- [Model metadata](model.json), [changelog](CHANGELOG.md), [validation record](VALIDATION.md)
+- [Front view](images/JA112R_UP-Montageadapter_V10_front.png) and [rear view](images/JA112R_UP-Montageadapter_V10_rear.png)
 
 ## Dimensions
 
 | Parameter | Value |
 | --- | ---: |
-| Overall width × height × max. depth | 90 × 180 × 7 mm |
-| Cover | 90 × 90 mm |
+| Overall width × height × max. depth | 90 × 193 × 7 mm |
+| Cover | 90 × 90 mm, R4 |
 | Backing thickness | 4 mm |
-| Cover corner radius | 4 mm |
 | Neck width | 48 mm |
+| Guide inner width | 44 mm |
 | Housing nominal width × height × depth | 43 × 160 × 23 mm |
-| Device side clearance | 0.5 mm per side nominal |
-| Guide width × height | 2 × 3 mm |
-| Guide length | 64 mm |
-| Lower free space | 20 mm |
-| Wall-box fixing pitch | 60 mm, assumed |
-| Wall-box slots | 4.2 × 9 mm |
+| Device bottom above cover bottom | 33 mm |
+| Box fixing pitch (horizontal and vertical) | 60 mm nominal |
+| Exposed box screw holes | Ø 4.2 mm, countersink Ø 8 mm nominal |
+| Shared upper box fixing | Ø 4.2 mm, no countersink |
+| Hidden upper wall anchor slot | 4.2 × 9 mm |
 | Cable opening | 38 × 32 mm, R4 |
-| Lower device pilot | Ø 2.8 mm, provisional |
-| Upper device slot | 4.2 × 9 mm, provisional |
+| Logo | 46 mm wide, 0.8 mm relief |
+| Rear centering collar | None; flat back |
 
-The housing outer dimensions are recorded in the existing design source with reference to the PLV-JA111R documentation (MLR53301). The actual device fixing positions were estimated from reference photographs, not a dimensioned manufacturer drawing. Measure them on the hardware before use. The lower wall-box screw lies below the device footprint in V8 and may be visible.
+Origin: centre of bottom edge of cover, X horizontal, Y upwards, Z away from wall. The two measured housing offsets (42 and 122 mm from bottom) were used; their calculated pitch of 80 mm conflicts with a separately reported 82 mm measurement. Check on the actual device. The box screw spacing is assumed, not measured.
+
+## Installation concept
+
+For a vertically oriented 60 mm box, the lower original housing fixing (tamper segment) shares the upper box screw at Y=75 mm; the upper original housing fixing passes through the hidden adapter slot at Y=155 mm into a suitable wall anchor. The lower box screw at Y=15 mm secures the adapter. Horizontal box screw holes at X=±30 mm, Y=45 mm are additional options, not a guarantee of compatibility. A horizontal-only box has no upper shared anchor: an independent lower housing fixing must be designed and verified before use. Verify that the box screw fits the original 3 mm housing slot and that the tamper segment remains effective. Never enlarge or bypass the original tamper feature. Select fasteners according to actual housing, box and wall; check wiring before drilling. The printed part must not be the sole structural fastening.
 
 ## Suggested print settings
 
-| Setting | Recommendation |
-| --- | --- |
-| Material | Non-carbon-filled PETG (white suggested) |
-| Layer height | 0.20 mm |
-| Perimeters | 5 |
-| Infill | 40% |
-| Supports | Normally none; verify in slicer |
-| Orientation | Rear face flat on the build plate |
+Non-carbon-filled PETG (white suggested), 0.20 mm layers, 5 perimeters, 40% infill. Print flat rear face down. Supports are not expected to be necessary for this geometry; verify in slicer. These are unvalidated starting settings. The guides position the housing; do not force it into place.
 
-These are starting settings, not validated mechanical specifications. Check extrusion, dimensional accuracy and screw-head fit. Do not use the printed part as the structural fastener for the module.
+## Safety and licence
 
-## Installation considerations
+Use only a disconnected low-voltage box, not a live mains or telephone installation. Isolate the BUS according to manufacturer instructions before work. Verify secure retention, removal and housing tamper, cable routing, service access, material suitability and radio/BUS operation with a competent installer before operational use. All physical checks remain open. No universal box compatibility, certification or manufacturer endorsement is claimed.
 
-This is an experimental accessory for low-voltage installation boxes only, not a mains-voltage cover or a certified enclosure. Do not place it over live mains wiring or a connected telephone network. Ensure any reused cable is disconnected and tested by a competent person. Isolate the alarm system in accordance with the manufacturer's instructions before wiring.
+Hardware: CERN-OHL-S-2.0, see [LICENSE](../../../LICENSE) and [NOTICE](../../../NOTICE.md). AEGIS Protect branding remains subject to separate trademark rights; hardware modification rights are unchanged. No official logo-free build is provided.
 
-Check the box pitch, available wall area, enclosure variant, device fixing positions, suitable screws and anchors, access to the release latch, cable routing and strain relief before installation. The original module and its tamper protection must remain fully functional. The adapter must not hold or bridge a tamper actuator in a way that defeats removal detection. Confirm secure mounting and functional radio/BUS operation after installation with a competent installer.
-
-Do not deploy the alpha revision as part of an operational or certified security installation until physical fit, retention, tamper operation and applicable requirements have been independently validated.
-
-## Rebuild or customise
-
-Open `cad/JA112R_UP-Montageadapter_V8.scad` in [OpenSCAD](https://openscad.org/). Change the parameters at the top of the file, render (F6), and export STL. Or run from this directory:
-
-```sh
-openscad --export-format=binstl -o stl/JA112R_UP-Montageadapter_V8.stl cad/JA112R_UP-Montageadapter_V8.scad
-```
-
-The published CAD and STL include the AEGIS Protect logo. There is no official logo-free build. The name and logo are trademarks, and CERN-OHL-S-2.0 does not grant any right to use them. The licence's rights to modify the hardware design are unchanged. The logo must not affect fit, strength or printability.
-
-The origin is at the centre of the bottom edge of the cover. X is horizontal, Y points upward, and Z points away from the wall. The device footprint spans Y = 20–180 mm. Check the effect of every parameter change on hole clearances and mounting strength. Repository build commands are in the root [automation guide](../../../docs/AUTOMATION.md).
-
-## Status and licence
-
-The V8 STL is a digitally checked, watertight single body. Its physical fit, mechanical strength, cable access and tamper operation are not yet confirmed. See [VALIDATION.md](VALIDATION.md).
-
-Hardware design (CAD, STL and this design's documentation): CERN-OHL-S-2.0; see the repository [LICENSE](../../../LICENSE) and [notices](../../../NOTICE.md). Repository tooling is under the MIT Licence. Independent accessory; no manufacturer approval or certification is claimed.
+Rebuild and validate using [the repository automation guide](../../../docs/AUTOMATION.md).

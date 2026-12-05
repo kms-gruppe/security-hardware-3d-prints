@@ -15,9 +15,9 @@ An AEGIS Protect initiative to share useful, repairable and adaptable hardware d
 <!-- BEGIN GENERATED MODEL INDEX -->
 | Manufacturer | Device | Design | Revision | Status |
 | --- | --- | --- | --- | --- |
-| Jablotron | JA-112R | [Flush-Mount Box Adapter](jablotron/JA-112R/up-mount-adapter/README.md) | V8 / `v0.8.0-alpha` | Experimental |
+| Jablotron | JA-112R | [Flush-Mount Box Adapter](jablotron/JA-112R/up-mount-adapter/README.md) | V10 / `v0.10.0-alpha` | Experimental |
 
-[![Flush-Mount Box Adapter](jablotron/JA-112R/up-mount-adapter/images/JA112R_UP-Montageadapter_V8_preview.png)](jablotron/JA-112R/up-mount-adapter/README.md)
+[![Flush-Mount Box Adapter](jablotron/JA-112R/up-mount-adapter/images/JA112R_UP-Montageadapter_V10_preview.png)](jablotron/JA-112R/up-mount-adapter/README.md)
 <!-- END GENERATED MODEL INDEX -->
 
 ## Getting started
