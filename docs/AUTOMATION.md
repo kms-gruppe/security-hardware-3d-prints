@@ -92,7 +92,7 @@ Comparison tolerances and the mass calculation are specified in [`VALIDATION_STA
 2. When the geometry changes, increase `revision` and `version`, rename the CAD, STL and preview, and delete the previous revision's files.
 3. Write the changelog and replace validation numbers with measurements from the new mesh.
 4. Rebuild, validate and render. Commit the new STL and preview yourself. The workflows will not commit them.
-5. Tag exactly `{id}-v{version}`, for example `jablotron-ja112r-up-mount-adapter-v0.8.0-alpha`. The tag must point at a commit that is already on the protected `main` branch.
+5. Tag exactly `{id}-v{version}`, for example `jablotron-ja112r-up-mount-adapter-v0.10.0-alpha`. The tag must point at a commit that is already on the protected `main` branch.
 6. Push that tag. The release workflow fetches the full history, rejects a commit that is not on `main`, builds the model again and opens a **draft** release. It does not publish the release. Versions containing `alpha`, `beta` or `rc` are also marked as pre-releases. The release job uses the protected `release` environment and does not restore a shared dependency cache.
 7. The project owner reviews the draft and publishes it. That publication is manual.
 8. The release notes repeat the status stored in `model.json`. They do not call a design physically tested or stable because the digital checks passed.

@@ -18,7 +18,7 @@ body:
     id: revision
     attributes:
       label: Model revision
-      description: Revision and version that were printed, for example V8 / v0.8.0-alpha.
+      description: Revision and version that were printed, for example V10 / v0.10.0-alpha.
     validations:
       required: true
   - type: input
