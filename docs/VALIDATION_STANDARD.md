@@ -2,6 +2,8 @@
 
 Digital checks and physical checks are different. A workflow may record the first. It must not award the second.
 
+These rules apply to every contributor and every automated agent. They do not depend on a particular development tool or workstation.
+
 ## Status
 
 | Status | Meaning |

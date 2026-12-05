@@ -2,6 +2,8 @@
 
 We welcome improvements to existing designs, fitment reports and new mounting accessories.
 
+The [design](docs/DESIGN_STANDARD.md), [validation](docs/VALIDATION_STANDARD.md) and [automation](docs/AUTOMATION.md) standards apply to every contribution, whether made by a person or by an automated assistant.
+
 1. Open an issue describing the problem or proposed design.
 2. Fork the repository and create a descriptive branch.
 3. Keep the editable CAD file as the source of truth. Include the updated STL export and change log.
