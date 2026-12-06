@@ -24,7 +24,7 @@ Two-part decorative wall-mount cover (base plate and ventilated cover) for the i
 ## Design
 
 - External assembled size 66 × 90 × 38 mm; base 3 mm, wall 2 mm, front 2.4 mm, corner radius 5 mm.
-- 20 side slots (10 per side), nominal 3 × 22 mm each; geometric opening area 1,320 mm². Effective airflow and temperature are unverified. Keep side openings free, including when mounted alongside the companion box.
+- 20 side slots (10 per side), nominal 3 × 22 mm each; geometric opening area 1,320 mm². Effective airflow and temperature are unverified. Keep side openings free. This compact enclosure has no cable-storage compartment; for combined module mount and cable guide in one longer enclosure, see the [Wall-Mount Enclosure with Cable Storage V1](../wall-mount-enclosure-cable-storage/README.md).
 - Two side cover screws; original AEGIS logo recessed.
 - Original module nominal 50 × 48 × 25 mm; cradle retains V1 conservative 50 × 50 × 25 mm proxy and 51.6 mm nominal pocket.
 - Optional M3 attachment via original diagonal holes; estimated slot centers (-12,-21), (12,21) mm, from front with mains lead downward. Slots Ø3.6 × 8.6 mm, rear nut channels 5.8 × 12 × 2.6 mm. These photo-derived positions are **not verified**. Check exact mounting axes and hardware length; never drill or alter the factory enclosure. Fit the original module without power. Do not rely on the optional holes if they do not align.

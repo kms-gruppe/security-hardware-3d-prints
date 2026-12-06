@@ -26,12 +26,12 @@ Two-part decorative cable-storage box (base plate and ventilated cover) for use 
 ## Design
 
 - External assembled size 66 × 84 × 38 mm; base 3 mm, wall 2 mm, front 2.4 mm, corner radius 5 mm.
-- 20 side slots (10 per side), nominal 3 × 22 mm each; geometric opening area 1,320 mm². Effective airflow and temperature are unverified. Keep side openings free, including when mounted alongside the companion box.
+- 20 side slots (10 per side), nominal 3 × 22 mm each; geometric opening area 1,320 mm². Effective airflow and temperature are unverified. Keep side openings free, including if used alongside the compact [Wall-Mount Enclosure V2](../wall-mount-enclosure/README.md). This design is superseded; the current extended alternative is the [Wall-Mount Enclosure with Cable Storage V1](../wall-mount-enclosure-cable-storage/README.md).
 - Two side cover screws; original AEGIS logo recessed.
 - Separate matching wall cover for the intact factory cable; no exposed mains terminals, splices, plug storage or electrical junctions inside.
 - Open-topped oblong guide 40 × 54 mm, nominal outside end radius 20 mm, height 22 mm. Use only loose routing without tension; actual bend radius and cable capacity unverified. Do not force excess cable into the box. Not approved for storage of an energized cord; a qualified electrical professional must confirm allowable routing and thermal behavior before any powered application.
 - Rear-open top and bottom notches 16 mm wide, original plug stays attached.
-- Two wall screw holes at (-20,-34), (20,34) mm. Separate from power-adapter cover; do not obstruct its side vents.
+- Two wall screw holes at (-20,-34), (20,34) mm. If used next to the compact [Wall-Mount Enclosure V2](../wall-mount-enclosure/README.md), do not obstruct its side vents.
 
 ## Print settings
 
