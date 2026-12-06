@@ -1,10 +1,12 @@
 # Jablotron DE06-12 – Cable Management V1
 
-**V1 · v0.1.0-alpha · Experimental design · Physical validation pending**
+**V1 · v0.1.0-alpha · Superseded (previously Experimental) · Physical validation was never completed**
 
-Two-part decorative cable-storage box (base plate and ventilated cover) for use next to the intact factory Jablotron DE06-12 module, 66 × 84 × 38 mm assembled. Independent accessory, not a manufacturer product or endorsement. Companion design: [Wall-Mount Enclosure V2](../wall-mount-enclosure/README.md).
+Two-part decorative cable-storage box (base plate and ventilated cover) for use next to the intact factory Jablotron DE06-12 module, 66 × 84 × 38 mm assembled. Independent accessory, not a manufacturer product or endorsement.
 
-> **Experimental — unpowered mechanical fit prototype only.** Independent decorative accessory for the intact factory product/cable. No electrical safety, thermal, IP, fire or operational suitability approval. Not approved for energized use. Qualified electrical assessment required before any powered evaluation; otherwise use suitable approved accessories. Never alter original mains cable, plug, insulation or enclosure.
+> **Superseded.** This separate cable box is replaced by the extended [Wall-Mount Enclosure with Cable Storage V1](../wall-mount-enclosure-cable-storage/README.md), which combines the module mount and the cable guide in one enclosure. The compact [Wall-Mount Enclosure V2](../wall-mount-enclosure/README.md) remains a current design. This design is no longer part of the current portfolio and is kept for reference only: its files, Git history and the published pre-release `jablotron-de06-12-cable-management-v0.1.0-alpha` are unchanged and remain available. No new work is planned on it. The safety notice below still applies.
+
+> **Unpowered mechanical fit prototype only (previously Experimental).** Independent decorative accessory for the intact factory product/cable. No electrical safety, thermal, IP, fire or operational suitability approval. Not approved for energized use. Qualified electrical assessment required before any powered evaluation; otherwise use suitable approved accessories. Never alter original mains cable, plug, insulation or enclosure.
 >
 > **Safety.** These parts are intended to be fitted over an *intact, unmodified* factory product and cable, **without power connected**, to evaluate mechanical fit only. The repository makes no claim of electrical suitability: no electrical safety, insulation, creepage/clearance, thermal, ventilation, flame/fire, IP, strain-relief or mains approval of any kind. PETG is not a flame-retardant material and no temperature rise inside the housing has been measured. Do not use any part of this design on an energized mains installation unless a qualified electrical professional has independently assessed it.
 
@@ -92,6 +94,6 @@ Experimental, unpowered mechanical fit prototype only. This is not an electrical
 
 ## Status and licence
 
-Status: Experimental. Physical validation is pending: no print, fit, ventilation or thermal test has been recorded. Fitment reports are welcome via the issue forms; the tracking issue is linked in the pull request.
+Status: Superseded (previously Experimental) by the [Wall-Mount Enclosure with Cable Storage V1](../wall-mount-enclosure-cable-storage/README.md). This is a lifecycle marker, not a validation result: no print, fit, ventilation or thermal test was ever recorded for this design.
 
 Hardware source: CERN-OHL-S-2.0. AEGIS Protect marks are not licensed as trademarks by the hardware license. Jablotron and DE06-12 identify the intended compatibility only; this is an independent accessory, not a manufacturer product or endorsement.

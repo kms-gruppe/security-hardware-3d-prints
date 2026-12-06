@@ -5,7 +5,7 @@
   "name": "Cable Management",
   "revision": 1,
   "version": "0.1.0-alpha",
-  "status": "experimental",
+  "status": "superseded",
   "units": "mm",
   "license": "CERN-OHL-S-2.0",
   "parts": [

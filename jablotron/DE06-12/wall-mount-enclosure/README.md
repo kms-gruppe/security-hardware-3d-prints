@@ -2,7 +2,7 @@
 
 **V2 · v0.2.0-alpha · Experimental design · Physical validation pending**
 
-Two-part decorative wall-mount cover (base plate and ventilated cover) for the intact factory Jablotron DE06-12 module, 66 × 90 × 38 mm assembled. Independent accessory, not a manufacturer product or endorsement. Companion design: [Cable Management V1](../cable-management/README.md).
+Two-part decorative wall-mount cover (base plate and ventilated cover) for the intact factory Jablotron DE06-12 module, 66 × 90 × 38 mm assembled. Independent accessory, not a manufacturer product or endorsement. Related design: the extended variant [Wall-Mount Enclosure with Cable Storage V1](../wall-mount-enclosure-cable-storage/README.md) adds a lower cable guide in one longer enclosure; it also replaces the separate Cable Management V1, which is superseded. The two enclosures are alternatives, not a set.
 
 > **Experimental — unpowered mechanical fit prototype only.** Independent decorative accessory for the intact factory product/cable. No electrical safety, thermal, IP, fire or operational suitability approval. Not approved for energized use. Qualified electrical assessment required before any powered evaluation; otherwise use suitable approved accessories. Never alter original mains cable, plug, insulation or enclosure.
 >
