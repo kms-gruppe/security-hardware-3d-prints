@@ -12,6 +12,7 @@ These rules apply to every contributor and every automated agent. They do not de
 | Digitally validated | The CAD source builds and the mesh passes the checks in this document. Physical use is still unproven. |
 | Physically tested | A printed prototype was checked for fit and mounting, and that result is written down. |
 | Stable | Every validation criterion required for the stated use has been met and recorded. |
+| Superseded | The design has been replaced by another design and is no longer part of the current portfolio. Its files, Git history and published releases are kept. This is a lifecycle marker, not a validation result. |
 
 Continuous integration must not change `status` to `physically-tested` or `stable`. A person does that in `model.json` only after the evidence is in `VALIDATION.md`. A stable design is not a certified product and is not approved by the device manufacturer.
 

@@ -57,3 +57,7 @@ No supports are specified (provisionally off); bridges, screw bores and the rece
 ## Outstanding physical verification
 
 Print quality, dimensional fit over the original product and cable, mounting slot positions, fastener lengths and nut retention, cable routing and bend radius, ventilation and temperature, flammability and electrical suitability (a qualified professional is required for any powered evaluation). No measured print data. No certification or manufacturer approval.
+
+## Status
+
+Superseded by the [Wall-Mount Enclosure with Cable Storage V1](../wall-mount-enclosure-cable-storage/README.md). This is a lifecycle marker, not a validation result. The records above are unchanged and no physical validation was recorded.

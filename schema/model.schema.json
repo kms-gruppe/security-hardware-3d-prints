@@ -48,7 +48,8 @@
         "experimental",
         "digitally-validated",
         "physically-tested",
-        "stable"
+        "stable",
+        "superseded"
       ]
     },
     "units": {
