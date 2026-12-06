@@ -17,6 +17,8 @@ An AEGIS Protect initiative to share useful, repairable and adaptable hardware d
 | --- | --- | --- | --- | --- | --- | ---: | ---: | ---: |
 | Espressif | ESP32-DevKitC V4 | [DIN Rail Enclosure](espressif/ESP32-DevKitC-V4/din-rail-enclosure/README.md) | V1 / `v0.1.0-alpha` | Experimental | PETG | 39.25 g / 12.85 m (sum of 2 separately sliced parts) | 3h 53m 1s (sum of 2 separately sliced parts) | EUR 0.79 (sum of 2 separately sliced parts) |
 | Generic | TH35/7.5 | [Universal TH35 DIN Rail Mount](generic/TH35/din-rail-mount/README.md) | V1 / `v0.1.0-alpha` | Experimental | PETG | 17.04 g / 5.58 m (sum of 2 separately sliced parts) | 1h 32m 25s (sum of 2 separately sliced parts) | EUR 0.34 (sum of 2 separately sliced parts) |
+| Jablotron | DE06-12 | [Cable Management](jablotron/DE06-12/cable-management/README.md) | V1 / `v0.1.0-alpha` | Experimental | PETG | 62.02 g / 20.31 m (sum of 2 separately sliced parts) | 5h 16m 16s (sum of 2 separately sliced parts) | EUR 1.24 (sum of 2 separately sliced parts) |
+| Jablotron | DE06-12 | [Wall-Mount Enclosure](jablotron/DE06-12/wall-mount-enclosure/README.md) | V2 / `v0.2.0-alpha` | Experimental | PETG | 57.61 g / 18.86 m (sum of 2 separately sliced parts) | 5h 12m 32s (sum of 2 separately sliced parts) | EUR 1.15 (sum of 2 separately sliced parts) |
 | Jablotron | JA-112R | [Flush-Mount Box Adapter](jablotron/JA-112R/up-mount-adapter/README.md) | V10 / `v0.10.0-alpha` | Experimental | PETG | 44.65 g / 14.62 m | 3h 25m 4s | EUR 0.89 |
 | Seeed Studio | XIAO ESP32-C3 | [Compact Enclosure](seeed-studio/XIAO-ESP32-C3/compact-enclosure/README.md) | V1 / `v0.1.0-alpha` | Experimental | PETG | 24.52 g / 8.03 m (sum of 2 separately sliced parts) | 2h 18m 40s (sum of 2 separately sliced parts) | EUR 0.49 (sum of 2 separately sliced parts) |
 
@@ -24,6 +26,8 @@ Print information is mandatory for every design. Filament, print time and cost a
 
 [![DIN Rail Enclosure](espressif/ESP32-DevKitC-V4/din-rail-enclosure/images/ESP32_DevKitC_V4_DIN_Rail_Enclosure_V1_base_preview.png)](espressif/ESP32-DevKitC-V4/din-rail-enclosure/README.md)
 [![Universal TH35 DIN Rail Mount](generic/TH35/din-rail-mount/images/TH35_DIN_Rail_Mount_V1_base_preview.png)](generic/TH35/din-rail-mount/README.md)
+[![Cable Management](jablotron/DE06-12/cable-management/images/DE06-12_Cable_Management_V1_base_preview.png)](jablotron/DE06-12/cable-management/README.md)
+[![Wall-Mount Enclosure](jablotron/DE06-12/wall-mount-enclosure/images/DE06-12_Wall_Mount_Enclosure_V2_base_preview.png)](jablotron/DE06-12/wall-mount-enclosure/README.md)
 [![Flush-Mount Box Adapter](jablotron/JA-112R/up-mount-adapter/images/JA112R_UP-Montageadapter_V10_preview.png)](jablotron/JA-112R/up-mount-adapter/README.md)
 [![Compact Enclosure](seeed-studio/XIAO-ESP32-C3/compact-enclosure/images/XIAO_ESP32C3_Compact_Enclosure_V1_base_preview.png)](seeed-studio/XIAO-ESP32-C3/compact-enclosure/README.md)
 <!-- END GENERATED MODEL INDEX -->

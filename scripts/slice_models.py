@@ -140,6 +140,9 @@ def slice_part(binary: str, root: Path, stl: Path, material: str, overrides: dic
     command = [
         binary,
         "--datadir", str(workdir / "datadir"),
+        # One thread keeps the estimate reproducible: with several threads the tool paths of
+        # some parts differ from run to run, which changes the estimated print time.
+        "--threads", "1",
         "--load", str(reference_profile_path(root)),
         "--load", str(material_profile_path(root, material)),
         "--load", str(override_file),
