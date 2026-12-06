@@ -58,6 +58,7 @@ STATUS_LABELS = {
     "digitally-validated": "Digitally validated",
     "physically-tested": "Physically tested",
     "stable": "Stable",
+    "superseded": "Superseded",
 }
 
 # Print information. The slicer pin must match scripts/install_prusaslicer.sh.
@@ -489,7 +490,15 @@ def print_totals(parts: list[dict]) -> dict:
 
 
 def render_model_index(designs: list[Design], root: Path) -> str:
-    ordered = sorted(designs, key=lambda item: (item.data["manufacturer"].lower(), item.data["device"].lower(), item.id))
+    # Superseded designs stay in the repository, but are not part of the current portfolio table.
+    ordered = sorted(
+        (item for item in designs if item.data["status"] != "superseded"),
+        key=lambda item: (item.data["manufacturer"].lower(), item.data["device"].lower(), item.id),
+    )
+    superseded = sorted(
+        (item for item in designs if item.data["status"] == "superseded"),
+        key=lambda item: (item.data["manufacturer"].lower(), item.data["device"].lower(), item.id),
+    )
     rows = [
         "| Manufacturer | Device | Design | Revision | Status | Material | Filament (est.) | Print time (est.) | Material cost (est.) |",
         "| --- | --- | --- | --- | --- | --- | ---: | ---: | ---: |",
@@ -524,4 +533,15 @@ def render_model_index(designs: list[Design], root: Path) -> str:
         "reference profile (cost at EUR 20/kg). They are not measured values. For multi-part designs the figures are the sum of the "
         "separately sliced parts, not a combined print plate. See each design's README."
     )
-    return "\n".join([*rows, "", note, "", *images]).rstrip() + "\n"
+    lines = [*rows, "", note, "", *images]
+    if superseded:
+        lines += [
+            "",
+            "**Superseded designs.** These designs are no longer part of the current portfolio. Their files, Git history and published releases are kept for reference. See each README for the replacement.",
+            "",
+        ]
+        for design in superseded:
+            data = design.data
+            readme = (design.directory / "README.md").relative_to(root).as_posix()
+            lines.append(f"- {data['manufacturer']} {data['device']}: [{data['name']}]({readme}), V{data['revision']} / `v{data['version']}`")
+    return "\n".join(lines).rstrip() + "\n"
