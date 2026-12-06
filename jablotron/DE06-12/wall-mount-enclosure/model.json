@@ -1,0 +1,184 @@
+{
+  "id": "jablotron-de06-12-wall-mount-enclosure",
+  "manufacturer": "Jablotron",
+  "device": "DE06-12",
+  "name": "Wall-Mount Enclosure",
+  "revision": 2,
+  "version": "0.2.0-alpha",
+  "status": "experimental",
+  "units": "mm",
+  "license": "CERN-OHL-S-2.0",
+  "parts": [
+    {
+      "id": "base",
+      "cad": "cad/DE06-12_Wall_Mount_Enclosure_V2_base.scad",
+      "stl": "stl/DE06-12_Wall_Mount_Enclosure_V2_base.stl",
+      "preview": "images/DE06-12_Wall_Mount_Enclosure_V2_base_preview.png",
+      "dependencies": [
+        "cad/enclosure.scad",
+        "cad/aegis-protect-logo-c.svg"
+      ],
+      "dimension_tolerance_mm": 0.05,
+      "expected_dimensions_mm": {
+        "x": 66.0,
+        "y": 90.0,
+        "z": 12.95
+      },
+      "validation": {
+        "expected_components": 1,
+        "require_watertight": true,
+        "physical_fitment_verified": false,
+        "tamper_protection_verified": false,
+        "mechanical_retention_verified": false,
+        "service_access_verified": false,
+        "cable_routing_verified": false,
+        "material_suitability_verified": false,
+        "manufacturer_requirements_checked": false
+      }
+    },
+    {
+      "id": "lid",
+      "cad": "cad/DE06-12_Wall_Mount_Enclosure_V2_lid.scad",
+      "stl": "stl/DE06-12_Wall_Mount_Enclosure_V2_lid.stl",
+      "preview": "images/DE06-12_Wall_Mount_Enclosure_V2_lid_preview.png",
+      "dependencies": [
+        "cad/enclosure.scad",
+        "cad/aegis-protect-logo-c.svg"
+      ],
+      "dimension_tolerance_mm": 0.05,
+      "expected_dimensions_mm": {
+        "x": 66.0,
+        "y": 90.0,
+        "z": 35.0
+      },
+      "validation": {
+        "expected_components": 1,
+        "require_watertight": true,
+        "physical_fitment_verified": false,
+        "tamper_protection_verified": false,
+        "mechanical_retention_verified": false,
+        "service_access_verified": false,
+        "cable_routing_verified": false,
+        "material_suitability_verified": false,
+        "manufacturer_requirements_checked": false
+      }
+    }
+  ],
+  "print": {
+    "recommended_material": "PETG",
+    "material_note": "Unfilled PETG for an unpowered mechanical fit prototype only. No suitability for energized use established.",
+    "filament_diameter_mm": 1.75,
+    "nozzle_diameter_mm": 0.4,
+    "layer_height_mm": 0.2,
+    "wall_count": 4,
+    "infill_percent": 30,
+    "settings_note": "Reference values for the slicer estimate, taken from the design handover: unfilled PETG for an unpowered mechanical fit prototype, 1.75 mm filament, 0.4 mm nozzle, 0.2 mm layers, 4 walls, 30% infill, supports off provisionally, no brim. Each part is sliced as a separate job in the documented orientation; both STLs are already exported in that orientation.",
+    "cost_reference_eur_per_kg": 20,
+    "parts": [
+      {
+        "id": "base",
+        "orientation": "Wall face down",
+        "slicer_rotation_deg": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "supports": "none",
+        "supports_note": "Reference setting only; inspect bridges, screw bores and recessed logo in slicer. Physical print not tested.",
+        "brim": {
+          "enabled": false,
+          "width_mm": 0
+        },
+        "theoretical_solid_mass": {
+          "material": "PETG",
+          "density_g_per_cm3": 1.27,
+          "grams": 26.71
+        },
+        "measured": {
+          "filament_g": null,
+          "print_time_s": null,
+          "printer": null,
+          "notes": null
+        },
+        "slicer_estimate": {
+          "slicer": "PrusaSlicer",
+          "slicer_version": "2.8.1",
+          "profile_name": "AEGIS reference FFF 0.4 mm nozzle / 1.75 mm filament",
+          "profile_version": "1.0.0",
+          "material_profile": "PETG",
+          "profile_sha256": "12611c4d6d0505514e147ca64a177d9b8351c1366da6932428e61f1d7900fc22",
+          "stl_sha256": "aa7efcf34936407653d4b7b93d62572ad0829e2604e6654af0dafceed482e66d",
+          "inputs_sha256": "f92d2b8efcd2e3cee97d0eca7bd1e77595ee2038ee4fd5f47669bbfac5ffc4f0",
+          "sliced_height_mm": 13.0,
+          "filament_g": 22.14,
+          "filament_m": 7.25,
+          "filament_cm3": 17.44,
+          "print_time_s": 6967,
+          "stl_height_mm": 12.95,
+          "print_time": "1h 56m 7s",
+          "material_cost_eur": 0.44
+        }
+      },
+      {
+        "id": "lid",
+        "orientation": "Exterior front face down; cavity upward (as supplied STL)",
+        "slicer_rotation_deg": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "supports": "none",
+        "supports_note": "Reference setting only; inspect bridges, screw bores and recessed logo in slicer. Physical print not tested.",
+        "brim": {
+          "enabled": false,
+          "width_mm": 0
+        },
+        "theoretical_solid_mass": {
+          "material": "PETG",
+          "density_g_per_cm3": 1.27,
+          "grams": 38.21
+        },
+        "measured": {
+          "filament_g": null,
+          "print_time_s": null,
+          "printer": null,
+          "notes": null
+        },
+        "slicer_estimate": {
+          "slicer": "PrusaSlicer",
+          "slicer_version": "2.8.1",
+          "profile_name": "AEGIS reference FFF 0.4 mm nozzle / 1.75 mm filament",
+          "profile_version": "1.0.0",
+          "material_profile": "PETG",
+          "profile_sha256": "12611c4d6d0505514e147ca64a177d9b8351c1366da6932428e61f1d7900fc22",
+          "stl_sha256": "3ce545fc7f0bb0bb13e7042e7799f1a1663eb42609a9aae8c06ca5c26d49990a",
+          "inputs_sha256": "6cb5ac0c63ed496e070b1fd8f2e36b6d18191692cdd084e304b2d7c5d8998060",
+          "sliced_height_mm": 35.0,
+          "filament_g": 35.47,
+          "filament_m": 11.61,
+          "filament_cm3": 27.93,
+          "print_time_s": 11785,
+          "stl_height_mm": 35.0,
+          "print_time": "3h 16m 25s",
+          "material_cost_eur": 0.71
+        }
+      }
+    ],
+    "totals": {
+      "basis": "sum_of_separately_sliced_parts",
+      "parts_count": 2,
+      "theoretical_solid_mass_g": 64.92,
+      "slicer_estimate": {
+        "filament_g": 57.61,
+        "filament_m": 18.86,
+        "print_time_s": 18752,
+        "print_time": "5h 12m 32s",
+        "material_cost_eur": 1.15
+      },
+      "measured": {
+        "filament_g": null,
+        "print_time_s": null
+      }
+    }
+  }
+}
