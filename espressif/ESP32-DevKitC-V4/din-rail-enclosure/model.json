@@ -1,0 +1,186 @@
+{
+  "id": "espressif-esp32-devkitc-v4-din-rail-enclosure",
+  "manufacturer": "Espressif",
+  "device": "ESP32-DevKitC V4",
+  "name": "DIN Rail Enclosure",
+  "revision": 1,
+  "version": "0.1.0-alpha",
+  "status": "experimental",
+  "units": "mm",
+  "license": "CERN-OHL-S-2.0",
+  "parts": [
+    {
+      "id": "base",
+      "cad": "cad/ESP32_DevKitC_V4_DIN_Rail_Enclosure_V1_base.scad",
+      "stl": "stl/ESP32_DevKitC_V4_DIN_Rail_Enclosure_V1_base.stl",
+      "preview": "images/ESP32_DevKitC_V4_DIN_Rail_Enclosure_V1_base_preview.png",
+      "dependencies": [
+        "cad/enclosure.scad",
+        "cad/aegis-protect-logo-c.svg"
+      ],
+      "dimension_tolerance_mm": 0.05,
+      "expected_dimensions_mm": {
+        "x": 44.0,
+        "y": 72.0,
+        "z": 31.6
+      },
+      "validation": {
+        "expected_components": 1,
+        "require_watertight": true,
+        "physical_fitment_verified": false,
+        "tamper_protection_verified": false,
+        "mechanical_retention_verified": false,
+        "service_access_verified": false,
+        "cable_routing_verified": false,
+        "material_suitability_verified": false,
+        "radio_impact_verified": false,
+        "manufacturer_requirements_checked": false
+      }
+    },
+    {
+      "id": "lid",
+      "cad": "cad/ESP32_DevKitC_V4_DIN_Rail_Enclosure_V1_lid.scad",
+      "stl": "stl/ESP32_DevKitC_V4_DIN_Rail_Enclosure_V1_lid.stl",
+      "preview": "images/ESP32_DevKitC_V4_DIN_Rail_Enclosure_V1_lid_preview.png",
+      "dependencies": [
+        "cad/enclosure.scad",
+        "cad/aegis-protect-logo-c.svg"
+      ],
+      "dimension_tolerance_mm": 0.05,
+      "expected_dimensions_mm": {
+        "x": 44.0,
+        "y": 72.0,
+        "z": 21.0
+      },
+      "validation": {
+        "expected_components": 1,
+        "require_watertight": true,
+        "physical_fitment_verified": false,
+        "tamper_protection_verified": false,
+        "mechanical_retention_verified": false,
+        "service_access_verified": false,
+        "cable_routing_verified": false,
+        "material_suitability_verified": false,
+        "radio_impact_verified": false,
+        "manufacturer_requirements_checked": false
+      }
+    }
+  ],
+  "print": {
+    "recommended_material": "PETG",
+    "material_note": "Unfilled nonconductive PETG; indoor low-voltage prototype only.",
+    "filament_diameter_mm": 1.75,
+    "nozzle_diameter_mm": 0.4,
+    "layer_height_mm": 0.2,
+    "wall_count": 4,
+    "infill_percent": 30,
+    "settings_note": "Reference values for the slicer estimate, taken from the design README: unfilled nonconductive PETG, 1.75 mm filament, 0.4 mm nozzle, 0.2 mm layers, 4 walls, 30% infill, no supports, no brim. Each part is sliced as a separate job in the documented orientation; both STLs are already exported in that orientation.",
+    "cost_reference_eur_per_kg": 20,
+    "parts": [
+      {
+        "id": "base",
+        "orientation": "Exterior floor down",
+        "slicer_rotation_deg": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "supports": "none",
+        "supports_note": "No supports intended; inspect the 15 mm USB bridge, boss pilots and slender retention posts in the slicer. Not physically verified.",
+        "brim": {
+          "enabled": false,
+          "width_mm": 0
+        },
+        "theoretical_solid_mass": {
+          "material": "PETG",
+          "density_g_per_cm3": 1.27,
+          "grams": 33.72
+        },
+        "measured": {
+          "filament_g": null,
+          "print_time_s": null,
+          "printer": null,
+          "notes": null
+        },
+        "slicer_estimate": {
+          "slicer": "PrusaSlicer",
+          "slicer_version": "2.8.1",
+          "profile_name": "AEGIS reference FFF 0.4 mm nozzle / 1.75 mm filament",
+          "profile_version": "1.0.0",
+          "material_profile": "PETG",
+          "profile_sha256": "12611c4d6d0505514e147ca64a177d9b8351c1366da6932428e61f1d7900fc22",
+          "stl_sha256": "bd66e82d799bb5c5cdf6089a75f57c33943f7b7147664c1e295391d1a4936dc4",
+          "inputs_sha256": "7b75398248d3960f0e69fae6eb90e2b6266b09543a81e4665d88428aa11a842e",
+          "sliced_height_mm": 31.6,
+          "filament_g": 30.45,
+          "filament_m": 9.97,
+          "filament_cm3": 23.98,
+          "print_time_s": 10758,
+          "stl_height_mm": 31.6,
+          "print_time": "2h 59m 18s",
+          "material_cost_eur": 0.61
+        }
+      },
+      {
+        "id": "lid",
+        "orientation": "Exterior lid face down; retention posts up",
+        "slicer_rotation_deg": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "supports": "none",
+        "supports_note": "No supports intended; inspect the 15 mm USB bridge, boss pilots and slender retention posts in the slicer. Not physically verified.",
+        "brim": {
+          "enabled": false,
+          "width_mm": 0
+        },
+        "theoretical_solid_mass": {
+          "material": "PETG",
+          "density_g_per_cm3": 1.27,
+          "grams": 9.42
+        },
+        "measured": {
+          "filament_g": null,
+          "print_time_s": null,
+          "printer": null,
+          "notes": null
+        },
+        "slicer_estimate": {
+          "slicer": "PrusaSlicer",
+          "slicer_version": "2.8.1",
+          "profile_name": "AEGIS reference FFF 0.4 mm nozzle / 1.75 mm filament",
+          "profile_version": "1.0.0",
+          "material_profile": "PETG",
+          "profile_sha256": "12611c4d6d0505514e147ca64a177d9b8351c1366da6932428e61f1d7900fc22",
+          "stl_sha256": "7f6c09547dd47356f3a372446015c8afe1be04bc472ff273c36b78a0228e66d6",
+          "inputs_sha256": "b19152e991b569bd32022fb9ca10736593430cd52f6a82f57fa7c973145912bc",
+          "sliced_height_mm": 21.0,
+          "filament_g": 8.8,
+          "filament_m": 2.88,
+          "filament_cm3": 6.93,
+          "print_time_s": 3223,
+          "stl_height_mm": 21.0,
+          "print_time": "53m 43s",
+          "material_cost_eur": 0.18
+        }
+      }
+    ],
+    "totals": {
+      "basis": "sum_of_separately_sliced_parts",
+      "parts_count": 2,
+      "theoretical_solid_mass_g": 43.14,
+      "slicer_estimate": {
+        "filament_g": 39.25,
+        "filament_m": 12.85,
+        "print_time_s": 13981,
+        "print_time": "3h 53m 1s",
+        "material_cost_eur": 0.79
+      },
+      "measured": {
+        "filament_g": null,
+        "print_time_s": null
+      }
+    }
+  }
+}
