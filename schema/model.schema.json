@@ -96,6 +96,9 @@
         "$ref": "#/$defs/part"
       }
     },
+    "bom": {
+      "$ref": "#/$defs/bom"
+    },
     "print": {
       "$ref": "#/$defs/print"
     }
@@ -629,6 +632,263 @@
           }
         }
       }
+    },
+    "bom": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "printed_parts",
+        "required",
+        "optional",
+        "model_dependencies"
+      ],
+      "description": "Bill of materials. Nominal selections from the design documentation; never evidence of physical validation.",
+      "properties": {
+        "printed_parts": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/bomPrintedPart"
+          }
+        },
+        "required": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/bomItem"
+          },
+          "description": "Components needed for the documented assembly."
+        },
+        "optional": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/bomItem"
+          },
+          "description": "Components only needed for an optional or site-dependent configuration."
+        },
+        "model_dependencies": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/bomDependency"
+          }
+        },
+        "notes": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "bomPrintedPart": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "part",
+        "quantity"
+      ],
+      "properties": {
+        "part": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+          "description": "A part id of this design (the design id for a single-part design)."
+        },
+        "quantity": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "note": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "bomItem": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name",
+        "type",
+        "quantity",
+        "specification"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+          "description": "Stable item id, unique within the design."
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "type": {
+          "type": "string",
+          "enum": [
+            "fastener",
+            "hardware",
+            "installation-material",
+            "host-device",
+            "accessory"
+          ],
+          "description": "host-device and accessory keep the equipment being housed and operational accessories apart from mounting hardware."
+        },
+        "quantity": {
+          "oneOf": [
+            {
+              "type": "integer",
+              "minimum": 1
+            },
+            {
+              "const": "as-required"
+            }
+          ]
+        },
+        "specification": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Specification as established by the design documentation. Do not invent part numbers, prices or lengths."
+        },
+        "purpose": {
+          "type": "string",
+          "minLength": 1
+        },
+        "condition": {
+          "type": "string",
+          "minLength": 1,
+          "description": "When the item is needed, for example a mounting variant."
+        },
+        "unconfirmed": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "specification",
+              "length",
+              "diameter",
+              "head",
+              "quantity",
+              "dimensions",
+              "position",
+              "compatibility"
+            ]
+          },
+          "description": "Aspects that are unknown or not confirmed. Rendered visibly in the README."
+        },
+        "unconfirmed_note": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Where the item is documented, for example README.md or cad/enclosure.scad."
+        }
+      },
+      "dependentRequired": {
+        "unconfirmed": [
+          "unconfirmed_note"
+        ],
+        "unconfirmed_note": [
+          "unconfirmed"
+        ]
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "quantity": {
+                "const": "as-required"
+              }
+            },
+            "required": [
+              "quantity"
+            ]
+          },
+          "then": {
+            "required": [
+              "unconfirmed"
+            ],
+            "properties": {
+              "unconfirmed": {
+                "contains": {
+                  "const": "quantity"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "bomDependency": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "model_id",
+        "requirement",
+        "quantity",
+        "purpose"
+      ],
+      "properties": {
+        "model_id": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+          "description": "id of another design in this repository. The documentation check verifies that it exists and is current."
+        },
+        "requirement": {
+          "enum": [
+            "required",
+            "optional"
+          ]
+        },
+        "condition": {
+          "type": "string",
+          "minLength": 1
+        },
+        "quantity": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Number of complete sets of the referenced design."
+        },
+        "purpose": {
+          "type": "string",
+          "minLength": 1
+        },
+        "excluded_items": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+          },
+          "description": "Item ids of the referenced design's BOM that this BOM replaces, so they are not counted twice."
+        },
+        "note": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
     }
-  }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "not": {
+              "const": "superseded"
+            }
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "bom"
+        ]
+      },
+      "$comment": "The bill of materials is mandatory for every current design. Superseded designs are exempt; they may still carry one."
+    }
+  ]
 }

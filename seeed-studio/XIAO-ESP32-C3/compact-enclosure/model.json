@@ -66,6 +66,75 @@
       }
     }
   ],
+  "bom": {
+    "printed_parts": [
+      {
+        "part": "base",
+        "quantity": 1
+      },
+      {
+        "part": "lid",
+        "quantity": 1
+      }
+    ],
+    "required": [
+      {
+        "id": "lid-screws",
+        "name": "Lid screws",
+        "type": "fastener",
+        "quantity": 4,
+        "specification": "Pan-head plastic-thread screws, nominal 2.5 × 8 mm; Ø2.8 mm lid holes, Ø2.1 mm blind pilots 7 mm deep. No metal inserts.",
+        "unconfirmed": [
+          "specification"
+        ],
+        "unconfirmed_note": "Provisional choice (README). Verify the screw manufacturer's pilot recommendation and the actual head and length.",
+        "source": "README.md"
+      },
+      {
+        "id": "xiao-esp32-c3",
+        "name": "Seeed Studio XIAO ESP32-C3",
+        "type": "host-device",
+        "quantity": 1,
+        "specification": "Bare PCB without installed pin headers, nominal 21 × 17.8 mm; held by the cradle and the lid posts, no PCB screws.",
+        "unconfirmed": [
+          "dimensions"
+        ],
+        "unconfirmed_note": "PCB thickness 1.6 mm is assumed.",
+        "source": "README.md"
+      },
+      {
+        "id": "fpc-antenna",
+        "name": "FPC antenna",
+        "type": "host-device",
+        "quantity": 1,
+        "specification": "2.4 GHz FPC antenna, 40 × 20 mm reference variant, attached inside the lid (target zone 42 × 22 mm).",
+        "unconfirmed": [
+          "compatibility"
+        ],
+        "unconfirmed_note": "Actual antenna, coax routing and RF performance not verified.",
+        "source": "README.md"
+      },
+      {
+        "id": "antenna-adhesive",
+        "name": "Nonconductive adhesive for the antenna",
+        "type": "installation-material",
+        "quantity": "as-required",
+        "specification": "Suitable nonconductive adhesive to attach the FPC antenna inside the lid.",
+        "unconfirmed": [
+          "quantity",
+          "specification"
+        ],
+        "unconfirmed_note": "Amount and product not specified.",
+        "source": "README.md"
+      }
+    ],
+    "optional": [],
+    "model_dependencies": [],
+    "notes": [
+      "Power supplies, data cables and boot media are operational accessories and are not part of this mechanical BOM.",
+      "No wall or rail mounting on this compact variant."
+    ]
+  },
   "print": {
     "recommended_material": "PETG",
     "material_note": "Non-conductive, unfilled PETG (design README).",

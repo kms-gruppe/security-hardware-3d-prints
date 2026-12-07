@@ -20,11 +20,11 @@ Only the current revision of a design stays in the tree. A new revision uses new
 
 | File | Role |
 | --- | --- |
-| `model.json` | Identity, revision, version, status, paths, expected dimensions and print information |
+| `model.json` | Identity, revision, version, status, paths, expected dimensions, bill of materials and print information |
 | `cad/` | OpenSCAD source and files it imports |
 | `stl/` | Mesh exported from that source |
 | `images/` | Preview rendered from that source |
-| `README.md` | Dimensions, print notes, the generated print information and limits |
+| `README.md` | Dimensions, print notes, the generated bill of materials, the generated print information and limits |
 | `CHANGELOG.md` | What changed in the current revision |
 | `VALIDATION.md` | Measured checks and physical tests still open |
 
@@ -59,6 +59,47 @@ Three kinds of values are kept apart, and are never presented as each other:
 Supports, brim and orientation come from the design documentation. Check that the STL is oriented as documented (the build-plate face is flat at Z=0, or the documented cross-section lies in the layer plane); `slice_models.py` additionally fails when the sliced height does not match the STL height in that orientation. If the documentation does not state them, use `unknown`, or derive them only from an orientation that is already documented. Do not invent print times or filament use: if the pinned slicer cannot run, leave the design without estimates and report it, and the documentation check fails.
 
 Print estimates must be recomputed whenever an STL, the reference profile, a material file, the slicer pin or a print setting in `model.json` changes. Each estimate stores the STL SHA-256, the profile version and an input hash; the documentation check fails when any of them no longer match. The generated "Print information" section of each design README and the columns in the root model index are rendered from `model.json` by `python3 scripts/check_documentation.py --update`.
+
+## Bill of materials
+
+**A bill of materials (BOM) is mandatory for every current design, existing and future.** It lives in the `bom` block of `model.json`. The schema requires it for every design whose status is not `superseded`, the documentation check fails without it, and a pull request that adds or revises a design is incomplete without it. Superseded designs are exempt; they keep their files as they were and may carry a historical BOM, but do not have to.
+
+| Field | Meaning |
+| --- | --- |
+| `printed_parts` | Every printable part of the design (`part` = part id, or the design id for a single-part design) with its quantity. The documentation check requires exactly the parts of the model |
+| `required` | Components needed for the documented assembly |
+| `optional` | Components needed only for an optional or site-dependent configuration, with `condition` saying when |
+| `model_dependencies` | Other designs in this repository that the assembly needs (`required`) or can use (`optional`), by design `model_id`, with the number of complete sets. `excluded_items` names items of the referenced design's BOM that this BOM replaces, so nothing is counted twice. The documentation check fails when the referenced design does not exist, is superseded, or lacks an excluded item |
+| `notes` | Short notes that apply to the whole BOM |
+
+Each item in `required` and `optional` has a stable `id` (unique within the design), a `name`, a `type`, a `quantity` and a `specification`, and may have `purpose`, `condition` and `source` (the README section or CAD file the item comes from).
+
+| `type` | Use |
+| --- | --- |
+| `fastener` | Screws, nuts, washers |
+| `hardware` | Other purchased mechanical parts, for example spacers, feet or a cable saddle |
+| `installation-material` | Rails, anchors, adhesive, an existing box at the installation site |
+| `host-device` | The original equipment the design houses or mounts, kept apart from mounting hardware |
+| `accessory` | Operational accessories, only where the mechanical assembly needs them |
+
+Rules:
+
+- Take every value from the design documentation and the CAD source. Do not invent part numbers, prices, screw lengths or dimensions. A pilot diameter is not a screw thread diameter.
+- When a specification, length, diameter, head, quantity, dimension, position or compatibility is not established, list it in `unconfirmed` and explain it in `unconfirmed_note`. The schema requires the note. The README shows these items as **Unconfirmed**.
+- `quantity` is a positive integer, or `as-required` when it depends on the site. `as-required` must be flagged as an unconfirmed quantity.
+- A BOM is a list of nominal selections. It is never evidence that parts fit, hold or are safe, and it does not change the status.
+
+The "Bill of materials (BOM)" section of each design README is generated between `<!-- BEGIN GENERATED BOM -->` and `<!-- END GENERATED BOM -->` by `python3 scripts/check_documentation.py --update`. Edit `model.json`, not the generated section. A referenced design's README lists the designs that use it.
+
+## Design handover
+
+A final design handed over for integration (CAD and approved STL) is complete only when it contains, in addition to the files listed above:
+
+1. The approved STL with its SHA-256, and the OpenSCAD source that reproduces it.
+2. The print information described above.
+3. The bill of materials described above: printed parts, required and optional components, dependencies on other designs in this repository, and every unknown screw length or unconfirmed dimension flagged as unconfirmed.
+
+The maintainer checks every BOM item against the CAD source and the design README before integration. Items that conflict with the source or cannot be verified are recorded as unconfirmed, not asserted.
 
 ## Coordinates
 

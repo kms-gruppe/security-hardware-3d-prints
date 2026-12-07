@@ -70,6 +70,16 @@ PRINT_BEGIN = "<!-- BEGIN GENERATED PRINT INFO -->"
 PRINT_END = "<!-- END GENERATED PRINT INFO -->"
 NOT_MEASURED = "not measured"
 
+BOM_BEGIN = "<!-- BEGIN GENERATED BOM -->"
+BOM_END = "<!-- END GENERATED BOM -->"
+BOM_TYPE_LABELS = {
+    "fastener": "Fastener",
+    "hardware": "Hardware",
+    "installation-material": "Installation material",
+    "host-device": "Host device",
+    "accessory": "Operational accessory",
+}
+
 INDEX_BEGIN = "<!-- BEGIN GENERATED MODEL INDEX -->"
 INDEX_END = "<!-- END GENERATED MODEL INDEX -->"
 
@@ -545,3 +555,139 @@ def render_model_index(designs: list[Design], root: Path) -> str:
             readme = (design.directory / "README.md").relative_to(root).as_posix()
             lines.append(f"- {data['manufacturer']} {data['device']}: [{data['name']}]({readme}), V{data['revision']} / `v{data['version']}`")
     return "\n".join(lines).rstrip() + "\n"
+
+
+def _cell(text: str) -> str:
+    return text.replace("|", "\\|").replace("\n", " ")
+
+
+def _bom_quantity(value) -> str:
+    return "as required" if value == "as-required" else str(value)
+
+
+def _bom_confirmation(item: dict) -> str:
+    unconfirmed = item.get("unconfirmed")
+    if not unconfirmed:
+        return "Nominal; not physically verified"
+    return f"**Unconfirmed ({', '.join(unconfirmed)}):** {item['unconfirmed_note']}"
+
+
+def _bom_item_rows(items: list[dict]) -> list[str]:
+    if not items:
+        return ["None."]
+    rows = [
+        "| ID | Item | Type | Qty | Specification | When needed | Confirmation |",
+        "| --- | --- | --- | ---: | --- | --- | --- |",
+    ]
+    for item in items:
+        spec = item["specification"] + (f" Purpose: {item['purpose']}" if item.get("purpose") else "")
+        rows.append(
+            f"| `{item['id']}` | {_cell(item['name'])} | {BOM_TYPE_LABELS[item['type']]} | {_bom_quantity(item['quantity'])} "
+            f"| {_cell(spec)} | {_cell(item.get('condition', 'always'))} | {_cell(_bom_confirmation(item))} |"
+        )
+    return rows
+
+
+def bom_items(data: dict) -> list[dict]:
+    bom = data.get("bom") or {}
+    return [*bom.get("required", []), *bom.get("optional", [])]
+
+
+def render_bom(design: Design, designs: list[Design], root: Path) -> str:
+    """Generated "Bill of materials" section of a design README. The values come only from model.json."""
+    bom = design.data["bom"]
+    by_id = {item.id: item for item in designs}
+    unconfirmed = sum(1 for item in bom_items(design.data) if item.get("unconfirmed"))
+    lines = [
+        "## Bill of materials (BOM)",
+        "",
+        "The bill of materials is mandatory for every design. It is generated from `model.json` and lists nominal selections taken from the design documentation and CAD. "
+        "**No item has been physically verified.** A complete BOM is not evidence of fit, retention or safety.",
+        "",
+    ]
+    if unconfirmed:
+        lines += [
+            f"**{unconfirmed} item(s) are marked Unconfirmed:** their specification, length, dimensions or quantity are not established. Check them on the real parts before buying or assembling.",
+            "",
+        ]
+    lines += ["### Printed parts", "", "| Part | Qty | Note |", "| --- | ---: | --- |"]
+    for part in bom["printed_parts"]:
+        lines.append(f"| {part['part']} | {part['quantity']} | {_cell(part.get('note', ''))} |")
+    lines += ["", "### Required components", "", *_bom_item_rows(bom["required"]), "", "### Optional components", "", *_bom_item_rows(bom["optional"]), ""]
+    lines += ["### Dependencies on other designs in this repository", ""]
+    dependencies = bom["model_dependencies"]
+    if not dependencies:
+        lines.append("None.")
+    else:
+        lines += ["| Design | Requirement | Sets | Purpose | When needed | Not counted again |", "| --- | --- | ---: | --- | --- | --- |"]
+        for dep in dependencies:
+            target = by_id.get(dep["model_id"])
+            if target is not None:
+                link = os.path.relpath(target.directory / "README.md", design.directory).replace(os.sep, "/")
+                title = f"[{target.data['name']} V{target.data['revision']}]({link}) (`{dep['model_id']}`)"
+            else:
+                title = f"`{dep['model_id']}` (missing)"
+            excluded = ", ".join(f"`{item}`" for item in dep.get("excluded_items", [])) or "none"
+            purpose = dep["purpose"] + (f" {dep['note']}" if dep.get("note") else "")
+            lines.append(
+                f"| {title} | {dep['requirement']} | {dep['quantity']} | {_cell(purpose)} | {_cell(dep.get('condition', 'always'))} | {excluded} |"
+            )
+        lines += [
+            "",
+            "Hardware of a referenced design comes from that design's own BOM. Items listed under \"Not counted again\" are replaced by items of this BOM and are not bought twice.",
+        ]
+    users = [
+        item for item in designs
+        if item.id != design.id and any(dep["model_id"] == design.id for dep in (item.data.get("bom") or {}).get("model_dependencies", []))
+    ]
+    if users:
+        lines += ["", "Used by:"]
+        for item in sorted(users, key=lambda entry: entry.id):
+            link = os.path.relpath(item.directory / "README.md", design.directory).replace(os.sep, "/")
+            dep = next(entry for entry in item.data["bom"]["model_dependencies"] if entry["model_id"] == design.id)
+            excluded = ", ".join(f"`{entry}`" for entry in dep.get("excluded_items", []))
+            replaced = f" It replaces {excluded} of this BOM with its own hardware." if excluded else ""
+            lines.append(f"- [{item.data['name']} V{item.data['revision']}]({link}) (`{item.id}`), {dep['requirement']}.{replaced}")
+    if bom.get("notes"):
+        lines += ["", *[f"- {note}" for note in bom["notes"]]]
+    return "\n".join(lines) + "\n"
+
+
+def check_bom(design: Design, designs: list[Design]) -> list[str]:
+    """Consistency checks that JSON Schema cannot express. Returns problem messages."""
+    problems: list[str] = []
+    data = design.data
+    bom = data.get("bom")
+    if bom is None:
+        if data["status"] != "superseded":
+            problems.append(f"{design.id} has no bill of materials (bom) in model.json")
+        return problems
+    expected = [part["id"] for part in parts_of(design)]
+    printed = [part["part"] for part in bom["printed_parts"]]
+    if sorted(printed) != sorted(expected) or len(set(printed)) != len(printed):
+        problems.append(f"{design.id} bom.printed_parts {printed} do not match the model parts {expected}")
+    ids = [item["id"] for item in bom_items(data)]
+    duplicates = sorted({item for item in ids if ids.count(item) > 1})
+    if duplicates:
+        problems.append(f"{design.id} bom item ids are not unique: {duplicates}")
+    by_id = {item.id: item for item in designs}
+    seen: set[str] = set()
+    for dep in bom["model_dependencies"]:
+        target_id = dep["model_id"]
+        if target_id in seen:
+            problems.append(f"{design.id} bom lists the dependency {target_id} twice")
+        seen.add(target_id)
+        if target_id == design.id:
+            problems.append(f"{design.id} bom depends on itself")
+            continue
+        target = by_id.get(target_id)
+        if target is None:
+            problems.append(f"{design.id} bom depends on {target_id}, which is not a design in this repository")
+            continue
+        if target.data["status"] == "superseded":
+            problems.append(f"{design.id} bom depends on the superseded design {target_id}")
+        target_items = {item["id"] for item in bom_items(target.data)}
+        for excluded in dep.get("excluded_items", []):
+            if excluded not in target_items:
+                problems.append(f"{design.id} bom excludes {excluded}, which is not an item of {target_id}")
+    return problems

@@ -66,6 +66,145 @@
       }
     }
   ],
+  "bom": {
+    "printed_parts": [
+      {
+        "part": "base",
+        "quantity": 1
+      },
+      {
+        "part": "lid",
+        "quantity": 1
+      }
+    ],
+    "required": [
+      {
+        "id": "pcb-screws",
+        "name": "PCB screws, M2.5 thread-forming",
+        "type": "fastener",
+        "quantity": 4,
+        "specification": "M2.5 thread-forming screws suitable for plastic, nominal 5 mm length, into the Ø2.1 mm board pilots (58 × 49 mm pattern).",
+        "unconfirmed": [
+          "length",
+          "head"
+        ],
+        "unconfirmed_note": "Length subject to fit; verify head diameter, thread engagement and that no tip protrudes.",
+        "source": "README.md"
+      },
+      {
+        "id": "lid-screws",
+        "name": "Lid screws, thread-forming",
+        "type": "fastener",
+        "quantity": 4,
+        "specification": "Thread-forming screws approximately 2.5 × 8 mm; Ø2.9 mm lid clearance holes, Ø2.15 mm trial pilots.",
+        "unconfirmed": [
+          "specification",
+          "length"
+        ],
+        "unconfirmed_note": "The README gives an approximate size and trial pilot diameters; verify type, length and engagement.",
+        "source": "README.md"
+      },
+      {
+        "id": "raspberry-pi-5",
+        "name": "Raspberry Pi 5",
+        "type": "host-device",
+        "quantity": 1,
+        "specification": "4 GB or 8 GB variant intended.",
+        "unconfirmed": [
+          "compatibility"
+        ],
+        "unconfirmed_note": "Fit has not been verified on actual hardware.",
+        "source": "README.md"
+      },
+      {
+        "id": "active-cooler",
+        "name": "Raspberry Pi Active Cooler",
+        "type": "host-device",
+        "quantity": 1,
+        "specification": "Official Active Cooler, installed with its own hardware according to Raspberry Pi instructions.",
+        "unconfirmed": [
+          "position"
+        ],
+        "unconfirmed_note": "Cooler location and intake position are inferred from the manufacturer drawings.",
+        "source": "README.md"
+      }
+    ],
+    "optional": [
+      {
+        "id": "wall-screws",
+        "name": "Wall screws",
+        "type": "fastener",
+        "quantity": 4,
+        "specification": "Suitable nominal 4 mm wall screws through the Ø4.5 mm holes in the 4 mm mounting ears.",
+        "condition": "Wall mounting",
+        "unconfirmed": [
+          "specification",
+          "length"
+        ],
+        "unconfirmed_note": "Type and length depend on the substrate and the 5 mm spacer stack; not specified.",
+        "source": "README.md"
+      },
+      {
+        "id": "wall-washers",
+        "name": "Washers for the wall screws",
+        "type": "fastener",
+        "quantity": 4,
+        "specification": "Washers suited to the wall screws and the ears.",
+        "condition": "Wall mounting",
+        "unconfirmed": [
+          "specification"
+        ],
+        "unconfirmed_note": "Not specified.",
+        "source": "README.md"
+      },
+      {
+        "id": "wall-spacers",
+        "name": "Nonconductive spacers, 5 mm",
+        "type": "hardware",
+        "quantity": 4,
+        "specification": "Separate nonconductive spacers, 5 mm high, behind the mounting ears to keep the bottom vents clear. Not supplied as printed parts.",
+        "condition": "Wall mounting (needed in that configuration)",
+        "unconfirmed": [
+          "dimensions"
+        ],
+        "unconfirmed_note": "Bore and outer diameter are not specified; select to fit the wall screw. Vent clearance not verified.",
+        "source": "README.md, cad/enclosure.scad"
+      },
+      {
+        "id": "wall-anchors",
+        "name": "Wall anchors",
+        "type": "installation-material",
+        "quantity": "as-required",
+        "specification": "Anchors as required by the substrate.",
+        "condition": "Wall mounting, where the substrate requires anchors",
+        "unconfirmed": [
+          "quantity",
+          "specification"
+        ],
+        "unconfirmed_note": "Depends on substrate; up to one per wall screw.",
+        "source": "README.md"
+      },
+      {
+        "id": "adhesive-feet",
+        "name": "Nonconductive adhesive feet",
+        "type": "hardware",
+        "quantity": "as-required",
+        "specification": "Nonconductive adhesive feet that keep the bottom vents clear.",
+        "condition": "Desk use",
+        "unconfirmed": [
+          "quantity",
+          "dimensions"
+        ],
+        "unconfirmed_note": "Number and height not specified in the design documentation.",
+        "source": "README.md"
+      }
+    ],
+    "model_dependencies": [],
+    "notes": [
+      "Power supplies, data cables and boot media are operational accessories and are not part of this mechanical BOM.",
+      "No HAT, NVMe or TH35 compatibility is claimed."
+    ]
+  },
   "print": {
     "recommended_material": "PETG",
     "material_note": "Unfilled nonconductive PETG for an indoor low-voltage prototype; thermal suitability not verified.",

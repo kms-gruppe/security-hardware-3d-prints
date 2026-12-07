@@ -33,6 +33,46 @@ Related designs: [Wall-Mount Enclosure V2](../wall-mount-enclosure/README.md) (c
 
 Unfilled PETG for an unpowered fit prototype only, 1.75 mm filament, 0.4 mm nozzle, 0.20 mm layers, 4 walls, 30% infill, no brim. Base wall face down; cover exterior face down, cavity upward. Supports are off as a provisional reference setting; inspect screw bores, bridges, the recessed logo, flatness and the long cover before printing. Both STLs are already in print orientation. No print has been made and nothing has been measured. The estimates below are generated from `model.json` by the repository tooling.
 
+<!-- BEGIN GENERATED BOM -->
+## Bill of materials (BOM)
+
+The bill of materials is mandatory for every design. It is generated from `model.json` and lists nominal selections taken from the design documentation and CAD. **No item has been physically verified.** A complete BOM is not evidence of fit, retention or safety.
+
+**7 item(s) are marked Unconfirmed:** their specification, length, dimensions or quantity are not established. Check them on the real parts before buying or assembling.
+
+### Printed parts
+
+| Part | Qty | Note |
+| --- | ---: | --- |
+| base | 1 |  |
+| lid | 1 | Cover |
+
+### Required components
+
+| ID | Item | Type | Qty | Specification | When needed | Confirmation |
+| --- | --- | --- | ---: | --- | --- | --- |
+| `cover-screws` | Side cover screws | Fastener | 4 | Screws for the four side bores: Ø2.2 mm pilots in the base bosses, Ø3 mm clearance holes in the 2 mm cover wall. | always | **Unconfirmed (specification, length, head):** Screw type and length pending fit verification (README). A Ø2.5 × 6 mm pan-head thread-forming screw for plastic has been proposed but is not confirmed. The side bosses are 5 mm wide in CAD (compact V2: 6.6 mm), so check engagement and protrusion. |
+| `wall-screws` | Wall screws, countersunk | Fastener | 2 | Countersunk wall screws through the Ø4.2 mm holes with nominal Ø8.2 mm head clearance, at (-19,-66) and (+19,+66) mm. | always | **Unconfirmed (diameter, length):** Nominal Ø4 mm is inferred from the Ø4.2 mm hole. Length and type depend on the substrate and are not specified. |
+| `de06-12-module` | Jablotron DE06-12 power adapter | Host device | 1 | Intact, unmodified factory module (nominal 50 × 48 × 25 mm) with its original cord (nominal 1.1 m) and plug. Do not alter or drill. | always | Nominal; not physically verified |
+
+### Optional components
+
+| ID | Item | Type | Qty | Specification | When needed | Confirmation |
+| --- | --- | --- | ---: | --- | --- | --- |
+| `wall-anchors` | Wall anchors | Installation material | 2 | Anchors matching the wall screws and the substrate. | Where the substrate requires anchors | **Unconfirmed (specification):** Depends on substrate; not specified. |
+| `module-screws` | Module screws, M3 | Fastener | 2 | M3 machine screws through the original diagonal module holes and the Ø3.6 × 8.6 mm base slots. | Optional M3 attachment of the original module | **Unconfirmed (length, position):** Length depends on the original housing, base support and nut stack. Slot centres (-12,+16) and (+12,+58) mm are inherited photo-derived estimates and not verified. |
+| `module-nuts` | Module nuts, M3 | Fastener | 2 | M3 hex nuts in the rear nut channels (5.8 × 12 × 2.6 mm nominal). | Optional M3 attachment of the original module | **Unconfirmed (dimensions):** Nut size is not stated in the design documentation (standard M3, nominal 5.5 mm across flats × 2.4 mm assumed). Fit in the channels not verified. |
+| `cable-saddle` | Cable saddle | Hardware | 1 | Separately selected suitable cable saddle for the slots at Y=0, X=±6.5 to ±10 mm (Ø3.4 mm slots). | Only if a qualified installer selects a suitable clamp | **Unconfirmed (specification, compatibility):** No supplied or validated strain relief. Do not clamp the moulded factory boot or pinch the cord. |
+| `cable-saddle-fasteners` | Cable saddle fasteners | Fastener | 2 | Fasteners for the selected saddle through the Ø3.4 mm slots. | Only with a cable saddle | **Unconfirmed (specification, length):** Type and length depend on the selected saddle; not specified. |
+
+### Dependencies on other designs in this repository
+
+None.
+
+- Unpowered mechanical fit prototype only. This BOM does not imply approval for powered use; cord routing, clamp selection, cable capacity and thermal behaviour remain unverified.
+- Alternative to the compact Wall-Mount Enclosure V2, not a set; no shared hardware.
+<!-- END GENERATED BOM -->
+
 <!-- BEGIN GENERATED PRINT INFO -->
 ## Print information
 

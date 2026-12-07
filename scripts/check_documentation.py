@@ -17,6 +17,10 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from common import (
+    BOM_BEGIN,
+    BOM_END,
+    check_bom,
+    render_bom,
     INDEX_BEGIN,
     INDEX_END,
     MATERIAL_DENSITY_G_PER_CM3,
@@ -317,8 +321,24 @@ def check_cad_text(path: Path, root: Path, problems: list[str]) -> None:
         add(problems, f"{relative} defines show_logo. Published models include the AEGIS logo and do not offer a logo-free build.")
 
 
-def check_design(design, root: Path, problems: list[str]) -> None:
+def check_bom_section(design, designs, root: Path, problems: list[str]) -> None:
+    problems.extend(check_bom(design, designs))
+    if "bom" not in design.data:
+        return
+    readme = design.directory / "README.md"
+    if not readme.is_file():
+        return
+    relative = readme.relative_to(root)
+    actual = extract_block(readme.read_text(encoding="utf-8"), BOM_BEGIN, BOM_END)
+    if actual is None:
+        add(problems, f"{relative} is missing the generated bill of materials markers {BOM_BEGIN} / {BOM_END}")
+    elif actual.strip() != render_bom(design, designs, root).strip():
+        add(problems, f"{relative} bill of materials does not match model.json. Run scripts/check_documentation.py --update")
+
+
+def check_design(design, root: Path, problems: list[str], designs=None) -> None:
     data = design.data
+    check_bom_section(design, designs if designs is not None else discover_designs(root), root, problems)
     relative_dir = design.directory.relative_to(root)
     for name in ("README.md", "CHANGELOG.md", "VALIDATION.md", "model.json"):
         if not (design.directory / name).is_file():
@@ -423,7 +443,7 @@ def check_repository(root: Path, problems: list[str]) -> None:
 def main() -> int:
     parser = argparse.ArgumentParser(description="Check documentation, or update only the generated model index.")
     parser.add_argument("--root")
-    parser.add_argument("--update", action="store_true", help="Replace the generated model index and the generated print sections, then check.")
+    parser.add_argument("--update", action="store_true", help="Replace the generated model index, print sections and bill of materials sections, then check.")
     parser.add_argument("--summary")
     args = parser.parse_args()
     root = repo_root_from(args.root)
@@ -439,9 +459,16 @@ def main() -> int:
                     replace_block(text, render_print_info(design, root), PRINT_BEGIN, PRINT_END, str(design_readme.relative_to(root))),
                     encoding="utf-8",
                 )
+            if design_readme.is_file() and "bom" in design.data:
+                text = design_readme.read_text(encoding="utf-8")
+                design_readme.write_text(
+                    replace_block(text, render_bom(design, designs, root), BOM_BEGIN, BOM_END, str(design_readme.relative_to(root))),
+                    encoding="utf-8",
+                )
     problems: list[str] = []
-    for design in discover_designs(root):
-        check_design(design, root, problems)
+    designs = discover_designs(root)
+    for design in designs:
+        check_design(design, root, problems, designs)
     check_repository(root, problems)
     lines = ["# Documentation check", ""]
     if problems:

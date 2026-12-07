@@ -35,6 +35,47 @@ For wall use, additionally select four suitable nominal 4 mm wall screws, washer
 
 Unfilled PETG, 1.75 mm filament, 0.4 mm nozzle, 0.20 mm layers, 4 walls, 30% infill. Base exterior floor down; lid interior down, engraved exterior up. Both STLs are already in print orientation. Supports off provisionally; inspect the 17.8 mm LAN bridge, 14.8 mm USB bridges, 13.8 mm USB-C bridge and 11.6 mm HDMI bridges, SD/button opening, vent bridges and pilot holes in the slicer. Use supports if required and recompute the estimates. Brim off in the reference settings. No print has been measured. The estimates below are generated from `model.json` by the repository tooling.
 
+<!-- BEGIN GENERATED BOM -->
+## Bill of materials (BOM)
+
+The bill of materials is mandatory for every design. It is generated from `model.json` and lists nominal selections taken from the design documentation and CAD. **No item has been physically verified.** A complete BOM is not evidence of fit, retention or safety.
+
+**9 item(s) are marked Unconfirmed:** their specification, length, dimensions or quantity are not established. Check them on the real parts before buying or assembling.
+
+### Printed parts
+
+| Part | Qty | Note |
+| --- | ---: | --- |
+| base | 1 |  |
+| lid | 1 |  |
+
+### Required components
+
+| ID | Item | Type | Qty | Specification | When needed | Confirmation |
+| --- | --- | --- | ---: | --- | --- | --- |
+| `pcb-screws` | PCB screws, M2.5 thread-forming | Fastener | 4 | M2.5 thread-forming screws suitable for plastic, nominal 5 mm length, into the Ø2.1 mm board pilots (58 × 49 mm pattern). | always | **Unconfirmed (length, head):** Length subject to fit; verify head diameter, thread engagement and that no tip protrudes. |
+| `lid-screws` | Lid screws, thread-forming | Fastener | 4 | Thread-forming screws approximately 2.5 × 8 mm; Ø2.9 mm lid clearance holes, Ø2.15 mm trial pilots. | always | **Unconfirmed (specification, length):** The README gives an approximate size and trial pilot diameters; verify type, length and engagement. |
+| `raspberry-pi-5` | Raspberry Pi 5 | Host device | 1 | 4 GB or 8 GB variant intended. | always | **Unconfirmed (compatibility):** Fit has not been verified on actual hardware. |
+| `active-cooler` | Raspberry Pi Active Cooler | Host device | 1 | Official Active Cooler, installed with its own hardware according to Raspberry Pi instructions. | always | **Unconfirmed (position):** Cooler location and intake position are inferred from the manufacturer drawings. |
+
+### Optional components
+
+| ID | Item | Type | Qty | Specification | When needed | Confirmation |
+| --- | --- | --- | ---: | --- | --- | --- |
+| `wall-screws` | Wall screws | Fastener | 4 | Suitable nominal 4 mm wall screws through the Ø4.5 mm holes in the 4 mm mounting ears. | Wall mounting | **Unconfirmed (specification, length):** Type and length depend on the substrate and the 5 mm spacer stack; not specified. |
+| `wall-washers` | Washers for the wall screws | Fastener | 4 | Washers suited to the wall screws and the ears. | Wall mounting | **Unconfirmed (specification):** Not specified. |
+| `wall-spacers` | Nonconductive spacers, 5 mm | Hardware | 4 | Separate nonconductive spacers, 5 mm high, behind the mounting ears to keep the bottom vents clear. Not supplied as printed parts. | Wall mounting (needed in that configuration) | **Unconfirmed (dimensions):** Bore and outer diameter are not specified; select to fit the wall screw. Vent clearance not verified. |
+| `wall-anchors` | Wall anchors | Installation material | as required | Anchors as required by the substrate. | Wall mounting, where the substrate requires anchors | **Unconfirmed (quantity, specification):** Depends on substrate; up to one per wall screw. |
+| `adhesive-feet` | Nonconductive adhesive feet | Hardware | as required | Nonconductive adhesive feet that keep the bottom vents clear. | Desk use | **Unconfirmed (quantity, dimensions):** Number and height not specified in the design documentation. |
+
+### Dependencies on other designs in this repository
+
+None.
+
+- Power supplies, data cables and boot media are operational accessories and are not part of this mechanical BOM.
+- No HAT, NVMe or TH35 compatibility is claimed.
+<!-- END GENERATED BOM -->
+
 <!-- BEGIN GENERATED PRINT INFO -->
 ## Print information
 
