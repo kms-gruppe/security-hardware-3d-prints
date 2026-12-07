@@ -22,7 +22,7 @@
   "validation": {
     "expected_components": 1,
     "require_watertight": true,
-    "physical_fitment_verified": false,
+    "physical_fitment_verified": true,
     "tamper_protection_verified": false
   },
   "bom": {

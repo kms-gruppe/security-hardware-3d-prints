@@ -6,6 +6,10 @@
 
 A one-piece 3D-printable adapter for the JA-112R BUS radio module in its PLV-JA111R housing, covering a disconnected low-voltage flush-mounted device box (for example a former TAE outlet). Not manufacturer-approved or certified.
 
+## Status
+
+Status: Experimental. On 2026-12-07 the repository owner recorded a successful print and confirmed physical fitment on the original hardware. Wall mounting has not been performed. Mounting, tamper protection and functional validation remain outstanding. The 80/82 mm housing pitch discrepancy was not reported and is not resolved. See [VALIDATION.md](VALIDATION.md).
+
 ## Files
 
 - [STL](stl/JA112R_UP-Montageadapter_V10.stl)
@@ -119,7 +123,7 @@ Reference values for the slicer estimate: PETG, 0.2 mm layers, 5 walls, 40% infi
 
 ## Safety and licence
 
-Use only a disconnected low-voltage box, not a live mains or telephone installation. Isolate the BUS according to manufacturer instructions before work. Verify secure retention, removal and housing tamper, cable routing, service access, material suitability and radio/BUS operation with a competent installer before operational use. All physical checks remain open. No universal box compatibility, certification or manufacturer endorsement is claimed.
+Use only a disconnected low-voltage box, not a live mains or telephone installation. Isolate the BUS according to manufacturer instructions before work. Verify secure retention, removal and housing tamper, cable routing, service access, material suitability and radio/BUS operation with a competent installer before operational use. A print and fitment on the original hardware were recorded on 2026-12-07; wall mounting, tamper protection and functional validation remain outstanding. No universal box compatibility, certification or manufacturer endorsement is claimed.
 
 Hardware: CERN-OHL-S-2.0, see [LICENSE](../../../LICENSE) and [NOTICE](../../../NOTICE.md). AEGIS Protect branding remains subject to separate trademark rights; hardware modification rights are unchanged. No official logo-free build is provided.
 

@@ -5,7 +5,7 @@
   "name": "Wall-Mount Enclosure",
   "revision": 2,
   "version": "0.2.0-alpha",
-  "status": "experimental",
+  "status": "physically-tested",
   "units": "mm",
   "license": "CERN-OHL-S-2.0",
   "parts": [
@@ -27,7 +27,7 @@
       "validation": {
         "expected_components": 1,
         "require_watertight": true,
-        "physical_fitment_verified": false,
+        "physical_fitment_verified": true,
         "tamper_protection_verified": false,
         "mechanical_retention_verified": false,
         "service_access_verified": false,
@@ -54,7 +54,7 @@
       "validation": {
         "expected_components": 1,
         "require_watertight": true,
-        "physical_fitment_verified": false,
+        "physical_fitment_verified": true,
         "tamper_protection_verified": false,
         "mechanical_retention_verified": false,
         "service_access_verified": false,

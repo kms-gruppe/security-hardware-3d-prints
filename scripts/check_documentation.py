@@ -368,9 +368,11 @@ def check_design(design, root: Path, problems: list[str], designs=None) -> None:
         for markdown in MARKDOWN_FILES:
             check_links(design.directory / markdown, root, problems)
     if data["status"] in {"physically-tested", "stable"}:
-        flags = data.get("validation", {})
-        if not flags.get("physical_fitment_verified"):
-            add(problems, f"{design.id} is {data['status']} but physical_fitment_verified is not true")
+        for part in parts_of(design):
+            flags = part.get("validation", {})
+            if not flags.get("physical_fitment_verified"):
+                label = f"{design.id} part {part['id']}" if "parts" in data else design.id
+                add(problems, f"{label} is {data['status']} but physical_fitment_verified is not true")
     check_print_info(design, root, problems)
     for part in parts_of(design):
         for key in ("cad", "stl", "preview"):

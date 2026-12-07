@@ -1,6 +1,8 @@
 # Validation – V2 / v0.2.0-alpha
 
-Status: experimental, unpowered mechanical fit prototype only. The handover reports local OpenSCAD exports; each STL was checked for watertightness, positive volume, consistent winding, a single component and zero faces below 1e-10 mm². The pinned repository checks are listed below. Nothing in this record is a physical test, an electrical assessment or a manufacturer approval.
+Status: **physically-tested** for unpowered mechanical fit and wall mounting only. Thermal and electrical suitability, exact fastener specifications and long-term durability remain unverified. This is not approval for mains or energized use, and not a manufacturer approval or certification.
+
+The digital record below is unchanged from the 2026-12-06 repository checks. The physical test of 2026-12-07 is recorded in its own section. The handover reports local OpenSCAD exports; each STL was checked for watertightness, positive volume, consistent winding, a single component and zero faces below 1e-10 mm². The pinned repository checks are listed below. The digital checks are not an electrical assessment or a manufacturer approval.
 
 ## Handover statements (not independently verified by the maintainer)
 
@@ -50,10 +52,21 @@ The handover STL files are ASCII STL; the repository rebuild is binary STL from 
 
 `scripts/slice_models.py --write`: PrusaSlicer 2.8.1 with the repository reference profile and PETG; both parts sliced separately in the documented orientation (sliced height versus STL height: base: 13.0 mm sliced against 12.95 mm STL (layer-height rounding); lid: 35 mm). Results are in the print information of the [README](README.md) and in `model.json`. These are estimates, not measured values.
 
-## Printability notes (not verified by printing)
+## Printability notes
 
-No supports are specified (provisionally off); bridges, screw bores and the recessed logo are the features to inspect in the slicer. No silent design change was made; if they need support or a change, that requires a documented new revision.
+A physical print was recorded on 2026-12-07 (see below). No supports are specified (provisionally off); bridges, screw bores and the recessed logo remain features to inspect in the slicer. No silent design change was made; if they need support or a change, that requires a documented new revision. No measured filament mass, print time or other print-quality measurements were supplied.
+
+## Physical test (2026-12-07)
+
+Tester: repository owner.
+
+- Successfully printed.
+- Physical fitment on original hardware confirmed.
+- Wall mounting successfully completed.
+- `physical_fitment_verified` set to true for both parts (base and lid). Status promoted to physically-tested with the owner's authorization.
+- Thermal and electrical suitability, exact fastener specifications and long-term durability remain unverified.
+- No measured print data (filament mass, print time or dimensions) were supplied. No photographs were attached to this record. No certification, manufacturer approval or approval for mains or energized use is claimed.
 
 ## Outstanding physical verification
 
-Print quality, dimensional fit over the original product and cable, mounting slot positions, fastener lengths and nut retention, cable routing and bend radius, ventilation and temperature, flammability and electrical suitability (a qualified professional is required for any powered evaluation). No measured print data. No certification or manufacturer approval.
+Thermal and electrical suitability (a qualified professional is required for any powered evaluation), exact fastener specifications, long-term durability, ventilation and temperature, cable routing and bend radius, optional M3 slot positions and nut retention, and the separate saddle mounting interface. No measured print data. No certification, manufacturer approval or approval for mains operation.

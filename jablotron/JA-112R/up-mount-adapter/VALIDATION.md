@@ -1,6 +1,6 @@
 # Validation – V10 / v0.10.0-alpha
 
-Status: **experimental**. Digital checks performed on 2026-12-05; no physical validation.
+Status: **experimental**. Digital checks performed on 2026-12-05. A physical test on 2026-12-07 confirmed a successful print and fitment on the original hardware; wall mounting was not performed. Mounting, tamper protection and functional validation remain outstanding.
 
 | Check | Result |
 | --- | --- |
@@ -43,12 +43,27 @@ Run on 2026-12-05 against the committed STL, which is byte-identical to the hand
 
 `scripts/generate_previews.py`: the preview `images/JA112R_UP-Montageadapter_V10_preview.png` is the canonical OpenSCAD render of the CAD source (1600 × 1200, fixed camera and colour scheme). It replaces the VTK preview supplied with the handover; the geometry is unchanged.
 
+## Physical test (2026-12-07)
+
+Tester: repository owner.
+
+- Successfully printed.
+- Physical fitment on original hardware confirmed.
+- Wall mounting was not performed.
+- Status remains experimental.
+- Mounting, tamper protection and functional validation remain outstanding.
+- The 80/82 mm housing pitch discrepancy was not reported and is not resolved by this test.
+- `physical_fitment_verified` is set to true because fitment on the original hardware was confirmed. `tamper_protection_verified` remains false. This flag does not change the lifecycle status.
+- No measured print data (filament mass, print time or dimensions) were supplied. No photographs were attached to this record. No certification or manufacturer approval is claimed.
+
 ## Pending physical verification
+
+A print and general fitment on the original hardware are recorded above. The detailed items below were not reported in that test and remain open.
 
 - [ ] Verify actual box opening, screw pitch, wall clearance and screw head fit.
 - [ ] Resolve 80/82 mm housing pitch discrepancy; verify both original mounting slots and latch clearance.
-- [ ] Verify printed guide fit and flat bearing surface.
-- [ ] Verify upper wall anchor and shared lower housing/upper box screw, including screw diameter, thread, head and retention.
+- [ ] Verify printed guide fit and flat bearing surface in detail (general fitment confirmed 2026-12-07; no further measurements reported).
+- [ ] Verify upper wall anchor and shared lower housing/upper box screw, including screw diameter, thread, head and retention. Wall mounting has not been performed.
 - [ ] For horizontal-only boxes, design and verify independent lower housing fixing before use.
 - [ ] Check cable bend radius, routing and strain relief.
 - [ ] Confirm service access, removal tamper and housing tamper with competent installer.
