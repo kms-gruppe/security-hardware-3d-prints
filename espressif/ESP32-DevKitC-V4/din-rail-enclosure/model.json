@@ -66,6 +66,79 @@
       }
     }
   ],
+  "bom": {
+    "printed_parts": [
+      {
+        "part": "base",
+        "quantity": 1
+      },
+      {
+        "part": "lid",
+        "quantity": 1
+      }
+    ],
+    "required": [
+      {
+        "id": "lid-screws",
+        "name": "Lid screws",
+        "type": "fastener",
+        "quantity": 4,
+        "specification": "Plastic-compatible pan-head screws, nominal 2.5 × 7 mm; Ø2.1 mm pilots, Ø2.8 mm lid holes. Do not overtighten.",
+        "source": "README.md"
+      },
+      {
+        "id": "adapter-screws",
+        "name": "Adapter mounting screws, M3 countersunk",
+        "type": "fastener",
+        "quantity": 2,
+        "specification": "M3 countersunk machine screws, nominal 14 mm overall length, at 24 mm pitch through Ø3.4 mm holes into the TH35 adapter's equipment holes.",
+        "unconfirmed": [
+          "length",
+          "head"
+        ],
+        "unconfirmed_note": "Verify the actual head/recess, nut engagement and tip clearance before fitting the PCB; 16 mm may fit nominally but is not assumed.",
+        "source": "README.md"
+      },
+      {
+        "id": "adapter-nuts",
+        "name": "Adapter mounting nuts, M3",
+        "type": "fastener",
+        "quantity": 2,
+        "specification": "Standard M3 hex nuts, nominal 5.5 mm across flats × 2.4 mm, in the internal pockets (5.8 mm across flats, 2.6 mm deep).",
+        "source": "README.md"
+      },
+      {
+        "id": "esp32-devkitc-v4",
+        "name": "Espressif ESP32-DevKitC V4",
+        "type": "host-device",
+        "quantity": 1,
+        "specification": "Original board, 38 pins, Micro-USB, onboard antenna; rests on ledges, no PCB screws. No clones, 30-pin or USB-C variants.",
+        "unconfirmed": [
+          "dimensions"
+        ],
+        "unconfirmed_note": "Vertical component and connector envelopes are assumptions, not manufacturer dimensions.",
+        "source": "README.md"
+      }
+    ],
+    "optional": [],
+    "model_dependencies": [
+      {
+        "model_id": "generic-th35-din-rail-mount",
+        "requirement": "required",
+        "quantity": 1,
+        "condition": "Rail mounting (the documented use of this enclosure)",
+        "purpose": "Mounts the enclosure on a TH35/7.5 rail. Printed base and jaw, clamp hardware and rail come from that design's BOM.",
+        "excluded_items": [
+          "equipment-mounting-screws",
+          "equipment-mating-hardware"
+        ],
+        "note": "The adapter-screws and adapter-nuts of this BOM are its equipment mounting hardware."
+      }
+    ],
+    "notes": [
+      "Power supplies, data cables and boot media are operational accessories and are not part of this mechanical BOM."
+    ]
+  },
   "print": {
     "recommended_material": "PETG",
     "material_note": "Unfilled nonconductive PETG; indoor low-voltage prototype only.",

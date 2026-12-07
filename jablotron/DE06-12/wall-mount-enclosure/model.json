@@ -64,6 +64,131 @@
       }
     }
   ],
+  "bom": {
+    "printed_parts": [
+      {
+        "part": "base",
+        "quantity": 1
+      },
+      {
+        "part": "lid",
+        "quantity": 1,
+        "note": "Cover"
+      }
+    ],
+    "required": [
+      {
+        "id": "cover-screws",
+        "name": "Side cover screws",
+        "type": "fastener",
+        "quantity": 2,
+        "specification": "Screws for the two side bores: Ø2.2 mm pilots in the base bosses, Ø3 mm clearance holes in the 2 mm cover wall.",
+        "unconfirmed": [
+          "specification",
+          "length",
+          "head"
+        ],
+        "unconfirmed_note": "Screw type and length are not specified in the design documentation. A Ø2.5 × 6 mm pan-head thread-forming screw for plastic has been proposed but is not confirmed. Check engagement and protrusion.",
+        "source": "README.md, cad/enclosure.scad"
+      },
+      {
+        "id": "wall-screws",
+        "name": "Wall screws, countersunk",
+        "type": "fastener",
+        "quantity": 2,
+        "specification": "Countersunk wall screws through the Ø4.2 mm holes with Ø8.2 mm head countersink in the 3 mm base, at (-19,-38) and (19,38) mm.",
+        "unconfirmed": [
+          "diameter",
+          "length"
+        ],
+        "unconfirmed_note": "Nominal Ø4 mm is inferred from the Ø4.2 mm hole. Length and type depend on the substrate and are not specified.",
+        "source": "README.md, cad/enclosure.scad"
+      },
+      {
+        "id": "de06-12-module",
+        "name": "Jablotron DE06-12 power adapter",
+        "type": "host-device",
+        "quantity": 1,
+        "specification": "Intact, unmodified factory module (nominal 50 × 48 × 25 mm) with its original cord and plug. Do not alter or drill.",
+        "source": "README.md"
+      }
+    ],
+    "optional": [
+      {
+        "id": "wall-anchors",
+        "name": "Wall anchors",
+        "type": "installation-material",
+        "quantity": 2,
+        "specification": "Anchors matching the wall screws and the substrate.",
+        "condition": "Where the substrate requires anchors",
+        "unconfirmed": [
+          "specification"
+        ],
+        "unconfirmed_note": "Depends on substrate; not specified.",
+        "source": "cad/enclosure.scad"
+      },
+      {
+        "id": "module-screws",
+        "name": "Module screws, M3",
+        "type": "fastener",
+        "quantity": 2,
+        "specification": "M3 machine screws through the original diagonal module holes and the Ø3.6 × 8.6 mm base slots.",
+        "condition": "Optional M3 attachment of the original module",
+        "unconfirmed": [
+          "length",
+          "position"
+        ],
+        "unconfirmed_note": "Length depends on the original housing, base support and nut stack. Slot centres (-12,-21) and (12,21) mm are photo-derived estimates and not verified.",
+        "source": "README.md"
+      },
+      {
+        "id": "module-nuts",
+        "name": "Module nuts, M3",
+        "type": "fastener",
+        "quantity": 2,
+        "specification": "M3 hex nuts in the rear nut channels (5.8 × 12 × 2.6 mm nominal).",
+        "condition": "Optional M3 attachment of the original module",
+        "unconfirmed": [
+          "dimensions"
+        ],
+        "unconfirmed_note": "Nut size is not stated in the design documentation (standard M3, nominal 5.5 mm across flats × 2.4 mm assumed). Fit in the channels and no rear protrusion not verified.",
+        "source": "README.md"
+      },
+      {
+        "id": "cable-saddle",
+        "name": "Cable saddle",
+        "type": "hardware",
+        "quantity": 1,
+        "specification": "Separately selected suitable cable saddle for the slots at Y=-37 mm, X=±6.5 to ±10 mm (nominal pitch 13–20 mm, Ø3.4 mm slots).",
+        "condition": "Only if a qualified installer selects a suitable clamp",
+        "unconfirmed": [
+          "specification",
+          "compatibility"
+        ],
+        "unconfirmed_note": "Mounting interface only, not a supplied or tested strain relief. Do not clamp the moulded factory boot or pinch the cord.",
+        "source": "README.md"
+      },
+      {
+        "id": "cable-saddle-fasteners",
+        "name": "Cable saddle fasteners",
+        "type": "fastener",
+        "quantity": 2,
+        "specification": "Fasteners for the selected saddle through the Ø3.4 mm slots (rear countersink Ø6.6 mm in CAD).",
+        "condition": "Only with a cable saddle",
+        "unconfirmed": [
+          "specification",
+          "length"
+        ],
+        "unconfirmed_note": "Type and length depend on the selected saddle; no protrusion against wall or cord. Not specified.",
+        "source": "cad/enclosure.scad"
+      }
+    ],
+    "model_dependencies": [],
+    "notes": [
+      "Unpowered mechanical fit prototype only. This BOM does not imply approval for powered use; cord routing, clamp selection, cable capacity and thermal behaviour remain unverified.",
+      "Alternative to the Wall-Mount Enclosure with Cable Storage V1, not a set; no shared hardware."
+    ]
+  },
   "print": {
     "recommended_material": "PETG",
     "material_note": "Unfilled PETG for an unpowered mechanical fit prototype only. No suitability for energized use established.",

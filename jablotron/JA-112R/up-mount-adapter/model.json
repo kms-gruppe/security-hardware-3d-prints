@@ -25,6 +25,119 @@
     "physical_fitment_verified": false,
     "tamper_protection_verified": false
   },
+  "bom": {
+    "printed_parts": [
+      {
+        "part": "jablotron-ja112r-up-mount-adapter",
+        "quantity": 1
+      }
+    ],
+    "required": [
+      {
+        "id": "lower-box-screw",
+        "name": "Device-box screw, lower position",
+        "type": "fastener",
+        "quantity": 1,
+        "specification": "Screw matching the device-box thread, through the Ø4.2 mm hole with nominal Ø8 mm countersink in the 4 mm plate at Y=15 mm.",
+        "condition": "Vertically oriented 60 mm device box (documented configuration)",
+        "unconfirmed": [
+          "specification",
+          "length",
+          "head"
+        ],
+        "unconfirmed_note": "Thread, head and length depend on the actual box and are not specified by the design.",
+        "source": "README.md, cad/JA112R_UP-Montageadapter_V10.scad"
+      },
+      {
+        "id": "shared-box-screw",
+        "name": "Shared upper device-box screw",
+        "type": "fastener",
+        "quantity": 1,
+        "specification": "Passes through the original lower housing fixing (tamper segment) and the adapter's Ø4.2 mm clearance hole (no countersink) at Y=75 mm into the box.",
+        "condition": "Vertically oriented 60 mm device box (documented configuration)",
+        "unconfirmed": [
+          "specification",
+          "diameter",
+          "length",
+          "compatibility"
+        ],
+        "unconfirmed_note": "No screw size is fixed. It must fit the original 3 mm housing slot and the box thread, and the tamper segment must stay effective; not verified.",
+        "source": "README.md"
+      },
+      {
+        "id": "upper-wall-screw",
+        "name": "Upper housing wall screw",
+        "type": "fastener",
+        "quantity": 1,
+        "specification": "Through the original upper housing fixing and the hidden 4.2 × 9 mm adapter slot at Y=155 mm into a suitable wall anchor.",
+        "unconfirmed": [
+          "specification",
+          "length",
+          "head"
+        ],
+        "unconfirmed_note": "Select for the original housing slot, head clearance and substrate; not specified.",
+        "source": "README.md"
+      },
+      {
+        "id": "upper-wall-anchor",
+        "name": "Wall anchor for the upper housing screw",
+        "type": "installation-material",
+        "quantity": 1,
+        "specification": "Suitable wall anchor for the upper housing screw and the substrate.",
+        "unconfirmed": [
+          "specification"
+        ],
+        "unconfirmed_note": "Depends on substrate and screw; not specified.",
+        "source": "README.md"
+      },
+      {
+        "id": "ja112r-housing",
+        "name": "Jablotron JA-112R in PLV-JA111R housing",
+        "type": "host-device",
+        "quantity": 1,
+        "specification": "Intact original housing (nominal 43 × 160 × 23 mm); both original mounting points used. Never enlarge or bypass the original tamper feature.",
+        "unconfirmed": [
+          "dimensions"
+        ],
+        "unconfirmed_note": "Housing hole pitch: the calculated 80 mm conflicts with a separately reported 82 mm; check on the actual device.",
+        "source": "README.md"
+      },
+      {
+        "id": "device-box",
+        "name": "Flush-mounted device box",
+        "type": "installation-material",
+        "quantity": 1,
+        "specification": "Existing disconnected low-voltage flush-mounted device box (for example a former TAE outlet) with 60 mm fixing pitch.",
+        "unconfirmed": [
+          "dimensions",
+          "compatibility"
+        ],
+        "unconfirmed_note": "The 60 mm box screw spacing is assumed, not measured. No universal box compatibility is claimed.",
+        "source": "README.md"
+      }
+    ],
+    "optional": [
+      {
+        "id": "horizontal-box-screws",
+        "name": "Device-box screws, horizontal positions",
+        "type": "fastener",
+        "quantity": 2,
+        "specification": "Screws matching the box thread through the Ø4.2 mm holes with nominal Ø8 mm countersink at X=±30 mm, Y=45 mm.",
+        "condition": "Additional horizontal box fixing",
+        "unconfirmed": [
+          "specification",
+          "length",
+          "compatibility"
+        ],
+        "unconfirmed_note": "Additional option only, not a guarantee of compatibility. A horizontal-only box has no shared upper anchor: an independent lower housing fixing must be designed and verified before use.",
+        "source": "README.md"
+      }
+    ],
+    "model_dependencies": [],
+    "notes": [
+      "Use only a disconnected low-voltage box, not a live mains or telephone installation. The printed part must not be the sole structural fastening."
+    ]
+  },
   "print": {
     "recommended_material": "PETG",
     "material_note": "Non-carbon-filled PETG, white suggested (design README).",

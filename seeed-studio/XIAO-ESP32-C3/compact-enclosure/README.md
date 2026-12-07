@@ -46,6 +46,41 @@ Use non-conductive, unfilled PETG. The PCB is dropped into a cradle and retained
 - Attach the FPC antenna to the lid, allow coax slack for opening and do not pinch it. Check wireless performance, heating and retention with the intended wiring.
 - Remove power before assembly/service. Indoor SELV/low-voltage only; no mains, no IP rating, no fire rating or security certification. Not a battery enclosure. No wall mounting on this compact variant.
 
+<!-- BEGIN GENERATED BOM -->
+## Bill of materials (BOM)
+
+The bill of materials is mandatory for every design. It is generated from `model.json` and lists nominal selections taken from the design documentation and CAD. **No item has been physically verified.** A complete BOM is not evidence of fit, retention or safety.
+
+**4 item(s) are marked Unconfirmed:** their specification, length, dimensions or quantity are not established. Check them on the real parts before buying or assembling.
+
+### Printed parts
+
+| Part | Qty | Note |
+| --- | ---: | --- |
+| base | 1 |  |
+| lid | 1 |  |
+
+### Required components
+
+| ID | Item | Type | Qty | Specification | When needed | Confirmation |
+| --- | --- | --- | ---: | --- | --- | --- |
+| `lid-screws` | Lid screws | Fastener | 4 | Pan-head plastic-thread screws, nominal 2.5 × 8 mm; Ø2.8 mm lid holes, Ø2.1 mm blind pilots 7 mm deep. No metal inserts. | always | **Unconfirmed (specification):** Provisional choice (README). Verify the screw manufacturer's pilot recommendation and the actual head and length. |
+| `xiao-esp32-c3` | Seeed Studio XIAO ESP32-C3 | Host device | 1 | Bare PCB without installed pin headers, nominal 21 × 17.8 mm; held by the cradle and the lid posts, no PCB screws. | always | **Unconfirmed (dimensions):** PCB thickness 1.6 mm is assumed. |
+| `fpc-antenna` | FPC antenna | Host device | 1 | 2.4 GHz FPC antenna, 40 × 20 mm reference variant, attached inside the lid (target zone 42 × 22 mm). | always | **Unconfirmed (compatibility):** Actual antenna, coax routing and RF performance not verified. |
+| `antenna-adhesive` | Nonconductive adhesive for the antenna | Installation material | as required | Suitable nonconductive adhesive to attach the FPC antenna inside the lid. | always | **Unconfirmed (quantity, specification):** Amount and product not specified. |
+
+### Optional components
+
+None.
+
+### Dependencies on other designs in this repository
+
+None.
+
+- Power supplies, data cables and boot media are operational accessories and are not part of this mechanical BOM.
+- No wall or rail mounting on this compact variant.
+<!-- END GENERATED BOM -->
+
 <!-- BEGIN GENERATED PRINT INFO -->
 ## Print information
 

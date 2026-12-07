@@ -57,6 +57,47 @@ Assembly axes: X along rail, Y across rail, Z toward rail. Equipment face Z=0; r
 
 Non-conductive, unfilled PETG; 0.4 mm nozzle, 0.20 mm layer height, 5 walls, 40–60% infill. Both STLs are exported on their sides, hook cross-section in layer plane. Use a brim for the narrow jaw. No large support regions designed; verify horizontal small bores and nut recesses in slicer, use support only if required. Test dimensional compensation, layer adhesion, and screw fit. Do not assume filament flame or temperature ratings from PETG designation.
 
+<!-- BEGIN GENERATED BOM -->
+## Bill of materials (BOM)
+
+The bill of materials is mandatory for every design. It is generated from `model.json` and lists nominal selections taken from the design documentation and CAD. **No item has been physically verified.** A complete BOM is not evidence of fit, retention or safety.
+
+**3 item(s) are marked Unconfirmed:** their specification, length, dimensions or quantity are not established. Check them on the real parts before buying or assembling.
+
+### Printed parts
+
+| Part | Qty | Note |
+| --- | ---: | --- |
+| base | 1 |  |
+| jaw | 1 |  |
+
+### Required components
+
+| ID | Item | Type | Qty | Specification | When needed | Confirmation |
+| --- | --- | --- | ---: | --- | --- | --- |
+| `clamp-screws` | Clamp screws, M3 × 12 | Fastener | 2 | M3 × 12 mm machine screws (length under head) through Ø3.4 mm holes and the 3.4 × 12 mm jaw slots, inserted from the equipment side. | always | Nominal; not physically verified |
+| `clamp-washers` | Clamp washers, M3 | Fastener | 2 | M3 washers, approximately 0.5 mm thick. | always | Nominal; not physically verified |
+| `clamp-nuts` | Clamp nuts, M3 | Fastener | 2 | Standard M3 hex nuts, nominal 5.5 mm across flats × 2.4 mm, in the rear jaw tracks (5.8 × 16 × 2.6 mm). | always | Nominal; not physically verified |
+| `equipment-mounting-screws` | Equipment mounting screws, M3 countersunk | Fastener | 2 | M3 countersunk machine screws through the Ø3.4 mm holes (head recess approx. Ø6.5 mm) at 24 mm pitch; heads flush or below the rail-facing surface. | always | **Unconfirmed (length, head):** Length depends on the equipment and its nut/thread arrangement; verify the countersink match. |
+| `din-rail` | TH35/7.5 rail | Installation material | 1 | TH35/7.5 rail, nominal 1 mm sheet; length depends on the installation. Thicker flanges and TH35/15 are not verified. | always | Nominal; not physically verified |
+
+### Optional components
+
+| ID | Item | Type | Qty | Specification | When needed | Confirmation |
+| --- | --- | --- | ---: | --- | --- | --- |
+| `equipment-mating-hardware` | Equipment-side nuts or backing | Fastener | as required | Suitable backing, M3 nuts or enclosure bosses for the equipment mounting screws. | always | **Unconfirmed (quantity, specification):** Depends on the mounted equipment. |
+| `end-stops` | Rail end stops | Installation material | as required | End stops suited to the rail, to prevent sliding along it. | Where required, particularly on vertical rails | **Unconfirmed (quantity, specification):** Depends on the installation. |
+
+### Dependencies on other designs in this repository
+
+None.
+
+Used by:
+- [DIN Rail Enclosure V1](../../../espressif/ESP32-DevKitC-V4/din-rail-enclosure/README.md) (`espressif-esp32-devkitc-v4-din-rail-enclosure`), required. It replaces `equipment-mounting-screws`, `equipment-mating-hardware` of this BOM with its own hardware.
+
+- No load or torque rating. Not for energized mains cabinets.
+<!-- END GENERATED BOM -->
+
 <!-- BEGIN GENERATED PRINT INFO -->
 ## Print information
 

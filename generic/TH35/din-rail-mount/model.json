@@ -64,6 +64,98 @@
       }
     }
   ],
+  "bom": {
+    "printed_parts": [
+      {
+        "part": "base",
+        "quantity": 1
+      },
+      {
+        "part": "jaw",
+        "quantity": 1
+      }
+    ],
+    "required": [
+      {
+        "id": "clamp-screws",
+        "name": "Clamp screws, M3 × 12",
+        "type": "fastener",
+        "quantity": 2,
+        "specification": "M3 × 12 mm machine screws (length under head) through Ø3.4 mm holes and the 3.4 × 12 mm jaw slots, inserted from the equipment side.",
+        "source": "README.md"
+      },
+      {
+        "id": "clamp-washers",
+        "name": "Clamp washers, M3",
+        "type": "fastener",
+        "quantity": 2,
+        "specification": "M3 washers, approximately 0.5 mm thick.",
+        "source": "README.md"
+      },
+      {
+        "id": "clamp-nuts",
+        "name": "Clamp nuts, M3",
+        "type": "fastener",
+        "quantity": 2,
+        "specification": "Standard M3 hex nuts, nominal 5.5 mm across flats × 2.4 mm, in the rear jaw tracks (5.8 × 16 × 2.6 mm).",
+        "source": "README.md"
+      },
+      {
+        "id": "equipment-mounting-screws",
+        "name": "Equipment mounting screws, M3 countersunk",
+        "type": "fastener",
+        "quantity": 2,
+        "specification": "M3 countersunk machine screws through the Ø3.4 mm holes (head recess approx. Ø6.5 mm) at 24 mm pitch; heads flush or below the rail-facing surface.",
+        "unconfirmed": [
+          "length",
+          "head"
+        ],
+        "unconfirmed_note": "Length depends on the equipment and its nut/thread arrangement; verify the countersink match.",
+        "source": "README.md"
+      },
+      {
+        "id": "din-rail",
+        "name": "TH35/7.5 rail",
+        "type": "installation-material",
+        "quantity": 1,
+        "specification": "TH35/7.5 rail, nominal 1 mm sheet; length depends on the installation. Thicker flanges and TH35/15 are not verified.",
+        "source": "README.md"
+      }
+    ],
+    "optional": [
+      {
+        "id": "equipment-mating-hardware",
+        "name": "Equipment-side nuts or backing",
+        "type": "fastener",
+        "quantity": "as-required",
+        "specification": "Suitable backing, M3 nuts or enclosure bosses for the equipment mounting screws.",
+        "unconfirmed": [
+          "quantity",
+          "specification"
+        ],
+        "unconfirmed_note": "Depends on the mounted equipment.",
+        "source": "README.md"
+      },
+      {
+        "id": "end-stops",
+        "name": "Rail end stops",
+        "type": "installation-material",
+        "quantity": "as-required",
+        "specification": "End stops suited to the rail, to prevent sliding along it.",
+        "condition": "Where required, particularly on vertical rails",
+        "unconfirmed": [
+          "quantity",
+          "specification"
+        ],
+        "unconfirmed_note": "Depends on the installation.",
+        "source": "README.md"
+      }
+    ],
+    "model_dependencies": [],
+    "notes": [
+      "No load or torque rating. Not for energized mains cabinets."
+    ]
+  },
   "print": {
     "recommended_material": "PETG",
     "material_note": "Non-conductive, unfilled PETG (design README).",
