@@ -45,7 +45,7 @@ Non-carbon-filled PETG (white suggested), 0.20 mm layers, 5 perimeters, 40% infi
 <!-- BEGIN GENERATED BOM -->
 ## Bill of materials (BOM)
 
-The bill of materials is mandatory for every design. It is generated from `model.json` and lists nominal selections taken from the design documentation and CAD. **No item has been physically verified.** A complete BOM is not evidence of fit, retention or safety.
+The bill of materials is mandatory for every design. It is generated from `model.json` and lists nominal selections taken from the design documentation and CAD. Mechanical components and operating accessories are listed separately. **No item has been physically verified.** Specifications without an Unconfirmed marker are nominal design recommendations, not physically validated selections. A complete BOM is not evidence of fit, retention or safety.
 
 **7 item(s) are marked Unconfirmed:** their specification, length, dimensions or quantity are not established. Check them on the real parts before buying or assembling.
 
@@ -61,8 +61,7 @@ The bill of materials is mandatory for every design. It is generated from `model
 | --- | --- | --- | ---: | --- | --- | --- |
 | `lower-box-screw` | Device-box screw, lower position | Fastener | 1 | Screw matching the device-box thread, through the Ø4.2 mm hole with nominal Ø8 mm countersink in the 4 mm plate at Y=15 mm. | Vertically oriented 60 mm device box (documented configuration) | **Unconfirmed (specification, length, head):** Thread, head and length depend on the actual box and are not specified by the design. |
 | `shared-box-screw` | Shared upper device-box screw | Fastener | 1 | Passes through the original lower housing fixing (tamper segment) and the adapter's Ø4.2 mm clearance hole (no countersink) at Y=75 mm into the box. | Vertically oriented 60 mm device box (documented configuration) | **Unconfirmed (specification, diameter, length, compatibility):** No screw size is fixed. It must fit the original 3 mm housing slot and the box thread, and the tamper segment must stay effective; not verified. |
-| `upper-wall-screw` | Upper housing wall screw | Fastener | 1 | Through the original upper housing fixing and the hidden 4.2 × 9 mm adapter slot at Y=155 mm into a suitable wall anchor. | always | **Unconfirmed (specification, length, head):** Select for the original housing slot, head clearance and substrate; not specified. |
-| `upper-wall-anchor` | Wall anchor for the upper housing screw | Installation material | 1 | Suitable wall anchor for the upper housing screw and the substrate. | always | **Unconfirmed (specification):** Depends on substrate and screw; not specified. |
+| `upper-wall-screw` | Upper housing wall screw | Fastener | 1 | Through the original upper housing fixing and the hidden 4.2 × 9 mm adapter slot at Y=155 mm, into the substrate (and into a wall plug where the substrate requires one). | Always required (upper housing fixing of the original JA-112R). | **Unconfirmed (specification, length, head):** Select for the original housing slot, head clearance and substrate; not specified. |
 | `ja112r-housing` | Jablotron JA-112R in PLV-JA111R housing | Host device | 1 | Intact original housing (nominal 43 × 160 × 23 mm); both original mounting points used. Never enlarge or bypass the original tamper feature. | always | **Unconfirmed (dimensions):** Housing hole pitch: the calculated 80 mm conflicts with a separately reported 82 mm; check on the actual device. |
 | `device-box` | Flush-mounted device box | Installation material | 1 | Existing disconnected low-voltage flush-mounted device box (for example a former TAE outlet) with 60 mm fixing pitch. | always | **Unconfirmed (dimensions, compatibility):** The 60 mm box screw spacing is assumed, not measured. No universal box compatibility is claimed. |
 
@@ -70,13 +69,21 @@ The bill of materials is mandatory for every design. It is generated from `model
 
 | ID | Item | Type | Qty | Specification | When needed | Confirmation |
 | --- | --- | --- | ---: | --- | --- | --- |
+| `upper-wall-anchor` | Wall plug for the upper housing screw | Installation material | 1 | Suitable wall plug for the upper housing screw and the substrate. | Only where the substrate requires an anchor for the upper housing screw. | **Unconfirmed (specification):** Depends on substrate and screw; no size is specified. |
 | `horizontal-box-screws` | Device-box screws, horizontal positions | Fastener | 2 | Screws matching the box thread through the Ø4.2 mm holes with nominal Ø8 mm countersink at X=±30 mm, Y=45 mm. | Additional horizontal box fixing | **Unconfirmed (specification, length, compatibility):** Additional option only, not a guarantee of compatibility. A horizontal-only box has no shared upper anchor: an independent lower housing fixing must be designed and verified before use. |
+
+### Operating accessories
+
+Power supplies, connection cables, memory cards and similar accessories, listed separately from the mechanical assembly. They are not required to print or assemble the parts.
+
+None.
 
 ### Dependencies on other designs in this repository
 
 None.
 
 - Use only a disconnected low-voltage box, not a live mains or telephone installation. The printed part must not be the sole structural fastening.
+- The original Jablotron housing tamper function must stay effective. Never enlarge or bypass the original tamper feature. Select the shared upper box screw so that the tamper segment remains effective.
 <!-- END GENERATED BOM -->
 
 <!-- BEGIN GENERATED PRINT INFO -->

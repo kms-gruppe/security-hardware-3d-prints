@@ -568,7 +568,7 @@ def _bom_quantity(value) -> str:
 def _bom_confirmation(item: dict) -> str:
     unconfirmed = item.get("unconfirmed")
     if not unconfirmed:
-        return "Nominal; not physically verified"
+        return "Nominal design recommendation; not physically verified"
     return f"**Unconfirmed ({', '.join(unconfirmed)}):** {item['unconfirmed_note']}"
 
 
@@ -588,9 +588,12 @@ def _bom_item_rows(items: list[dict]) -> list[str]:
     return rows
 
 
-def bom_items(data: dict) -> list[dict]:
+def bom_items(data: dict, *, mechanical_only: bool = False) -> list[dict]:
     bom = data.get("bom") or {}
-    return [*bom.get("required", []), *bom.get("optional", [])]
+    items = [*bom.get("required", []), *bom.get("optional", [])]
+    if not mechanical_only:
+        items.extend(bom.get("operating_accessories", []))
+    return items
 
 
 def render_bom(design: Design, designs: list[Design], root: Path) -> str:
@@ -602,7 +605,8 @@ def render_bom(design: Design, designs: list[Design], root: Path) -> str:
         "## Bill of materials (BOM)",
         "",
         "The bill of materials is mandatory for every design. It is generated from `model.json` and lists nominal selections taken from the design documentation and CAD. "
-        "**No item has been physically verified.** A complete BOM is not evidence of fit, retention or safety.",
+        "Mechanical components and operating accessories are listed separately. "
+        "**No item has been physically verified.** Specifications without an Unconfirmed marker are nominal design recommendations, not physically validated selections. A complete BOM is not evidence of fit, retention or safety.",
         "",
     ]
     if unconfirmed:
@@ -614,6 +618,14 @@ def render_bom(design: Design, designs: list[Design], root: Path) -> str:
     for part in bom["printed_parts"]:
         lines.append(f"| {part['part']} | {part['quantity']} | {_cell(part.get('note', ''))} |")
     lines += ["", "### Required components", "", *_bom_item_rows(bom["required"]), "", "### Optional components", "", *_bom_item_rows(bom["optional"]), ""]
+    lines += [
+        "### Operating accessories",
+        "",
+        "Power supplies, connection cables, memory cards and similar accessories, listed separately from the mechanical assembly. They are not required to print or assemble the parts.",
+        "",
+        *_bom_item_rows(bom.get("operating_accessories") or []),
+        "",
+    ]
     lines += ["### Dependencies on other designs in this repository", ""]
     dependencies = bom["model_dependencies"]
     if not dependencies:
@@ -687,7 +699,21 @@ def check_bom(design: Design, designs: list[Design]) -> list[str]:
         if target.data["status"] == "superseded":
             problems.append(f"{design.id} bom depends on the superseded design {target_id}")
         target_items = {item["id"] for item in bom_items(target.data)}
-        for excluded in dep.get("excluded_items", []):
-            if excluded not in target_items:
-                problems.append(f"{design.id} bom excludes {excluded}, which is not an item of {target_id}")
+        excluded = set(dep.get("excluded_items", []))
+        for item_id in excluded:
+            if item_id not in target_items:
+                problems.append(f"{design.id} bom excludes {item_id}, which is not an item of {target_id}")
+        overlap = sorted(({item["id"] for item in bom_items(data)} & target_items) - excluded)
+        if overlap:
+            problems.append(
+                f"{design.id} bom also lists {overlap}, which already belong to {target_id} and are not in excluded_items; that would count them twice"
+            )
+    for item in [*bom.get("required", []), *bom.get("optional", [])]:
+        if item.get("type") == "accessory":
+            problems.append(
+                f"{design.id} bom item {item['id']} has type accessory; operating accessories belong in operating_accessories, not in the mechanical lists"
+            )
+    for item in bom.get("operating_accessories") or []:
+        if item.get("type") != "accessory":
+            problems.append(f"{design.id} operating accessory {item['id']} must have type accessory")
     return problems

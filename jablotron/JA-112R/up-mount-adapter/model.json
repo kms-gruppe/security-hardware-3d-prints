@@ -69,26 +69,15 @@
         "name": "Upper housing wall screw",
         "type": "fastener",
         "quantity": 1,
-        "specification": "Through the original upper housing fixing and the hidden 4.2 × 9 mm adapter slot at Y=155 mm into a suitable wall anchor.",
+        "specification": "Through the original upper housing fixing and the hidden 4.2 × 9 mm adapter slot at Y=155 mm, into the substrate (and into a wall plug where the substrate requires one).",
         "unconfirmed": [
           "specification",
           "length",
           "head"
         ],
         "unconfirmed_note": "Select for the original housing slot, head clearance and substrate; not specified.",
-        "source": "README.md"
-      },
-      {
-        "id": "upper-wall-anchor",
-        "name": "Wall anchor for the upper housing screw",
-        "type": "installation-material",
-        "quantity": 1,
-        "specification": "Suitable wall anchor for the upper housing screw and the substrate.",
-        "unconfirmed": [
-          "specification"
-        ],
-        "unconfirmed_note": "Depends on substrate and screw; not specified.",
-        "source": "README.md"
+        "source": "README.md",
+        "condition": "Always required (upper housing fixing of the original JA-112R)."
       },
       {
         "id": "ja112r-housing",
@@ -118,6 +107,19 @@
     ],
     "optional": [
       {
+        "id": "upper-wall-anchor",
+        "name": "Wall plug for the upper housing screw",
+        "type": "installation-material",
+        "quantity": 1,
+        "specification": "Suitable wall plug for the upper housing screw and the substrate.",
+        "unconfirmed": [
+          "specification"
+        ],
+        "unconfirmed_note": "Depends on substrate and screw; no size is specified.",
+        "source": "README.md",
+        "condition": "Only where the substrate requires an anchor for the upper housing screw."
+      },
+      {
         "id": "horizontal-box-screws",
         "name": "Device-box screws, horizontal positions",
         "type": "fastener",
@@ -135,8 +137,10 @@
     ],
     "model_dependencies": [],
     "notes": [
-      "Use only a disconnected low-voltage box, not a live mains or telephone installation. The printed part must not be the sole structural fastening."
-    ]
+      "Use only a disconnected low-voltage box, not a live mains or telephone installation. The printed part must not be the sole structural fastening.",
+      "The original Jablotron housing tamper function must stay effective. Never enlarge or bypass the original tamper feature. Select the shared upper box screw so that the tamper segment remains effective."
+    ],
+    "operating_accessories": []
   },
   "print": {
     "recommended_material": "PETG",

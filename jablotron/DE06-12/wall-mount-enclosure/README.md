@@ -39,9 +39,9 @@ Unfilled PETG for unpowered prototypes, 1.75 mm filament, 0.4 mm nozzle, 0.20 mm
 <!-- BEGIN GENERATED BOM -->
 ## Bill of materials (BOM)
 
-The bill of materials is mandatory for every design. It is generated from `model.json` and lists nominal selections taken from the design documentation and CAD. **No item has been physically verified.** A complete BOM is not evidence of fit, retention or safety.
+The bill of materials is mandatory for every design. It is generated from `model.json` and lists nominal selections taken from the design documentation and CAD. Mechanical components and operating accessories are listed separately. **No item has been physically verified.** Specifications without an Unconfirmed marker are nominal design recommendations, not physically validated selections. A complete BOM is not evidence of fit, retention or safety.
 
-**7 item(s) are marked Unconfirmed:** their specification, length, dimensions or quantity are not established. Check them on the real parts before buying or assembling.
+**4 item(s) are marked Unconfirmed:** their specification, length, dimensions or quantity are not established. Check them on the real parts before buying or assembling.
 
 ### Printed parts
 
@@ -54,19 +54,25 @@ The bill of materials is mandatory for every design. It is generated from `model
 
 | ID | Item | Type | Qty | Specification | When needed | Confirmation |
 | --- | --- | --- | ---: | --- | --- | --- |
-| `cover-screws` | Side cover screws | Fastener | 2 | Screws for the two side bores: Ø2.2 mm pilots in the base bosses, Ø3 mm clearance holes in the 2 mm cover wall. | always | **Unconfirmed (specification, length, head):** Screw type and length are not specified in the design documentation. A Ø2.5 × 6 mm pan-head thread-forming screw for plastic has been proposed but is not confirmed. Check engagement and protrusion. |
-| `wall-screws` | Wall screws, countersunk | Fastener | 2 | Countersunk wall screws through the Ø4.2 mm holes with Ø8.2 mm head countersink in the 3 mm base, at (-19,-38) and (19,38) mm. | always | **Unconfirmed (diameter, length):** Nominal Ø4 mm is inferred from the Ø4.2 mm hole. Length and type depend on the substrate and are not specified. |
-| `de06-12-module` | Jablotron DE06-12 power adapter | Host device | 1 | Intact, unmodified factory module (nominal 50 × 48 × 25 mm) with its original cord and plug. Do not alter or drill. | always | Nominal; not physically verified |
+| `cover-screws` | Side cover screws | Fastener | 2 | Nominal design recommendation: Ø2.5 × 6 mm pan-head thread-forming screws for plastics, for the two side bores (Ø2.2 mm pilots in the base bosses, Ø3 mm clearance in the 2 mm cover wall). CAD has two side-screw bosses and two cover clearance holes. | always | Nominal design recommendation; not physically verified |
+| `wall-screws` | Wall screws, countersunk | Fastener | 2 | Nominal design recommendation: 4 × 30 mm countersunk screws, as a reference combination with 6 mm wall plugs for suitable masonry. CAD: Ø4.2 mm through holes with Ø8.2 mm head countersink, at (−19,−38) and (19,38) mm. | Wall mounting; the actual fastener always depends on the substrate. | Nominal design recommendation; not physically verified |
+| `de06-12-module` | Jablotron DE06-12 power adapter | Host device | 1 | Intact, unmodified factory module (nominal 50 × 48 × 25 mm) with its original cord and plug. Do not alter or drill. | always | Nominal design recommendation; not physically verified |
 
 ### Optional components
 
 | ID | Item | Type | Qty | Specification | When needed | Confirmation |
 | --- | --- | --- | ---: | --- | --- | --- |
-| `wall-anchors` | Wall anchors | Installation material | 2 | Anchors matching the wall screws and the substrate. | Where the substrate requires anchors | **Unconfirmed (specification):** Depends on substrate; not specified. |
-| `module-screws` | Module screws, M3 | Fastener | 2 | M3 machine screws through the original diagonal module holes and the Ø3.6 × 8.6 mm base slots. | Optional M3 attachment of the original module | **Unconfirmed (length, position):** Length depends on the original housing, base support and nut stack. Slot centres (-12,-21) and (12,21) mm are photo-derived estimates and not verified. |
+| `wall-anchors` | Wall plugs, 6 mm | Installation material | 2 | Nominal design recommendation: 6 mm wall plugs, the reference combination with the 4 × 30 mm countersunk wall screws for suitable masonry. | Where the substrate requires anchors; wall fastening always depends on the substrate. | Nominal design recommendation; not physically verified |
+| `module-screws` | Module screws, M3 | Fastener | 2 | M3 machine screws through the original diagonal module holes and the Ø3.6 × 8.6 mm base slots. | Optional M3 attachment of the original module | **Unconfirmed (length, position):** Screw length stays unconfirmed (depends on the original housing, base support and nut stack). Slot centres (−12,−21) and (12,21) mm are photo-derived estimates and not verified. |
 | `module-nuts` | Module nuts, M3 | Fastener | 2 | M3 hex nuts in the rear nut channels (5.8 × 12 × 2.6 mm nominal). | Optional M3 attachment of the original module | **Unconfirmed (dimensions):** Nut size is not stated in the design documentation (standard M3, nominal 5.5 mm across flats × 2.4 mm assumed). Fit in the channels and no rear protrusion not verified. |
 | `cable-saddle` | Cable saddle | Hardware | 1 | Separately selected suitable cable saddle for the slots at Y=-37 mm, X=±6.5 to ±10 mm (nominal pitch 13–20 mm, Ø3.4 mm slots). | Only if a qualified installer selects a suitable clamp | **Unconfirmed (specification, compatibility):** Mounting interface only, not a supplied or tested strain relief. Do not clamp the moulded factory boot or pinch the cord. |
 | `cable-saddle-fasteners` | Cable saddle fasteners | Fastener | 2 | Fasteners for the selected saddle through the Ø3.4 mm slots (rear countersink Ø6.6 mm in CAD). | Only with a cable saddle | **Unconfirmed (specification, length):** Type and length depend on the selected saddle; no protrusion against wall or cord. Not specified. |
+
+### Operating accessories
+
+Power supplies, connection cables, memory cards and similar accessories, listed separately from the mechanical assembly. They are not required to print or assemble the parts.
+
+None.
 
 ### Dependencies on other designs in this repository
 
@@ -74,6 +80,7 @@ None.
 
 - Unpowered mechanical fit prototype only. This BOM does not imply approval for powered use; cord routing, clamp selection, cable capacity and thermal behaviour remain unverified.
 - Alternative to the Wall-Mount Enclosure with Cable Storage V1, not a set; no shared hardware.
+- Newly stated fastener and plug sizes are nominal design recommendations, not physically validated.
 <!-- END GENERATED BOM -->
 
 <!-- BEGIN GENERATED PRINT INFO -->

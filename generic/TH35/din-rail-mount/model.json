@@ -154,7 +154,8 @@
     "model_dependencies": [],
     "notes": [
       "No load or torque rating. Not for energized mains cabinets."
-    ]
+    ],
+    "operating_accessories": []
   },
   "print": {
     "recommended_material": "PETG",

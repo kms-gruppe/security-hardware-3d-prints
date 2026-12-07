@@ -82,13 +82,7 @@
         "name": "Side cover screws",
         "type": "fastener",
         "quantity": 4,
-        "specification": "Screws for the four side bores: Ø2.2 mm pilots in the base bosses, Ø3 mm clearance holes in the 2 mm cover wall.",
-        "unconfirmed": [
-          "specification",
-          "length",
-          "head"
-        ],
-        "unconfirmed_note": "Screw type and length pending fit verification (README). A Ø2.5 × 6 mm pan-head thread-forming screw for plastic has been proposed but is not confirmed. The side bosses are 5 mm wide in CAD (compact V2: 6.6 mm), so check engagement and protrusion.",
+        "specification": "Nominal design recommendation: Ø2.5 × 6 mm pan-head thread-forming screws for plastics, for the four side bores (Ø2.2 mm pilots in the base bosses, Ø3 mm clearance in the 2 mm cover wall). CAD has four side-screw bosses and four cover clearance holes. The side bosses are 5 mm wide (compact V2: 6.6 mm); check engagement and protrusion.",
         "source": "README.md, cad/enclosure.scad"
       },
       {
@@ -96,13 +90,9 @@
         "name": "Wall screws, countersunk",
         "type": "fastener",
         "quantity": 2,
-        "specification": "Countersunk wall screws through the Ø4.2 mm holes with nominal Ø8.2 mm head clearance, at (-19,-66) and (+19,+66) mm.",
-        "unconfirmed": [
-          "diameter",
-          "length"
-        ],
-        "unconfirmed_note": "Nominal Ø4 mm is inferred from the Ø4.2 mm hole. Length and type depend on the substrate and are not specified.",
-        "source": "README.md"
+        "specification": "Nominal design recommendation: 4 × 30 mm countersunk screws, as a reference combination with 6 mm wall plugs for suitable masonry. CAD: Ø4.2 mm through holes with nominal Ø8.2 mm head clearance, at (−19,−66) and (+19,+66) mm.",
+        "source": "README.md",
+        "condition": "Wall mounting; the actual fastener always depends on the substrate."
       },
       {
         "id": "de06-12-module",
@@ -116,15 +106,11 @@
     "optional": [
       {
         "id": "wall-anchors",
-        "name": "Wall anchors",
+        "name": "Wall plugs, 6 mm",
         "type": "installation-material",
         "quantity": 2,
-        "specification": "Anchors matching the wall screws and the substrate.",
-        "condition": "Where the substrate requires anchors",
-        "unconfirmed": [
-          "specification"
-        ],
-        "unconfirmed_note": "Depends on substrate; not specified.",
+        "specification": "Nominal design recommendation: 6 mm wall plugs, the reference combination with the 4 × 30 mm countersunk wall screws for suitable masonry.",
+        "condition": "Where the substrate requires anchors; wall fastening always depends on the substrate.",
         "source": "README.md"
       },
       {
@@ -138,7 +124,7 @@
           "length",
           "position"
         ],
-        "unconfirmed_note": "Length depends on the original housing, base support and nut stack. Slot centres (-12,+16) and (+12,+58) mm are inherited photo-derived estimates and not verified.",
+        "unconfirmed_note": "Screw length stays unconfirmed (depends on the original housing, base support and nut stack). Slot centres (−12,+16) and (+12,+58) mm are inherited photo-derived estimates and not verified.",
         "source": "README.md"
       },
       {
@@ -186,8 +172,10 @@
     "model_dependencies": [],
     "notes": [
       "Unpowered mechanical fit prototype only. This BOM does not imply approval for powered use; cord routing, clamp selection, cable capacity and thermal behaviour remain unverified.",
-      "Alternative to the compact Wall-Mount Enclosure V2, not a set; no shared hardware."
-    ]
+      "Alternative to the compact Wall-Mount Enclosure V2, not a set; no shared hardware.",
+      "Newly stated fastener and plug sizes are nominal design recommendations, not physically validated."
+    ],
+    "operating_accessories": []
   },
   "print": {
     "recommended_material": "PETG",

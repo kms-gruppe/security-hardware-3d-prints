@@ -159,15 +159,11 @@
       },
       {
         "id": "wall-spacers",
-        "name": "Nonconductive spacers, 5 mm",
+        "name": "Non-conductive wall spacers, 5 mm",
         "type": "hardware",
         "quantity": 4,
-        "specification": "Separate nonconductive spacers, 5 mm high, behind the mounting ears to keep the bottom vents clear. Not supplied as printed parts.",
+        "specification": "Nominal design recommendation: non-conductive spacers, outside diameter 10 mm, bore 4.5 mm, height 5 mm, behind the mounting ears to keep the bottom vents clear. Not supplied as printed parts. The 4.5 mm bore matches the Ø4.5 mm ear holes (CAD ear_hole) and the nominal 4 mm wall screws; spacer height matches the documented 5 mm ventilation gap.",
         "condition": "Wall mounting (needed in that configuration)",
-        "unconfirmed": [
-          "dimensions"
-        ],
-        "unconfirmed_note": "Bore and outer diameter are not specified; select to fit the wall screw. Vent clearance not verified.",
         "source": "README.md, cad/enclosure.scad"
       },
       {
@@ -186,23 +182,46 @@
       },
       {
         "id": "adhesive-feet",
-        "name": "Nonconductive adhesive feet",
+        "name": "Self-adhesive rubber feet, Ø8 × 5 mm",
         "type": "hardware",
-        "quantity": "as-required",
-        "specification": "Nonconductive adhesive feet that keep the bottom vents clear.",
+        "quantity": 4,
+        "specification": "Nominal design recommendation: four self-adhesive rubber feet, Ø8 × 5 mm, to keep the bottom vents clear in desk use.",
         "condition": "Desk use",
-        "unconfirmed": [
-          "quantity",
-          "dimensions"
-        ],
-        "unconfirmed_note": "Number and height not specified in the design documentation.",
         "source": "README.md"
       }
     ],
     "model_dependencies": [],
     "notes": [
-      "Power supplies, data cables and boot media are operational accessories and are not part of this mechanical BOM.",
-      "No HAT, NVMe or TH35 compatibility is claimed."
+      "No HAT, NVMe or TH35 compatibility is claimed.",
+      "Newly stated foot and spacer sizes are nominal design recommendations, not physically validated."
+    ],
+    "operating_accessories": [
+      {
+        "id": "usb-c-power-supply",
+        "name": "USB-C power supply",
+        "type": "accessory",
+        "quantity": 1,
+        "specification": "A USB-C power supply suitable for Raspberry Pi 5, used with the enclosure's USB-C opening. The design documentation requires appropriate low-voltage equipment and does not name a particular supply.",
+        "purpose": "Power the hosted Raspberry Pi 5.",
+        "unconfirmed": [
+          "specification"
+        ],
+        "unconfirmed_note": "No particular wattage, connector overmold or cable is specified. Plug clearance through the USB-C opening is not verified.",
+        "source": "README.md (USB-C cutout; appropriate low-voltage equipment)"
+      },
+      {
+        "id": "boot-media",
+        "name": "Boot media (microSD)",
+        "type": "accessory",
+        "quantity": 1,
+        "specification": "A microSD card or other boot media used with the enclosure's microSD slot and floor finger relief. The design claims no HAT or NVMe compatibility, so an SSD is not a documented accessory.",
+        "purpose": "Boot and store the hosted Raspberry Pi 5.",
+        "unconfirmed": [
+          "specification"
+        ],
+        "unconfirmed_note": "Capacity, speed class and the actual card/slot fit are not specified or verified.",
+        "source": "README.md (microSD slot; no NVMe compatibility claimed)"
+      }
     ]
   },
   "print": {

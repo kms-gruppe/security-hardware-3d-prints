@@ -38,7 +38,7 @@ Unfilled PETG, 1.75 mm filament, 0.4 mm nozzle, 0.20 mm layers, 4 walls, 30% inf
 <!-- BEGIN GENERATED BOM -->
 ## Bill of materials (BOM)
 
-The bill of materials is mandatory for every design. It is generated from `model.json` and lists nominal selections taken from the design documentation and CAD. **No item has been physically verified.** A complete BOM is not evidence of fit, retention or safety.
+The bill of materials is mandatory for every design. It is generated from `model.json` and lists nominal selections taken from the design documentation and CAD. Mechanical components and operating accessories are listed separately. **No item has been physically verified.** Specifications without an Unconfirmed marker are nominal design recommendations, not physically validated selections. A complete BOM is not evidence of fit, retention or safety.
 
 **9 item(s) are marked Unconfirmed:** their specification, length, dimensions or quantity are not established. Check them on the real parts before buying or assembling.
 
@@ -64,16 +64,25 @@ The bill of materials is mandatory for every design. It is generated from `model
 | --- | --- | --- | ---: | --- | --- | --- |
 | `wall-screws` | Wall screws | Fastener | 4 | Suitable nominal 4 mm wall screws through the Ø4.5 mm holes in the 4 mm mounting ears. | Wall mounting | **Unconfirmed (specification, length):** Type and length depend on the substrate and the 5 mm spacer stack; not specified. |
 | `wall-washers` | Washers for the wall screws | Fastener | 4 | Washers suited to the wall screws and the ears. | Wall mounting | **Unconfirmed (specification):** Not specified. |
-| `wall-spacers` | Nonconductive spacers, 5 mm | Hardware | 4 | Separate nonconductive spacers, 5 mm high, behind the mounting ears to keep the bottom vents clear. Not supplied as printed parts. | Wall mounting (needed in that configuration) | **Unconfirmed (dimensions):** Bore and outer diameter are not specified; select to fit the wall screw. Vent clearance not verified. |
+| `wall-spacers` | Non-conductive wall spacers, 5 mm | Hardware | 4 | Nominal design recommendation: non-conductive spacers, outside diameter 10 mm, bore 4.5 mm, height 5 mm, behind the mounting ears to keep the bottom vents clear. Not supplied as printed parts. The 4.5 mm bore matches the Ø4.5 mm ear holes (CAD ear_hole) and the nominal 4 mm wall screws; spacer height matches the documented 5 mm ventilation gap. | Wall mounting (needed in that configuration) | Nominal design recommendation; not physically verified |
 | `wall-anchors` | Wall anchors | Installation material | as required | Anchors as required by the substrate. | Wall mounting, where the substrate requires anchors | **Unconfirmed (quantity, specification):** Depends on substrate; up to one per wall screw. |
-| `adhesive-feet` | Nonconductive adhesive feet | Hardware | as required | Nonconductive adhesive feet that keep the bottom vents clear. | Desk use | **Unconfirmed (quantity, dimensions):** Number and height not specified in the design documentation. |
+| `adhesive-feet` | Self-adhesive rubber feet, Ø8 × 5 mm | Hardware | 4 | Nominal design recommendation: four self-adhesive rubber feet, Ø8 × 5 mm, to keep the bottom vents clear in desk use. | Desk use | Nominal design recommendation; not physically verified |
+
+### Operating accessories
+
+Power supplies, connection cables, memory cards and similar accessories, listed separately from the mechanical assembly. They are not required to print or assemble the parts.
+
+| ID | Item | Type | Qty | Specification | When needed | Confirmation |
+| --- | --- | --- | ---: | --- | --- | --- |
+| `usb-c-power-supply` | USB-C power supply | Operational accessory | 1 | A USB-C power supply suitable for Raspberry Pi 5, used with the enclosure's USB-C opening. The design documentation requires appropriate low-voltage equipment and does not name a particular supply. Purpose: Power the hosted Raspberry Pi 5. | always | **Unconfirmed (specification):** No particular wattage, connector overmold or cable is specified. Plug clearance through the USB-C opening is not verified. |
+| `boot-media` | Boot media (microSD) | Operational accessory | 1 | A microSD card or other boot media used with the enclosure's microSD slot and floor finger relief. The design claims no HAT or NVMe compatibility, so an SSD is not a documented accessory. Purpose: Boot and store the hosted Raspberry Pi 5. | always | **Unconfirmed (specification):** Capacity, speed class and the actual card/slot fit are not specified or verified. |
 
 ### Dependencies on other designs in this repository
 
 None.
 
-- Power supplies, data cables and boot media are operational accessories and are not part of this mechanical BOM.
 - No HAT, NVMe or TH35 compatibility is claimed.
+- Newly stated foot and spacer sizes are nominal design recommendations, not physically validated.
 <!-- END GENERATED BOM -->
 
 <!-- BEGIN GENERATED PRINT INFO -->
