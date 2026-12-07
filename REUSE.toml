@@ -28,8 +28,8 @@ path = [
 SPDX-FileCopyrightText = "2026 AEGIS Protect GmbH"
 SPDX-License-Identifier = "CERN-OHL-S-2.0"
 
-# The same applies to the Espressif ESP32-DevKitC V4, XIAO ESP32-C3 and TH35
-# designs. Their logo copies (cad/aegis-protect-logo-c.svg) are again
+# The same applies to the Espressif ESP32-DevKitC V4, Raspberry Pi 5, XIAO
+# ESP32-C3 and TH35 designs. Their logo copies (cad/aegis-protect-logo-c.svg) are again
 # deliberately not listed. THIRD_PARTY_NOTICES.md is original documentation;
 # no third-party files are bundled in these designs. The Jablotron block above
 # covers the DE06-12 designs, including their THIRD_PARTY_NOTICES.md.
@@ -59,6 +59,14 @@ path = [
     "espressif/**/cad/*.scad",
     "espressif/**/stl/*.stl",
     "espressif/**/images/*.png",
+    "raspberry-pi/**/README.md",
+    "raspberry-pi/**/CHANGELOG.md",
+    "raspberry-pi/**/VALIDATION.md",
+    "raspberry-pi/**/THIRD_PARTY_NOTICES.md",
+    "raspberry-pi/**/model.json",
+    "raspberry-pi/**/cad/*.scad",
+    "raspberry-pi/**/stl/*.stl",
+    "raspberry-pi/**/images/*.png",
 ]
 SPDX-FileCopyrightText = "2026 AEGIS Protect GmbH"
 SPDX-License-Identifier = "CERN-OHL-S-2.0"
