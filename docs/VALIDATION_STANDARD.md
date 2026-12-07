@@ -67,6 +67,18 @@ These figures are estimates for a generic printer described by the profile. Real
 
 Measured print values (`measured` in `model.json`) are recorded by a person after a real print, with the printer named. They are never computed.
 
+## Bill of materials
+
+The documentation check (`scripts/check_documentation.py`, the required `Documentation` check) verifies, for every design that is not superseded:
+
+1. `model.json` has a `bom` block that matches the schema.
+2. `printed_parts` names exactly the printable parts of the design.
+3. Item ids are unique, and every unconfirmed item carries a note.
+4. Every `model_dependencies` entry references an existing, current design in this repository, not the design itself, and every `excluded_items` entry exists in the referenced design's BOM.
+5. The generated "Bill of materials (BOM)" section of the README matches `model.json`.
+
+These are consistency checks of the documentation. They do not show that a listed screw fits, holds or is the right length. A BOM item stays nominal until a person has assembled the design with that part and recorded the result in `VALIDATION.md`. Physical assembly of the BOM is part of the physical test, never of the digital checks.
+
 ## What a passing check does not show
 
 A passing digital check does not show strength, screw fit, tamper behaviour, radio performance, fire performance or compliance with an installation standard. For intrusion-alarm accessories, the open questions include mechanical retention, removal tamper, housing tamper, service access, cable routing, material suitability, radio or bus impact, and the manufacturer's own requirements.

@@ -72,7 +72,7 @@ python3 scripts/slice_models.py --check
 python3 scripts/package_release.py --tag <id>-v<version> --output dist
 ```
 
-`--update` rewrites only the generated blocks: the model index in the root README and the "Print information" section in each design README. `slice_models.py --write` slices every committed STL and stores the estimates in `model.json`; `--check` recomputes them and fails on any difference. Neither changes an STL. `--check` on the build rebuilds into `reports/` and leaves committed STL files unchanged. `generate_previews.py --check` writes into `reports/previews/` and also requires the committed PNG to be a non-blank 1600 × 1200 image. Packaging refuses to overwrite an existing ZIP and does not call the GitHub API.
+`--update` rewrites only the generated blocks: the model index in the root README, and the "Bill of materials (BOM)" and "Print information" sections in each design README. `slice_models.py --write` slices every committed STL and stores the estimates in `model.json`; `--check` recomputes them and fails on any difference. Neither changes an STL. `--check` on the build rebuilds into `reports/` and leaves committed STL files unchanged. `generate_previews.py --check` writes into `reports/previews/` and also requires the committed PNG to be a non-blank 1600 × 1200 image. Packaging refuses to overwrite an existing ZIP and does not call the GitHub API.
 
 `reports/`, `dist/` and `.venv/` are local output.
 
@@ -84,7 +84,7 @@ python3 scripts/package_release.py --tag <id>-v<version> --output dist
 | --- | --- |
 | `build-openscad.yml` | Pinned OpenSCAD, geometry comparison, preview render, pinned PrusaSlicer recomputing the print estimates, artifacts |
 | `validate-stl.yml` | Mesh checks on the committed STL files |
-| `documentation-check.yml` | Documentation check on every pull request and on `main`, including the print-information freshness check (STL SHA-256, profile version and digest, slicer pin, input hash) |
+| `documentation-check.yml` | Documentation check on every pull request and on `main`, including the print-information freshness check (STL SHA-256, profile version and digest, slicer pin, input hash) and the bill of materials check (presence, printed parts, references to other designs, generated README section) |
 | `dependency-review.yml` | Dependency review on every pull request |
 | `release.yml` | Only for a tag that exactly matches `{id}-v{version}` in a `model.json`, and only when that commit is on `main`: rebuild and compare, validate, preview, ZIP with the committed STL, attach the ZIP and the committed STL files, draft GitHub Release |
 
@@ -101,14 +101,15 @@ Comparison tolerances and the mass calculation are specified in [`VALIDATION_STA
 5. Set `status` to `experimental` until physical evidence exists.
 6. Run the check, validation, build and preview commands.
 7. Add the `print` block to `model.json` (material, diameters, layer height, walls, infill, and per-part orientation and supports from the design documentation, with `measured` values `null`). Run `python3 scripts/slice_models.py --write` with the pinned PrusaSlicer.
-8. Add the `<!-- BEGIN GENERATED PRINT INFO -->` / `<!-- END GENERATED PRINT INFO -->` markers to the design README, then run `python3 scripts/check_documentation.py --update` so the README gains its print section and the root index gains one row and one preview.
-9. Do not add a second revision of the same design beside the first.
+8. Add the `bom` block to `model.json` as described in [DESIGN_STANDARD.md](DESIGN_STANDARD.md#bill-of-materials): printed parts, required and optional components, dependencies on other designs by `model_id`, and unknown or unconfirmed values flagged as `unconfirmed` with a note.
+9. Add the `<!-- BEGIN GENERATED BOM -->` / `<!-- END GENERATED BOM -->` and `<!-- BEGIN GENERATED PRINT INFO -->` / `<!-- END GENERATED PRINT INFO -->` markers to the design README, then run `python3 scripts/check_documentation.py --update` so the README gains its BOM and print sections and the root index gains one row and one preview.
+10. Do not add a second revision of the same design beside the first.
 
 ## Publish a revision
 
 1. Change the OpenSCAD source. Do not bump the revision only because scripts or documents changed.
 2. When the geometry changes, increase `revision` and `version`, rename the CAD, STL and preview, and delete the previous revision's files.
-3. Write the changelog and replace validation numbers with measurements from the new mesh.
+3. Write the changelog and replace validation numbers with measurements from the new mesh. Review the bill of materials against the new geometry and update `bom` in `model.json`.
 4. Rebuild, validate and render. Recompute the print estimates with `python3 scripts/slice_models.py --write` and refresh the generated sections with `python3 scripts/check_documentation.py --update`. Commit the new STL, preview and `model.json` yourself. The workflows will not commit them.
 5. Tag exactly `{id}-v{version}`, for example `jablotron-ja112r-up-mount-adapter-v0.10.0-alpha`. The tag must point at a commit that is already on the protected `main` branch.
 6. Push that tag. The release workflow fetches the full history, rejects a commit that is not on `main`, rebuilds the model to verify it against the committed STL, packages the committed STL in a ZIP, attaches that ZIP and the committed STL files, and opens a **draft** release. It does not publish the release. Versions containing `alpha`, `beta` or `rc` are also marked as pre-releases. The release job uses the protected `release` environment and does not restore a shared dependency cache.
