@@ -1,0 +1,186 @@
+{
+  "id": "raspberry-pi-5-compact-enclosure",
+  "manufacturer": "Raspberry Pi",
+  "device": "Raspberry Pi 5",
+  "name": "Compact Enclosure",
+  "revision": 2,
+  "version": "0.2.0-alpha",
+  "status": "experimental",
+  "units": "mm",
+  "license": "CERN-OHL-S-2.0",
+  "parts": [
+    {
+      "id": "base",
+      "cad": "cad/Raspberry_Pi_5_Compact_Enclosure_V2_base.scad",
+      "stl": "stl/Raspberry_Pi_5_Compact_Enclosure_V2_base.stl",
+      "preview": "images/Raspberry_Pi_5_Compact_Enclosure_V2_base_preview.png",
+      "dependencies": [
+        "cad/enclosure.scad",
+        "cad/aegis-protect-logo-c.svg"
+      ],
+      "dimension_tolerance_mm": 0.05,
+      "expected_dimensions_mm": {
+        "x": 96.0,
+        "y": 90.0,
+        "z": 29.5
+      },
+      "validation": {
+        "expected_components": 1,
+        "require_watertight": true,
+        "physical_fitment_verified": false,
+        "tamper_protection_verified": false,
+        "mechanical_retention_verified": false,
+        "service_access_verified": false,
+        "cable_routing_verified": false,
+        "material_suitability_verified": false,
+        "radio_impact_verified": false,
+        "manufacturer_requirements_checked": false
+      }
+    },
+    {
+      "id": "lid",
+      "cad": "cad/Raspberry_Pi_5_Compact_Enclosure_V2_lid.scad",
+      "stl": "stl/Raspberry_Pi_5_Compact_Enclosure_V2_lid.stl",
+      "preview": "images/Raspberry_Pi_5_Compact_Enclosure_V2_lid_preview.png",
+      "dependencies": [
+        "cad/enclosure.scad",
+        "cad/aegis-protect-logo-c.svg"
+      ],
+      "dimension_tolerance_mm": 0.05,
+      "expected_dimensions_mm": {
+        "x": 96.0,
+        "y": 66.0,
+        "z": 2.5
+      },
+      "validation": {
+        "expected_components": 1,
+        "require_watertight": true,
+        "physical_fitment_verified": false,
+        "tamper_protection_verified": false,
+        "mechanical_retention_verified": false,
+        "service_access_verified": false,
+        "cable_routing_verified": false,
+        "material_suitability_verified": false,
+        "radio_impact_verified": false,
+        "manufacturer_requirements_checked": false
+      }
+    }
+  ],
+  "print": {
+    "recommended_material": "PETG",
+    "material_note": "Unfilled nonconductive PETG for an indoor low-voltage prototype; thermal suitability not verified.",
+    "filament_diameter_mm": 1.75,
+    "nozzle_diameter_mm": 0.4,
+    "layer_height_mm": 0.2,
+    "wall_count": 4,
+    "infill_percent": 30,
+    "settings_note": "Reference settings; slicer estimates pending pinned pipeline. Slice parts separately in supplied orientation.",
+    "cost_reference_eur_per_kg": 20,
+    "parts": [
+      {
+        "id": "base",
+        "orientation": "Exterior floor down",
+        "slicer_rotation_deg": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "supports": "none",
+        "supports_note": "Provisional reference setting; inspect 17.8 mm LAN and 14.8 mm USB bridges, other openings and screw bosses. Add supports and recompute estimates if required.",
+        "brim": {
+          "enabled": false,
+          "width_mm": 0
+        },
+        "theoretical_solid_mass": {
+          "material": "PETG",
+          "density_g_per_cm3": 1.27,
+          "grams": 38.08
+        },
+        "measured": {
+          "filament_g": null,
+          "print_time_s": null,
+          "printer": null,
+          "notes": null
+        },
+        "slicer_estimate": {
+          "slicer": "PrusaSlicer",
+          "slicer_version": "2.8.1",
+          "profile_name": "AEGIS reference FFF 0.4 mm nozzle / 1.75 mm filament",
+          "profile_version": "1.0.0",
+          "material_profile": "PETG",
+          "profile_sha256": "12611c4d6d0505514e147ca64a177d9b8351c1366da6932428e61f1d7900fc22",
+          "stl_sha256": "370982e61b072e4b2a77c22ffbb10221ab94b0835aef8675371be522264ce149",
+          "inputs_sha256": "20ba5204275ead18f8e7ab3bff761860d322cf123a4f6eba4c8ce435d122e5c5",
+          "sliced_height_mm": 29.6,
+          "filament_g": 35.13,
+          "filament_m": 11.5,
+          "filament_cm3": 27.66,
+          "print_time_s": 13164,
+          "stl_height_mm": 29.5,
+          "print_time": "3h 39m 24s",
+          "material_cost_eur": 0.7
+        }
+      },
+      {
+        "id": "lid",
+        "orientation": "Interior lid face down; engraved exterior upward",
+        "slicer_rotation_deg": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "supports": "none",
+        "supports_note": "Flat lid; no supports expected. Physical print not tested.",
+        "brim": {
+          "enabled": false,
+          "width_mm": 0
+        },
+        "theoretical_solid_mass": {
+          "material": "PETG",
+          "density_g_per_cm3": 1.27,
+          "grams": 16.13
+        },
+        "measured": {
+          "filament_g": null,
+          "print_time_s": null,
+          "printer": null,
+          "notes": null
+        },
+        "slicer_estimate": {
+          "slicer": "PrusaSlicer",
+          "slicer_version": "2.8.1",
+          "profile_name": "AEGIS reference FFF 0.4 mm nozzle / 1.75 mm filament",
+          "profile_version": "1.0.0",
+          "material_profile": "PETG",
+          "profile_sha256": "12611c4d6d0505514e147ca64a177d9b8351c1366da6932428e61f1d7900fc22",
+          "stl_sha256": "ab83ddee4aee8a08ba0c50a7d62aab6f34ae5ab02b78b8189677608b26a949c6",
+          "inputs_sha256": "684caf50fb58a0cb78ef887143e85febbe019028db75418f4bbe197b315326be",
+          "sliced_height_mm": 2.4,
+          "filament_g": 14.24,
+          "filament_m": 4.66,
+          "filament_cm3": 11.22,
+          "print_time_s": 3957,
+          "stl_height_mm": 2.5,
+          "print_time": "1h 5m 57s",
+          "material_cost_eur": 0.28
+        }
+      }
+    ],
+    "totals": {
+      "basis": "sum_of_separately_sliced_parts",
+      "parts_count": 2,
+      "theoretical_solid_mass_g": 54.21,
+      "slicer_estimate": {
+        "filament_g": 49.37,
+        "filament_m": 16.16,
+        "print_time_s": 17121,
+        "print_time": "4h 45m 21s",
+        "material_cost_eur": 0.99
+      },
+      "measured": {
+        "filament_g": null,
+        "print_time_s": null
+      }
+    }
+  }
+}
