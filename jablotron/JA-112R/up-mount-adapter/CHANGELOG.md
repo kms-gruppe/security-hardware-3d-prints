@@ -8,7 +8,9 @@
 - Remove rear centering collar entirely from the uncommitted V10 prototype for flat-bed printing.
 - Centre original horizontal AEGIS logo between the lower countersink and lower housing stops.
 - Retain 90 × 90 mm cover, 4 mm backing and 38 × 32 mm cable opening.
-- Rebuild STL and geometry-based views. Physical validation remains pending; status experimental.
+- Rebuild STL and geometry-based views.
+
+Physical test recorded 2026-12-07 by the repository owner: successfully printed; physical fitment on original hardware confirmed; wall mounting not performed. Status remains experimental. Mounting, tamper protection and functional validation remain outstanding. The 80/82 mm housing pitch discrepancy was not reported. No CAD or STL change.
 
 V9 and earlier V10 drafts were not published. V10 replaces V8 in the repository; the V8 files remain available in the Git history.
 

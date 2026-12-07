@@ -1,12 +1,12 @@
 # Jablotron DE06-12 – Wall-Mount Enclosure V2
 
-**V2 · v0.2.0-alpha · Experimental design · Physical validation pending**
+**V2 · v0.2.0-alpha · Physically tested · Unpowered mechanical fit and wall mounting only**
 
 Two-part decorative wall-mount cover (base plate and ventilated cover) for the intact factory Jablotron DE06-12 module, 66 × 90 × 38 mm assembled. Independent accessory, not a manufacturer product or endorsement. Related design: the extended variant [Wall-Mount Enclosure with Cable Storage V1](../wall-mount-enclosure-cable-storage/README.md) adds a lower cable guide in one longer enclosure; it also replaces the separate Cable Management V1, which is superseded. The two enclosures are alternatives, not a set.
 
-> **Experimental — unpowered mechanical fit prototype only.** Independent decorative accessory for the intact factory product/cable. No electrical safety, thermal, IP, fire or operational suitability approval. Not approved for energized use. Qualified electrical assessment required before any powered evaluation; otherwise use suitable approved accessories. Never alter original mains cable, plug, insulation or enclosure.
+> **Physically tested for unpowered mechanical fit and wall mounting only.** Independent decorative accessory for the intact factory product/cable. No electrical safety, thermal, IP, fire or operational suitability approval. Not approved for energized use. Qualified electrical assessment required before any powered evaluation; otherwise use suitable approved accessories. Never alter original mains cable, plug, insulation or enclosure.
 >
-> **Safety.** These parts are intended to be fitted over an *intact, unmodified* factory product and cable, **without power connected**, to evaluate mechanical fit only. The repository makes no claim of electrical suitability: no electrical safety, insulation, creepage/clearance, thermal, ventilation, flame/fire, IP, strain-relief or mains approval of any kind. PETG is not a flame-retardant material and no temperature rise inside the housing has been measured. Do not use any part of this design on an energized mains installation unless a qualified electrical professional has independently assessed it.
+> **Safety.** These parts are intended to be fitted over an *intact, unmodified* factory product and cable, **without power connected**. A print, mechanical fit on the original hardware and wall mounting were recorded on 2026-12-07. The repository still makes no claim of electrical suitability: no electrical safety, insulation, creepage/clearance, thermal, ventilation, flame/fire, IP, strain-relief or mains approval of any kind. PETG is not a flame-retardant material and no temperature rise inside the housing has been measured. Exact fastener specifications and long-term durability remain unverified. Do not use any part of this design on an energized mains installation unless a qualified electrical professional has independently assessed it.
 
 ![Actual STL geometry, assembled (handover render of the STL files)](images/DE06-12_Wall_Mount_Enclosure_V2_assembled.png)
 
@@ -34,7 +34,7 @@ Two-part decorative wall-mount cover (base plate and ventilated cover) for the i
 
 ## Print settings
 
-Unfilled PETG for unpowered prototypes, 1.75 mm filament, 0.4 mm nozzle, 0.20 mm layers, 4 walls, 30% infill, no brim. Supports are off provisionally: no supports are specified, and bridges, screw bores and the recessed logo have to be inspected in the slicer. Both STLs are already in the documented print orientation (base wall face down, cover front face down with the cavity upward). No print has been made and nothing has been measured. The estimates below are generated from `model.json` by the repository tooling.
+Unfilled PETG for unpowered prototypes, 1.75 mm filament, 0.4 mm nozzle, 0.20 mm layers, 4 walls, 30% infill, no brim. Supports are off provisionally: no supports are specified, and bridges, screw bores and the recessed logo have to be inspected in the slicer. Both STLs are already in the documented print orientation (base wall face down, cover front face down with the cavity upward). A physical print was made on 2026-12-07 (see [VALIDATION.md](VALIDATION.md)); no measured filament mass or print time has been recorded. The estimates below are generated from `model.json` by the repository tooling.
 
 <!-- BEGIN GENERATED BOM -->
 ## Bill of materials (BOM)
@@ -136,10 +136,10 @@ Manufacturer reference: [Jablotron DE06-12 installation instructions](https://po
 
 ## Limitations
 
-Experimental, unpowered mechanical fit prototype only. This is not an electrical enclosure: no electrical safety, insulation, thermal, ventilation, flame, IP, strain-relief or mains approval exists, and manufacturer approvals of the original product do not transfer. Fit over the original product and cable, ventilation and temperature, cable routing and bend radius, fastener lengths, mounting-slot positions and printability are all unverified. Photo-derived positions are estimates.
+Physically tested for unpowered mechanical fit and wall mounting only. This is not an electrical enclosure: no electrical safety, insulation, thermal, ventilation, flame, IP, strain-relief or mains approval exists, and manufacturer approvals of the original product do not transfer. A print, fit over the original hardware and wall mounting were recorded on 2026-12-07. Thermal and electrical suitability, exact fastener specifications, long-term durability, ventilation and temperature, cable routing and bend radius, and the photo-derived optional M3 slot positions remain unverified. This is not approval for mains or energized use.
 
 ## Status and licence
 
-Status: Experimental. Physical validation is pending: no print, fit, ventilation or thermal test has been recorded. Fitment reports are welcome via the issue forms; the tracking issue is linked in the pull request.
+Status: Physically tested. On 2026-12-07 the repository owner recorded a successful print, confirmed physical fitment on the original hardware, and completed wall mounting. Thermal and electrical suitability, exact fastener specifications and long-term durability remain unverified. This is not approval for mains or energized use. Further fitment reports are welcome via the issue forms; the tracking issue is linked in the pull request.
 
 Hardware source: CERN-OHL-S-2.0. AEGIS Protect marks are not licensed as trademarks by the hardware license. Jablotron and DE06-12 identify the intended compatibility only; this is an independent accessory, not a manufacturer product or endorsement.
