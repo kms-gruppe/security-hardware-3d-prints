@@ -71,11 +71,12 @@ Measured print values (`measured` in `model.json`) are recorded by a person afte
 
 The documentation check (`scripts/check_documentation.py`, the required `Documentation` check) verifies, for every design that is not superseded:
 
-1. `model.json` has a `bom` block that matches the schema.
+1. `model.json` has a `bom` block that matches the schema, including `operating_accessories` (the list may be empty).
 2. `printed_parts` names exactly the printable parts of the design.
-3. Item ids are unique, and every unconfirmed item carries a note.
-4. Every `model_dependencies` entry references an existing, current design in this repository, not the design itself, and every `excluded_items` entry exists in the referenced design's BOM.
-5. The generated "Bill of materials (BOM)" section of the README matches `model.json`.
+3. Item ids are unique across required, optional and operating accessories, and every unconfirmed item carries a note.
+4. Type `accessory` appears only in `operating_accessories`, and every operating accessory has that type.
+5. Every `model_dependencies` entry references an existing, current design in this repository, not the design itself; every `excluded_items` entry exists in the referenced design's BOM; and this design does not also list a non-excluded item of the referenced design (no double counting).
+6. The generated "Bill of materials (BOM)" section of the README matches `model.json`, including the separate operating-accessories subsection.
 
 These are consistency checks of the documentation. They do not show that a listed screw fits, holds or is the right length. A BOM item stays nominal until a person has assembled the design with that part and recorded the result in `VALIDATION.md`. Physical assembly of the BOM is part of the physical test, never of the digital checks.
 

@@ -60,7 +60,7 @@ Non-conductive, unfilled PETG; 0.4 mm nozzle, 0.20 mm layer height, 5 walls, 40�
 <!-- BEGIN GENERATED BOM -->
 ## Bill of materials (BOM)
 
-The bill of materials is mandatory for every design. It is generated from `model.json` and lists nominal selections taken from the design documentation and CAD. **No item has been physically verified.** A complete BOM is not evidence of fit, retention or safety.
+The bill of materials is mandatory for every design. It is generated from `model.json` and lists nominal selections taken from the design documentation and CAD. Mechanical components and operating accessories are listed separately. **No item has been physically verified.** Specifications without an Unconfirmed marker are nominal design recommendations, not physically validated selections. A complete BOM is not evidence of fit, retention or safety.
 
 **3 item(s) are marked Unconfirmed:** their specification, length, dimensions or quantity are not established. Check them on the real parts before buying or assembling.
 
@@ -75,11 +75,11 @@ The bill of materials is mandatory for every design. It is generated from `model
 
 | ID | Item | Type | Qty | Specification | When needed | Confirmation |
 | --- | --- | --- | ---: | --- | --- | --- |
-| `clamp-screws` | Clamp screws, M3 × 12 | Fastener | 2 | M3 × 12 mm machine screws (length under head) through Ø3.4 mm holes and the 3.4 × 12 mm jaw slots, inserted from the equipment side. | always | Nominal; not physically verified |
-| `clamp-washers` | Clamp washers, M3 | Fastener | 2 | M3 washers, approximately 0.5 mm thick. | always | Nominal; not physically verified |
-| `clamp-nuts` | Clamp nuts, M3 | Fastener | 2 | Standard M3 hex nuts, nominal 5.5 mm across flats × 2.4 mm, in the rear jaw tracks (5.8 × 16 × 2.6 mm). | always | Nominal; not physically verified |
+| `clamp-screws` | Clamp screws, M3 × 12 | Fastener | 2 | M3 × 12 mm machine screws (length under head) through Ø3.4 mm holes and the 3.4 × 12 mm jaw slots, inserted from the equipment side. | always | Nominal design recommendation; not physically verified |
+| `clamp-washers` | Clamp washers, M3 | Fastener | 2 | M3 washers, approximately 0.5 mm thick. | always | Nominal design recommendation; not physically verified |
+| `clamp-nuts` | Clamp nuts, M3 | Fastener | 2 | Standard M3 hex nuts, nominal 5.5 mm across flats × 2.4 mm, in the rear jaw tracks (5.8 × 16 × 2.6 mm). | always | Nominal design recommendation; not physically verified |
 | `equipment-mounting-screws` | Equipment mounting screws, M3 countersunk | Fastener | 2 | M3 countersunk machine screws through the Ø3.4 mm holes (head recess approx. Ø6.5 mm) at 24 mm pitch; heads flush or below the rail-facing surface. | always | **Unconfirmed (length, head):** Length depends on the equipment and its nut/thread arrangement; verify the countersink match. |
-| `din-rail` | TH35/7.5 rail | Installation material | 1 | TH35/7.5 rail, nominal 1 mm sheet; length depends on the installation. Thicker flanges and TH35/15 are not verified. | always | Nominal; not physically verified |
+| `din-rail` | TH35/7.5 rail | Installation material | 1 | TH35/7.5 rail, nominal 1 mm sheet; length depends on the installation. Thicker flanges and TH35/15 are not verified. | always | Nominal design recommendation; not physically verified |
 
 ### Optional components
 
@@ -87,6 +87,12 @@ The bill of materials is mandatory for every design. It is generated from `model
 | --- | --- | --- | ---: | --- | --- | --- |
 | `equipment-mating-hardware` | Equipment-side nuts or backing | Fastener | as required | Suitable backing, M3 nuts or enclosure bosses for the equipment mounting screws. | always | **Unconfirmed (quantity, specification):** Depends on the mounted equipment. |
 | `end-stops` | Rail end stops | Installation material | as required | End stops suited to the rail, to prevent sliding along it. | Where required, particularly on vertical rails | **Unconfirmed (quantity, specification):** Depends on the installation. |
+
+### Operating accessories
+
+Power supplies, connection cables, memory cards and similar accessories, listed separately from the mechanical assembly. They are not required to print or assemble the parts.
+
+None.
 
 ### Dependencies on other designs in this repository
 

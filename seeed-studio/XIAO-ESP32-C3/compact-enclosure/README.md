@@ -49,9 +49,9 @@ Use non-conductive, unfilled PETG. The PCB is dropped into a cradle and retained
 <!-- BEGIN GENERATED BOM -->
 ## Bill of materials (BOM)
 
-The bill of materials is mandatory for every design. It is generated from `model.json` and lists nominal selections taken from the design documentation and CAD. **No item has been physically verified.** A complete BOM is not evidence of fit, retention or safety.
+The bill of materials is mandatory for every design. It is generated from `model.json` and lists nominal selections taken from the design documentation and CAD. Mechanical components and operating accessories are listed separately. **No item has been physically verified.** Specifications without an Unconfirmed marker are nominal design recommendations, not physically validated selections. A complete BOM is not evidence of fit, retention or safety.
 
-**4 item(s) are marked Unconfirmed:** their specification, length, dimensions or quantity are not established. Check them on the real parts before buying or assembling.
+**5 item(s) are marked Unconfirmed:** their specification, length, dimensions or quantity are not established. Check them on the real parts before buying or assembling.
 
 ### Printed parts
 
@@ -73,11 +73,18 @@ The bill of materials is mandatory for every design. It is generated from `model
 
 None.
 
+### Operating accessories
+
+Power supplies, connection cables, memory cards and similar accessories, listed separately from the mechanical assembly. They are not required to print or assemble the parts.
+
+| ID | Item | Type | Qty | Specification | When needed | Confirmation |
+| --- | --- | --- | ---: | --- | --- | --- |
+| `usb-c-cable` | USB-C cable | Operational accessory | 1 | A USB-C cable for the enclosure's 15 × 10 mm USB opening. Operational accessory, not a printed part. Purpose: Power and data for the hosted XIAO ESP32-C3. | always | **Unconfirmed (specification):** No particular cable or overmold is specified. Plug insertion depth, overmold clearance and cable bend radius are not verified. |
+
 ### Dependencies on other designs in this repository
 
 None.
 
-- Power supplies, data cables and boot media are operational accessories and are not part of this mechanical BOM.
 - No wall or rail mounting on this compact variant.
 <!-- END GENERATED BOM -->
 

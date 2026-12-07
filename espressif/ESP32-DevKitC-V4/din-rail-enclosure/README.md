@@ -60,9 +60,9 @@ Unfilled nonconductive PETG, 1.75 mm filament, 0.4 mm nozzle, 0.20 mm layers, 4 
 <!-- BEGIN GENERATED BOM -->
 ## Bill of materials (BOM)
 
-The bill of materials is mandatory for every design. It is generated from `model.json` and lists nominal selections taken from the design documentation and CAD. **No item has been physically verified.** A complete BOM is not evidence of fit, retention or safety.
+The bill of materials is mandatory for every design. It is generated from `model.json` and lists nominal selections taken from the design documentation and CAD. Mechanical components and operating accessories are listed separately. **No item has been physically verified.** Specifications without an Unconfirmed marker are nominal design recommendations, not physically validated selections. A complete BOM is not evidence of fit, retention or safety.
 
-**2 item(s) are marked Unconfirmed:** their specification, length, dimensions or quantity are not established. Check them on the real parts before buying or assembling.
+**3 item(s) are marked Unconfirmed:** their specification, length, dimensions or quantity are not established. Check them on the real parts before buying or assembling.
 
 ### Printed parts
 
@@ -75,14 +75,22 @@ The bill of materials is mandatory for every design. It is generated from `model
 
 | ID | Item | Type | Qty | Specification | When needed | Confirmation |
 | --- | --- | --- | ---: | --- | --- | --- |
-| `lid-screws` | Lid screws | Fastener | 4 | Plastic-compatible pan-head screws, nominal 2.5 × 7 mm; Ø2.1 mm pilots, Ø2.8 mm lid holes. Do not overtighten. | always | Nominal; not physically verified |
+| `lid-screws` | Lid screws | Fastener | 4 | Plastic-compatible pan-head screws, nominal 2.5 × 7 mm; Ø2.1 mm pilots, Ø2.8 mm lid holes. Do not overtighten. | always | Nominal design recommendation; not physically verified |
 | `adapter-screws` | Adapter mounting screws, M3 countersunk | Fastener | 2 | M3 countersunk machine screws, nominal 14 mm overall length, at 24 mm pitch through Ø3.4 mm holes into the TH35 adapter's equipment holes. | always | **Unconfirmed (length, head):** Verify the actual head/recess, nut engagement and tip clearance before fitting the PCB; 16 mm may fit nominally but is not assumed. |
-| `adapter-nuts` | Adapter mounting nuts, M3 | Fastener | 2 | Standard M3 hex nuts, nominal 5.5 mm across flats × 2.4 mm, in the internal pockets (5.8 mm across flats, 2.6 mm deep). | always | Nominal; not physically verified |
+| `adapter-nuts` | Adapter mounting nuts, M3 | Fastener | 2 | Standard M3 hex nuts, nominal 5.5 mm across flats × 2.4 mm, in the internal pockets (5.8 mm across flats, 2.6 mm deep). | always | Nominal design recommendation; not physically verified |
 | `esp32-devkitc-v4` | Espressif ESP32-DevKitC V4 | Host device | 1 | Original board, 38 pins, Micro-USB, onboard antenna; rests on ledges, no PCB screws. No clones, 30-pin or USB-C variants. | always | **Unconfirmed (dimensions):** Vertical component and connector envelopes are assumptions, not manufacturer dimensions. |
 
 ### Optional components
 
 None.
+
+### Operating accessories
+
+Power supplies, connection cables, memory cards and similar accessories, listed separately from the mechanical assembly. They are not required to print or assemble the parts.
+
+| ID | Item | Type | Qty | Specification | When needed | Confirmation |
+| --- | --- | --- | ---: | --- | --- | --- |
+| `micro-usb-cable` | Micro-USB cable | Operational accessory | 1 | A Micro-USB cable for the enclosure's 15 × 10 mm USB opening. Operational accessory, not a printed part. Purpose: Power and data for the hosted ESP32-DevKitC V4. | always | **Unconfirmed (specification):** No particular cable or overmold is specified. Plug engagement and cable bend radius are not verified. |
 
 ### Dependencies on other designs in this repository
 
@@ -91,8 +99,6 @@ None.
 | [Universal TH35 DIN Rail Mount V1](../../../generic/TH35/din-rail-mount/README.md) (`generic-th35-din-rail-mount`) | required | 1 | Mounts the enclosure on a TH35/7.5 rail. Printed base and jaw, clamp hardware and rail come from that design's BOM. The adapter-screws and adapter-nuts of this BOM are its equipment mounting hardware. | Rail mounting (the documented use of this enclosure) | `equipment-mounting-screws`, `equipment-mating-hardware` |
 
 Hardware of a referenced design comes from that design's own BOM. Items listed under "Not counted again" are replaced by items of this BOM and are not bought twice.
-
-- Power supplies, data cables and boot media are operational accessories and are not part of this mechanical BOM.
 <!-- END GENERATED BOM -->
 
 <!-- BEGIN GENERATED PRINT INFO -->

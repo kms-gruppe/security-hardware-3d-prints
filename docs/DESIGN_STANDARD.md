@@ -69,10 +69,11 @@ Print estimates must be recomputed whenever an STL, the reference profile, a mat
 | `printed_parts` | Every printable part of the design (`part` = part id, or the design id for a single-part design) with its quantity. The documentation check requires exactly the parts of the model |
 | `required` | Components needed for the documented assembly |
 | `optional` | Components needed only for an optional or site-dependent configuration, with `condition` saying when |
+| `operating_accessories` | Operating accessories listed separately from the mechanical assembly: power supplies, connection cables, memory cards and similar. Empty when the design documentation names none. They are not required to print or assemble the parts. Unspecified values are marked `unconfirmed` |
 | `model_dependencies` | Other designs in this repository that the assembly needs (`required`) or can use (`optional`), by design `model_id`, with the number of complete sets. `excluded_items` names items of the referenced design's BOM that this BOM replaces, so nothing is counted twice. The documentation check fails when the referenced design does not exist, is superseded, or lacks an excluded item |
 | `notes` | Short notes that apply to the whole BOM |
 
-Each item in `required` and `optional` has a stable `id` (unique within the design), a `name`, a `type`, a `quantity` and a `specification`, and may have `purpose`, `condition` and `source` (the README section or CAD file the item comes from).
+Each item in `required`, `optional` and `operating_accessories` has a stable `id` (unique within the design, across all three lists), a `name`, a `type`, a `quantity` and a `specification`, and may have `purpose`, `condition` and `source` (the README section or CAD file the item comes from). The mechanical lists (`required` and `optional`) must not use type `accessory`; that type is only for `operating_accessories`.
 
 | `type` | Use |
 | --- | --- |
@@ -80,14 +81,16 @@ Each item in `required` and `optional` has a stable `id` (unique within the desi
 | `hardware` | Other purchased mechanical parts, for example spacers, feet or a cable saddle |
 | `installation-material` | Rails, anchors, adhesive, an existing box at the installation site |
 | `host-device` | The original equipment the design houses or mounts, kept apart from mounting hardware |
-| `accessory` | Operational accessories, only where the mechanical assembly needs them |
+| `accessory` | Operating accessories only, and only in `operating_accessories` (power supplies, connection cables, memory cards and similar). Do not put these in `required` or `optional` |
 
 Rules:
 
 - Take every value from the design documentation and the CAD source. Do not invent part numbers, prices, screw lengths or dimensions. A pilot diameter is not a screw thread diameter.
 - When a specification, length, diameter, head, quantity, dimension, position or compatibility is not established, list it in `unconfirmed` and explain it in `unconfirmed_note`. The schema requires the note. The README shows these items as **Unconfirmed**.
 - `quantity` is a positive integer, or `as-required` when it depends on the site. `as-required` must be flagged as an unconfirmed quantity.
-- A BOM is a list of nominal selections. It is never evidence that parts fit, hold or are safe, and it does not change the status.
+- A BOM is a list of nominal selections. Stated sizes and fastener choices, including later design recommendations, are not physically validated unless a person has recorded that result in `VALIDATION.md`. The generated README says so. A BOM is never evidence that parts fit, hold or are safe, and it does not change the status.
+- Keep mechanical components and operating accessories apart. Do not list a power supply, data cable or storage device in `required` or `optional`.
+- Do not count hardware of a referenced design twice: list it only in that design's BOM, and name any items this BOM replaces in `excluded_items`. The documentation check fails when this design also lists an item id that already belongs to the referenced design and is not excluded.
 
 The "Bill of materials (BOM)" section of each design README is generated between `<!-- BEGIN GENERATED BOM -->` and `<!-- END GENERATED BOM -->` by `python3 scripts/check_documentation.py --update`. Edit `model.json`, not the generated section. A referenced design's README lists the designs that use it.
 
@@ -97,7 +100,7 @@ A final design handed over for integration (CAD and approved STL) is complete on
 
 1. The approved STL with its SHA-256, and the OpenSCAD source that reproduces it.
 2. The print information described above.
-3. The bill of materials described above: printed parts, required and optional components, dependencies on other designs in this repository, and every unknown screw length or unconfirmed dimension flagged as unconfirmed.
+3. The bill of materials described above: printed parts, required and optional mechanical components, operating accessories (or an explicit empty list), dependencies on other designs in this repository, and every unknown screw length or unconfirmed dimension flagged as unconfirmed.
 
 The maintainer checks every BOM item against the CAD source and the design README before integration. Items that conflict with the source or cannot be verified are recorded as unconfirmed, not asserted.
 

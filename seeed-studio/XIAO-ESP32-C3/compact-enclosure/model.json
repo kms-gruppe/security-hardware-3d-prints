@@ -131,8 +131,22 @@
     "optional": [],
     "model_dependencies": [],
     "notes": [
-      "Power supplies, data cables and boot media are operational accessories and are not part of this mechanical BOM.",
       "No wall or rail mounting on this compact variant."
+    ],
+    "operating_accessories": [
+      {
+        "id": "usb-c-cable",
+        "name": "USB-C cable",
+        "type": "accessory",
+        "quantity": 1,
+        "specification": "A USB-C cable for the enclosure's 15 × 10 mm USB opening. Operational accessory, not a printed part.",
+        "purpose": "Power and data for the hosted XIAO ESP32-C3.",
+        "unconfirmed": [
+          "specification"
+        ],
+        "unconfirmed_note": "No particular cable or overmold is specified. Plug insertion depth, overmold clearance and cable bend radius are not verified.",
+        "source": "README.md"
+      }
     ]
   },
   "print": {

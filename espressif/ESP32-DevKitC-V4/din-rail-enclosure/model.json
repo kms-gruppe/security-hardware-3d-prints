@@ -135,8 +135,21 @@
         "note": "The adapter-screws and adapter-nuts of this BOM are its equipment mounting hardware."
       }
     ],
-    "notes": [
-      "Power supplies, data cables and boot media are operational accessories and are not part of this mechanical BOM."
+    "notes": [],
+    "operating_accessories": [
+      {
+        "id": "micro-usb-cable",
+        "name": "Micro-USB cable",
+        "type": "accessory",
+        "quantity": 1,
+        "specification": "A Micro-USB cable for the enclosure's 15 × 10 mm USB opening. Operational accessory, not a printed part.",
+        "purpose": "Power and data for the hosted ESP32-DevKitC V4.",
+        "unconfirmed": [
+          "specification"
+        ],
+        "unconfirmed_note": "No particular cable or overmold is specified. Plug engagement and cable bend radius are not verified.",
+        "source": "README.md"
+      }
     ]
   },
   "print": {

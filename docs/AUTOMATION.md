@@ -101,7 +101,7 @@ Comparison tolerances and the mass calculation are specified in [`VALIDATION_STA
 5. Set `status` to `experimental` until physical evidence exists.
 6. Run the check, validation, build and preview commands.
 7. Add the `print` block to `model.json` (material, diameters, layer height, walls, infill, and per-part orientation and supports from the design documentation, with `measured` values `null`). Run `python3 scripts/slice_models.py --write` with the pinned PrusaSlicer.
-8. Add the `bom` block to `model.json` as described in [DESIGN_STANDARD.md](DESIGN_STANDARD.md#bill-of-materials): printed parts, required and optional components, dependencies on other designs by `model_id`, and unknown or unconfirmed values flagged as `unconfirmed` with a note.
+8. Add the `bom` block to `model.json` as described in [DESIGN_STANDARD.md](DESIGN_STANDARD.md#bill-of-materials): printed parts, required and optional mechanical components, operating accessories (or an empty list), dependencies on other designs by `model_id` with `excluded_items` against double counting, and unknown or unconfirmed values flagged as `unconfirmed` with a note.
 9. Add the `<!-- BEGIN GENERATED BOM -->` / `<!-- END GENERATED BOM -->` and `<!-- BEGIN GENERATED PRINT INFO -->` / `<!-- END GENERATED PRINT INFO -->` markers to the design README, then run `python3 scripts/check_documentation.py --update` so the README gains its BOM and print sections and the root index gains one row and one preview.
 10. Do not add a second revision of the same design beside the first.
 

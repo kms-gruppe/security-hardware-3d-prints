@@ -640,6 +640,7 @@
         "printed_parts",
         "required",
         "optional",
+        "operating_accessories",
         "model_dependencies"
       ],
       "description": "Bill of materials. Nominal selections from the design documentation; never evidence of physical validation.",
@@ -664,6 +665,13 @@
             "$ref": "#/$defs/bomItem"
           },
           "description": "Components only needed for an optional or site-dependent configuration."
+        },
+        "operating_accessories": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/bomItem"
+          },
+          "description": "Operating accessories listed separately from the mechanical assembly: power supplies, connection cables, memory cards and similar. Empty when the design documentation names none. Not required to print or assemble the parts."
         },
         "model_dependencies": {
           "type": "array",
@@ -732,7 +740,7 @@
             "host-device",
             "accessory"
           ],
-          "description": "host-device and accessory keep the equipment being housed and operational accessories apart from mounting hardware."
+          "description": "fastener, hardware and installation-material are mechanical parts. host-device is the original equipment the design houses or mounts. accessory is only for items in operating_accessories (power supplies, cables, storage)."
         },
         "quantity": {
           "oneOf": [
